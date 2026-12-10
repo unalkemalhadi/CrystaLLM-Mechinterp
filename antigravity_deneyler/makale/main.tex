@@ -1,0 +1,358 @@
+\documentclass[10pt]{article}
+
+% Margin and typography setup (clean ICML/NeurIPS-style camera-ready layout;
+% swap with \usepackage{neurips_2026} or \usepackage{iclr2026_conference} as needed)
+\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\title{\textbf{Source-Decomposed Causal Attribution: Uncovering Intra-Head Cancellation, Mechanism Inversion, and Physical World Models in Crystallographic Language Models}}
+
+\author{
+  Kemal\thanks{Correspondence and code available in \texttt{antigravity\_deneyler/}.}\\
+  Department of Computer / Materials Engineering\\
+  \texttt{kemal@example.edu}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Whole-component interventions such as zero-ablation, mean-ablation, and activation patching are standard tools for circuit discovery in Transformer language models. We show that these methods suffer from a systematic blind spot in structured scientific domains: \emph{intra-head opposing-source cancellation}, wherein a single attention head routes competing information from distinct semantic fields with opposite causal signs, yielding near-zero net ablation effects despite large internal causal activity. To resolve this, we introduce \textbf{Source-Decomposed Causal Attribution to Downstream Neurons (SDCA-Path)}, which exploits the exact linearity of pre-projection attention outputs across disjoint input fields ($z_{\ell,h} = \sum_g z_{\ell,h}^{(g)}$) together with an exact KV-cached single-token suffix evaluator to measure both output logit shifts and downstream MLP neuron mediation. Applying SDCA-Path to 25M and 200M CrystaLLM models under controlled lattice-parameter conflicts on BaTiO$_3$, NaCl, and Si, we uncover four core findings: (1) standard zero-ablation misses $4/8$ (25M) and $5/8$ (200M) of the most active heads (e.g., Head 12.6 in 200M has total source activity $8.82$ but $|\Delta_{\mathrm{ZA}}| = 0.12$, cancellation index $\mathrm{CI}=0.99$; zero-ablation $\rho(\mathrm{ToW})=0.019$); (2) selective asymmetric removal of a single field from hidden tug-of-war heads produces massive bidirectional swings of $12.83$ logits (25M $\{5.1, 5.7\}$, $p = 2.38\times 10^{-7}$) and $15.10$ logits (200M $\{12.6, 10.1\}$, $p = 4.55\times 10^{-13}$) while whole-head ablation is statistically null ($p=0.731$ and $0.145$); (3) scaling from 25M to 200M preserves relative circuit depth ($\approx 70\text{--}80\%$) and cross-family universality ($r = 0.907\text{--}0.950$), yet \emph{inverts} both hybrid output polarity and the final-MLP override direction; and (4) CrystaLLM encodes space-group modes via a sharp binary latent phase transition ($\lambda_c \approx 0.50\text{--}0.58$) and lattice constants along a causal linear direction that steers eight held-out perovskites monotonically ($\bar{\rho} = 0.993 \pm 0.006$, Wilcoxon $p = 0.0078$).
+\end{abstract}
+
+\section{Introduction}
+
+Autoregressive Transformers trained on domain-specific textual formalisms---such as Crystallographic Information Files (CIFs) in CrystaLLM \citep{antunes2024crystal}---learn nontrivial physical and geometric regularities solely from next-token prediction. Yet when such models are deployed for materials discovery, a critical reliability question arises: how do they arbitrate between memorized chemical priors and conflicting explicit constraints in the prompt, and how are physical quantities represented inside their circuits?
+
+Existing mechanistic interpretability methods largely rely on whole-component causal interventions: zero-ablation, mean-ablation, direct logit attribution (DLA), or activation patching \citep{wang2023interpretability,goldowsky2023localizing}. While effective for detecting \emph{inter-head} cancellation (e.g., copy-suppression heads opposing induction heads \citep{olsson2022context,mcdougall2024copy}), these interventions treat each attention head as an atomic scalar carrier. In structured scientific inputs—where a prompt partitions cleanly into disjoint semantic fields such as chemical formula, atomic properties, space group, and individual lattice constants ($a, b, c$)—a single attention head can simultaneously attend to two competing fields and inject opposing causal vectors into the residual stream. Whole-head ablation removes both fields simultaneously, causing their downstream effects to cancel out and leaving the head invisible to standard localization metrics.
+
+We demonstrate this phenomenon directly in CrystaLLM (25M and 200M parameters) by constructing a controlled \emph{digit-fingerprinting} conflict task on cubic perovskites ($\mathrm{BaTiO_3}$, $\mathrm{Pm\text{-}3m}$) where lattice parameters $a$ and $b$ are assigned conflicting values with disjoint decimals ($a = A.1357$, $b = B.2468$). Rather than reconciling the conflict or consistently copying one source, CrystaLLM frequently produces \emph{hybrid (chimeric) outputs}—taking the integer digit from one source and the fractional digits from the other ($35.7\%$ in 25M, $50.0\%$ in 200M).
+
+To dissect the internal circuitry behind this behavior, we propose \textbf{SDCA-Path} (\emph{Source-Decomposed Causal Attribution to Downstream Neurons}). Our key technical observation is that in bias-free multi-head attention (and more generally in any linear output projection $W_O$), the pre-projection head vector at the final query position decomposes \emph{linearly and without approximation} across semantic source fields $g \in \mathcal{G}$: $z_{\ell,h} = \sum_{g \in \mathcal{G}} z_{\ell,h}^{(g)}$. By subtracting only $z_{\ell,h}^{(g)}$ and propagating the perturbed state through all subsequent nonlinear attention and MLP layers via an exact KV-cached single-token suffix evaluator, SDCA-Path captures both full nonlinear output logit shifts and per-neuron mediation in downstream MLPs.
+
+Our contributions are fourfold:
+\begin{enumerate}
+    \item \textbf{Methodological — SDCA-Path and the Cancellation Index:} We formalize source-decomposed causal attribution, an exact KV-cached $T_q=1$ suffix engine ($\le 6.9 \times 10^{-5}$ max discrepancy vs.\ full forward passes), the \emph{Cancellation Index} ($\mathrm{CI}$), and \emph{Asymmetric Source-Field Ablation}. Across 5 attribution baselines (Raw Attention, Kobayashi Value-Norm, Head DLA, Zero-Ablation, Mean-Ablation), we show that standard causal ablations fail to identify opposing-source \emph{tug-of-war} heads ($\rho(\mathrm{ToW}) = 0.019$ for 200M Zero-Ablation).
+    \item \textbf{Causal Discovery — Hidden Tug-of-War Circuits \& Mechanism Inversion:} We prove that $4/8$ (25M) and $5/8$ (200M) of the most active heads are masked by $\mathrm{CI} > 0.70$ (e.g., 200M Head 12.6: $S_{\mathrm{total}}=8.82$, $|\Delta_{\mathrm{ZA}}|=0.12$, $\mathrm{CI}=0.99$). Selective field removal reveals $12.83$-logit (25M) and $15.10$-logit (200M) bidirectional swings ($p < 10^{-6}$), with $52\text{--}86\%$ of head effects mediated through sparse digit-writer neurons in the final MLP. Moreover, scaling from 25M to 200M \emph{inverts} both hybrid output polarity ($b.a \to a.b$) and final-MLP override direction.
+    \item \textbf{Universality \& Methodological Audits:} We show that the tug-of-war circuit generalizes across three distinct crystal families and space groups ($\mathrm{BaTiO_3}$ $\mathrm{Pm\text{-}3m}$, $\mathrm{NaCl}$ $\mathrm{Fm\text{-}3m}$, $\mathrm{Si}$ $\mathrm{Fd\text{-}3m}$; $r = 0.866\text{--}0.950$) and survives decimal-swap controls. We also identify and fix two subtle pitfalls in the released codebase/probing setup: active eval-mode attention dropout inside PyTorch's SDPA call and uncentered Adam bias-decay corruption of linear probes.
+    \item \textbf{Physical World Models — Symmetry Phase Transitions & Causal Linear Steering:} Using zero-length-mismatch counterfactuals, we show that space-group embeddings switch CrystaLLM between copying and prior modes via a sharp binary latent phase transition ($\max |dP/d\lambda| = 16.2\text{--}20.0$) gated at Layer 0, and that lattice constants are linearly represented ($R^2 = 0.971\text{--}0.981$) along a single direction that causally steers eight held-out perovskites ($\bar{\rho} = 0.993 \pm 0.006$, $p = 0.0078$).
+\end{enumerate}
+
+\section{Related Work}
+
+\paragraph{Causal Circuit Discovery and Cancellation.}
+Mechanistic interpretability has mapped multi-head circuits via activation patching, path patching, and causal ablations \citep{elhage2021mathematical,olsson2022context,wang2023interpretability,goldowsky2023localizing,meng2022locating}. Prior work has highlighted \emph{inter-component} cancellation, such as copy-suppression heads counteracting induction heads \citep{mcdougall2024copy} and adaptive self-repair via late MLPs (\emph{Hydra effect}, \citealp{mcgrath2023hydra}). SDCA-Path differs fundamentally by resolving \emph{intra-head} cancellation across distinct input fields inside a single head, which inter-component ablations cannot separate.
+
+\paragraph{Vector-Norm and Context-Mixing Attribution.}
+Recognizing that raw attention weights ignore value transformations \citep{kobayashi2020attention}, norm-based and mixing methods such as Value-Weighted Norms \citep{kobayashi2020attention}, ALTI \citep{ferrando2022measuring}, and Value Zeroing \citep{mohebbi2023quantifying} quantify token-level contributions to contextual representations. Value Zeroing masks individual token value vectors to assess context mixing. SDCA-Path generalizes this intuition in two directions: (i) decomposing at the level of \emph{semantic field groups} rather than isolated tokens, enabling \emph{Asymmetric Source-Field Ablation} on conflicting structured constraints, and (ii) tracing the nonlinear downstream impact onto individual final-MLP neurons via direct logit attribution \citep{nostalgebraist2020interpreting,elhage2021mathematical}. As we verify in Section~\ref{sec:results}, Kobayashi norms correlate with unsigned activity $S_{ab}$ ($r=0.84\text{--}0.88$) but cannot detect signed opposing tug-of-war cancellation ($\rho(\mathrm{ToW})=0.25\text{--}0.28$).
+
+\paragraph{Linear Representations and Activation Steering.}
+The Linear Representation Hypothesis (LRH) posits that high-level concepts correspond to one-dimensional directions in residual space \citep{park2024linear} and can be manipulated at inference time via activation addition \citep{turner2023steering}. In scientific generative modeling, \citet{antunes2024crystal} introduced CrystaLLM and analyzed embedding similarities qualitatively. To our knowledge, this work provides the first causal circuit analysis, physical linear probing, and leave-one-out causal activation steering in crystallographic language models.
+
+\section{Methodology: SDCA-Path}
+\label{sec:method}
+
+\subsection{Exact Semantic-Field Decomposition}
+Consider a decoder-only Transformer with $L$ layers, $H$ heads per layer, embedding dimension $d$, head dimension $d_h = d/H$, and bias-free projection weights (as in CrystaLLM, \citealp{antunes2024crystal}). Let an input CIF token sequence $x_{1:T}$ be partitioned into $G = |\mathcal{G}|$ disjoint, contiguous semantic fields:
+\[
+\mathcal{G} = \{\text{formula},\; \text{props},\; \text{sg},\; \text{cell\_a},\; \text{cell\_b},\; \text{cell\_c}\}, \qquad \sum_{g \in \mathcal{G}} \mathbf{1}_{g}(s) = 1 \;\; \forall s \in \{1,\dots,T\}.
+\]
+At layer $\ell \in \{0,\dots,L-1\}$ and head $h \in \{0,\dots,H-1\}$, let $\alpha_{\ell,h} \in \mathbb{R}^{T}$ denote the attention weights from the final query position $T$ to all keys $s \le T$, and let $V_{\ell,h} \in \mathbb{R}^{T \times d_h}$ denote the value matrix. The pre-projection head output $z_{\ell,h} \in \mathbb{R}^{d_h}$ decomposes identically over fields:
+\begin{equation}
+z_{\ell,h} = \sum_{s=1}^{T} \alpha_{\ell,h}(s)\, V_{\ell,h}(s) = \sum_{g \in \mathcal{G}} z_{\ell,h}^{(g)}, \qquad
+z_{\ell,h}^{(g)} = \sum_{s=1}^{T} \big(\alpha_{\ell,h}(s)\, \mathbf{1}_g(s)\big)\, V_{\ell,h}(s).
+\label{eq:sdca_decomp}
+\end{equation}
+Because the output projection $W_{O,\ell}^{(h)} \in \mathbb{R}^{d \times d_h}$ has no bias (or equivalently, any bias is invariant across source removal), the head's contribution to the residual stream is strictly additive: $W_{O,\ell}^{(h)} z_{\ell,h} = \sum_{g \in \mathcal{G}} W_{O,\ell}^{(h)} z_{\ell,h}^{(g)}$. (In our experiments, $\max_{\ell} \|\sum_g z_{\ell}^{(g)} - z_{\ell}\|_{\infty} \le 2.38 \times 10^{-6}$.)
+
+\subsection{Source-Decomposed Causal Attribution and Cancellation Index}
+Given a target logit-difference metric $M(x) = \mathrm{logit}(y^{+}) - \mathrm{logit}(y^{-})$ at the final position $T$, we define the \textbf{Source-Decomposed Causal Attribution (SDCA)} of head $(\ell, h)$ reading field $g$ as the counterfactual change when subtracting only $z_{\ell,h}^{(g)}$ prior to $W_{O,\ell}$:
+\begin{equation}
+\Delta_{\mathrm{out}}(\ell, h, g) = M(x) - M\!\left(x \;\middle|\; z_{\ell,h} \leftarrow z_{\ell,h} - z_{\ell,h}^{(g)}\right).
+\label{eq:sdca_delta}
+\end{equation}
+A positive $\Delta_{\mathrm{out}}(\ell,h,g)$ indicates that field $g$ routed through $(\ell,h)$ supports $y^{+}$ over $y^{-}$, whereas a negative value indicates support for $y^{-}$. Importantly, unlike linear DLA, Equation~\eqref{eq:sdca_delta} propagates the surgical perturbation through all downstream layers $\ell+1,\dots,L-1$ and the final LayerNorm.
+
+To quantify how strongly opposing fields mask a head under standard whole-head zero-ablation $\Delta_{\mathrm{ZA}}(\ell,h) = M(x) - M(x \mid z_{\ell,h} \leftarrow \mathbf{0})$, we define the total source activity $S_{\mathrm{total}}(\ell,h) = \sum_{g \in \mathcal{G}} |\Delta_{\mathrm{out}}(\ell,h,g)|$, the opposing lattice activity $S_{ab}(\ell,h) = |\Delta_{\mathrm{out}}(\ell,h,\text{cell\_a})| + |\Delta_{\mathrm{out}}(\ell,h,\text{cell\_b})|$, the \textbf{Tug-of-War score}, and the \textbf{Cancellation Index}:
+\begin{equation}
+\mathrm{ToW}(\ell, h) = \mathbf{1}[\Delta_a \Delta_b < 0]\, \min(|\Delta_a|, |\Delta_b|), \qquad
+\mathrm{CI}(\ell, h) = 1 - \frac{|\Delta_{\mathrm{ZA}}(\ell, h)|}{S_{\mathrm{total}}(\ell, h) + \epsilon},
+\label{eq:ci_tow}
+\end{equation}
+where $\Delta_a = \Delta_{\mathrm{out}}(\ell,h,\text{cell\_a})$, $\Delta_b = \Delta_{\mathrm{out}}(\ell,h,\text{cell\_b})$, and $\epsilon = 10^{-6}$. When $\mathrm{CI} \to 1$, the head carries substantial causal traffic ($S_{\mathrm{total}} \gg 0$) whose opposing components cancel in $\Delta_{\mathrm{ZA}}$.
+
+\subsection{Asymmetric Source-Field Ablation and SDCA-Path}
+While Equation~\eqref{eq:sdca_delta} measures single-head effects, we validate hidden tug-of-war circuits causally via \textbf{Asymmetric Source-Field Ablation}: on a target set of heads $\mathcal{H}$, we compare (i) whole-head zero-ablation ($z_{\ell,h} \leftarrow \mathbf{0}$ for $(\ell,h)\in\mathcal{H}$), (ii) selective $\text{cell\_a}$ removal ($z_{\ell,h} \leftarrow z_{\ell,h} - z_{\ell,h}^{(\text{cell\_a})}$), and (iii) selective $\text{cell\_b}$ removal ($z_{\ell,h} \leftarrow z_{\ell,h} - z_{\ell,h}^{(\text{cell\_b})}$).
+
+To connect attention routing to downstream MLPs (\textbf{SDCA-Path}), let $a^{\mathrm{base}} \in \mathbb{R}^{4d}$ be the baseline post-GELU activation vector of the final MLP layer ($L-1$) at position $T$, and let $W_{\mathrm{proj}} \in \mathbb{R}^{d \times 4d}$ be its output matrix. Freezing the final LayerNorm standard deviation $\sigma_{\mathrm{LN}}$ at its baseline value and centering each column $\tilde{W}_{\mathrm{proj}} = W_{\mathrm{proj}} - \bar{W}_{\mathrm{proj}}$, neuron $j$'s unit DLA onto $y^{+} - y^{-}$ is $u_j = \big((\gamma_{\mathrm{LN}} \odot (W_{U}[y^{+}] - W_{U}[y^{-}])) / \sigma_{\mathrm{LN}}\big)^\top \tilde{W}_{\mathrm{proj}, :, j}$. Under intervention $(\ell, h, g)$ yielding perturbed activation $a^{\mathrm{abl}(\ell,h,g)}$, the neuron-level path attribution and total final-MLP mediation share are:
+\begin{equation}
+\Delta_{\mathrm{path}}\big((\ell,h,g) \to n_j\big) = \left(a_j^{\mathrm{base}} - a_j^{\mathrm{abl}(\ell,h,g)}\right) u_j, \qquad
+\Delta_{\mathrm{MLP}} = \sum_{j=1}^{4d} \Delta_{\mathrm{path}}\big((\ell,h,g) \to n_j\big).
+\label{eq:sdca_path}
+\end{equation}
+
+\subsection{Exact KV-Cached Single-Token Suffix Evaluator}
+Running $L \cdot H \cdot (G + 1)$ full forward passes (e.g., $256 \times 7 = 1{,}792$ passes for 200M) over sequence length $T \approx 115$ is computationally wasteful because every intervention in SDCA-Path modifies \emph{only the final token position} $T$. In a causal Transformer, hidden states and key-value pairs for all prefix tokens $1,\dots,T-1$ at all layers $m > \ell$ are strictly invariant. Algorithm~\ref{alg:kv_sdca} caches $(K_{m, 1:T-1}, V_{m, 1:T-1})$ once and evaluates each intervention with a $T_q = 1$ suffix pass, achieving a $\sim 15\times$ speedup on 200M ($38.4\text{ s}$ total for all 256 heads $\times$ 6 fields + 256 zero-ablations on batch $B=42$) with exact numerical agreement ($\max |\Delta_{\mathrm{fast}} - \Delta_{\mathrm{full}}| \le 6.9 \times 10^{-5}$).
+
+\begin{algorithm}[t]
+\caption{Exact KV-Cached Batched SDCA-Path}
+\label{alg:kv_sdca}
+\begin{algorithmic}[1]
+\REQUIRE Model $f_\theta$ ($L$ layers, $H$ heads), batch $X \in \mathbb{Z}^{B \times T}$, disjoint field masks $\{\mathbf{1}_g\}_{g \in \mathcal{G}}$, target tokens $(y^+, y^-)$.
+\STATE Run one baseline pass $f_\theta(X)$: cache block inputs $x_{\mathrm{in},\ell}[:,T]$, prefix KV tensors $(K_{\ell,1:T-1}, V_{\ell,1:T-1})$, last-position attention $\alpha_\ell[:,T]$, values $V_\ell$, pre-projection $z_\ell$, and baseline $a^{\mathrm{base}}_{\mathrm{MLP}_{L-1}}$, $\sigma_{\mathrm{LN}}$, $M_{\mathrm{base}}$.
+\STATE Compute $z_{\ell,h}^{(g)} = \sum_s (\alpha_{\ell,h}(s) \mathbf{1}_g(s)) V_{\ell,h}(s)$ and verify $\max_\ell \|\sum_g z_\ell^{(g)} - z_\ell\|_\infty < 10^{-4}$.
+\STATE Define $\textsc{SuffixEval}(\ell_0, \tilde{z}_{\ell_0})$: inject $\tilde{z}_{\ell_0}$ at layer $\ell_0$ ($T_q=1$), propagate layers $m=\ell_0+1,\dots,L-1$ concatenating cached $(K_{m,1:T-1}, V_{m,1:T-1})$ with single-token $(k_{m,T}, v_{m,T})$, and return $M$ and $a_{\mathrm{MLP}_{L-1}}$.
+\FOR{$\ell = 0$ to $L-1$ \textbf{and} $h = 0$ to $H-1$}
+    \STATE Compute $\Delta_{\mathrm{ZA}}(\ell,h) = M_{\mathrm{base}} - \textsc{SuffixEval}(\ell, z_\ell\text{ with } z_{\ell,h}\!\leftarrow\! \mathbf{0})$.
+    \FOR{$g \in \mathcal{G}$}
+        \STATE $M_g, a_g \leftarrow \textsc{SuffixEval}(\ell, z_\ell\text{ with } z_{\ell,h}\!\leftarrow\! z_{\ell,h} - z_{\ell,h}^{(g)})$.
+        \STATE Record $\Delta_{\mathrm{out}}(\ell,h,g) = M_{\mathrm{base}} - M_g$ and $\Delta_{\mathrm{path}}((\ell,h,g)\to n_j) = (a^{\mathrm{base}}_j - a_{g,j})\,u_j$.
+    \ENDFOR
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}
+
+\section{Experimental Setup and Diagnostic Protocols}
+
+\paragraph{Models and Codebase Audit Fixes.}
+We evaluate the two pretrained main-dataset checkpoints released by \citet{antunes2024crystal}: \texttt{crystallm\_v1\_small} ($25.36\text{M}$ parameters, $L=8$, $H=8$, $d=512$, MLP width $2{,}048$) and \texttt{crystallm\_v1\_large} ($201.74\text{M}$ parameters, $L=16$, $H=16$, $d=1{,}024$, MLP width $4{,}096$), both using the official 371-token \texttt{CIFTokenizer} and official whitespace-stripped prompt formatting sorted by electronegativity (see Appendix~\ref{app:audit}). During auditing, we identified a critical bug in \texttt{CausalSelfAttention.forward}: \texttt{scaled\_dot\_product\_attention} passed \texttt{dropout\_p=self.dropout} ($0.1$) unconditionally, leaving 10\% attention dropout active during \texttt{model.eval()} and corrupting small-effect patching measurements. Fixing this to \texttt{self.dropout if self.training else 0.0} restores exact bitwise determinism across both 25M and 200M models.
+
+\paragraph{Digit-Fingerprinting Conflict Task \& Controls.}
+For cubic $\mathrm{BaTiO_3}$ (\texttt{Pm-3m\_sg}), we supply prompts ending in \texttt{\_cell\_length\_c } with conflicting lattice lengths $a = A.1357$ and $b = B.2468$ across all $42$ ordered pairs $A \neq B \in \{3,\dots,9\}$. Because the fractional digits of $a$ and $b$ are completely disjoint, every generated digit of $c$ can be uniquely traced to source $a$, source $b$, or neither. This yields two crisp decision points: \textbf{K1} (integer digit after \texttt{\_cell\_length\_c }) and \textbf{K2} (first fractional digit after \texttt{\_cell\_length\_c X.}). To rule out digit-value preference confounds, we run a \textbf{Decimal-Swap Control} ($a = A.2468$, $b = B.1357$) and align its K2 metric ($\mathrm{logit}(a\text{-dec}) - \mathrm{logit}(b\text{-dec})$) so positive attribution always reflects $a$-preference. For cross-family universality, we repeat the full K2 sweep on $\mathrm{NaCl}$ (\texttt{Fm-3m\_sg}) and $\mathrm{Si}$ (\texttt{Fd-3m\_sg}).
+
+\paragraph{Statistical Rigor and Baselines.}
+We benchmark SDCA against five standard interpretability baselines: (i) Raw Attention ($a+b$), (ii) Kobayashi Value-Weighted Norm ($\|z_a W_O^\top\|_2 + \|z_b W_O^\top\|_2$, \citealp{kobayashi2020attention}), (iii) Head DLA, (iv) Whole-Head Zero-Ablation ($|\Delta_{\mathrm{ZA}}|$), and (v) Whole-Head Mean-Ablation ($|\Delta_{\mathrm{MA}}|$). All asymmetric interventions report $10{,}000$-resample bootstrap 95\% confidence intervals and two-sided paired Wilcoxon signed-rank $p$-values.
+
+\paragraph{Symmetry Phase Transitions, Probing, and LOO Causal Steering.}
+To isolate space-group control without sequence-length mismatch, we construct identical-length prompts ($T=111$) for $\mathrm{BaTiO_3}$ with $a=b=8.8800$ differing only at the space-group token (\texttt{Pm-3m\_sg} copying mode $c=8.8800$ vs.\ \texttt{P4mm\_sg} prior/OOD mode) and linearly interpolate its embedding $e(\lambda) = (1-\lambda)e_{\mathrm{cubic}} + \lambda e_{\mathrm{other}}$ over $\lambda \in [0,1]$. For physical world-model probing, we evaluate 5-fold CV \texttt{RidgeCV} with \texttt{StandardScaler} across 45 cubic perovskites ($ABO_3$, \texttt{Pm-3m\_sg}) predicting both model-predicted $a_{\mathrm{pred}}$ and physical mean cation radius $r_{\mathrm{avg}}$, and perform \textbf{Leave-One-Out (LOO) Causal Linear Steering} on 8 diverse held-out perovskites ($\alpha \in [-4\sigma, +4\sigma]$, 17 steps) against matched random orthogonal unit directions.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Intra-Head Cancellation Breaks Standard Ablations}
+\label{sec:cancellation}
+
+\begin{table}[t]
+\centering
+\caption{Attribution baseline benchmark against SDCA opposing-source ground truth ($S_{ab} = |\Delta_a|+|\Delta_b|$ and $\mathrm{ToW}$) on $\mathrm{BaTiO_3}$ \texttt{Pm-3m\_sg} (K2). Standard ablations fail to rank tug-of-war heads ($\rho(\mathrm{ToW}) \le 0.37$), and 200M Mean-Ablation recalls only $1/8$ of the Top-8 active heads.}
+\label{tab:baselines}
+\small
+\begin{tabular}{lcccccccccc}
+\toprule
+& \multicolumn{5}{c}{\textbf{25M} (64 heads, hybrid $n=23$)} & \multicolumn{5}{c}{\textbf{200M} (256 heads, $n=42$)} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+\textbf{Baseline Method} & $\rho(S_{ab})$ & $r(S_{ab})$ & Top8-$S_{ab}$ & $\rho(\mathrm{ToW})$ & Top5-ToW & $\rho(S_{ab})$ & $r(S_{ab})$ & Top8-$S_{ab}$ & $\rho(\mathrm{ToW})$ & Top5-ToW \\
+\midrule
+Raw Attention ($a+b$)        & 0.793 & 0.767 & \textbf{1.00} & 0.181 & 0.40 & 0.793 & 0.666 & 0.75 & 0.190 & \textbf{0.80} \\
+Kobayashi Value-Norm ($a+b$) & \textbf{0.809} & \textbf{0.840} & 0.88 & 0.277 & \textbf{1.00} & \textbf{0.844} & \textbf{0.875} & \textbf{0.88} & 0.246 & \textbf{0.80} \\
+Head DLA ($|\mathrm{DLA}|$)  & 0.243 & 0.555 & 0.38 & 0.343 & 0.40 & 0.261 & 0.557 & 0.50 & 0.152 & 0.00 \\
+Whole Zero-Ablation ($|\Delta_{\mathrm{ZA}}|$) & 0.594 & 0.682 & 0.50 & 0.166 & 0.40 & 0.481 & 0.678 & 0.62 & 0.019 & 0.20 \\
+Whole Mean-Ablation ($|\Delta_{\mathrm{MA}}|$) & 0.404 & 0.747 & 0.75 & \textbf{0.367} & \textbf{1.00} & 0.406 & 0.384 & 0.12 & \textbf{0.309} & 0.20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Hidden tug-of-war heads vs.\ pure-source heads uncovered by SDCA on $\mathrm{BaTiO_3}$ (K2). Whole-head zero-ablation ($|\Delta_{\mathrm{ZA}}|$) misses heads with high Cancellation Index ($\mathrm{CI} > 0.70$).}
+\label{tab:heads}
+\small
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Model} & \textbf{Head} & $S_{\mathrm{total}}$ & $|\Delta_{\mathrm{ZA}}|$ & $\mathrm{CI}$ & $\Delta(\text{cell\_a})$ & $\Delta(\text{cell\_b})$ & $\mathrm{ToW}$ & \textbf{Functional Role} \\
+\midrule
+\multirow{5}{*}{25M ($n=23$)}
+ & 5.0 & 6.63 & 3.81 & 0.43 & $+1.35$ & $-5.24$ & 1.35 & $b$-dominant induction \\
+ & \textbf{5.1} & \textbf{6.46} & 0.85 & \textbf{0.87} & $+3.59$ & $-2.86$ & \textbf{2.86} & Hidden tug-of-war \\
+ & \textbf{5.7} & \textbf{5.90} & \textbf{0.41} & \textbf{0.93} & $+2.79$ & $-3.10$ & \textbf{2.79} & Hidden tug-of-war \\
+ & 5.6 & 4.42 & 3.13 & 0.29 & $+3.73$ & $-0.67$ & 0.67 & Pure $a$-biased \\
+ & \textbf{5.4} & 3.71 & 0.91 & \textbf{0.75} & $+1.43$ & $-2.26$ & 1.43 & Tug-of-war induction \\
+\midrule
+\multirow{5}{*}{200M ($n=42$)}
+ & \textbf{12.6}  & \textbf{8.82} & \textbf{0.12} & \textbf{0.99} & $+4.37$ & $-4.44$ & \textbf{4.37} & Completely masked tug-of-war \\
+ & 11.10 & 8.21 & 8.21 & 0.00 & $-0.20$ & $-8.00$ & 0.00 & Pure $b$-induction (homolog of 5.0) \\
+ & \textbf{10.1}  & 5.79 & 1.47 & \textbf{0.75} & $+2.18$ & $-3.60$ & 2.18 & Tug-of-war \\
+ & 12.8  & 5.30 & 2.24 & 0.58 & $+3.79$ & $-1.50$ & 1.50 & $a$-biased (homolog of 5.6) \\
+ & \textbf{13.13} & 4.80 & 0.84 & \textbf{0.82} & $+1.90$ & $-2.83$ & 1.90 & Hidden tug-of-war \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Figure~\ref{fig:blindspot}a--b and Table~\ref{tab:heads}, SDCA reveals severe intra-head cancellation in both models. In 25M, $4/8$ of the Top-8 most active heads have $\mathrm{CI} > 0.70$, led by Head 5.1 ($\mathrm{CI}=0.87$) and Head 5.7 ($\mathrm{CI}=0.93$, $|\Delta_{\mathrm{ZA}}|=0.41$ vs.\ $S_{\mathrm{total}}=5.90$). In 200M, cancellation intensifies: $5/8$ of the Top-8 heads have $\mathrm{CI} > 0.70$, and the single most active head in the entire 256-head model—\textbf{Head 12.6} ($S_{\mathrm{total}}=8.82$)—exhibits $|\Delta_{\mathrm{ZA}}| = 0.12$ ($\mathrm{CI}=0.99$) because $\Delta(\text{cell\_a}) = +4.37$ and $\Delta(\text{cell\_b}) = -4.44$ cancel almost identically.
+
+Table~\ref{tab:baselines} explains why existing methods miss this circuit: Whole-Head Zero-Ablation achieves $\rho(\mathrm{ToW}) = 0.166$ (25M) and $0.019$ (200M); Mean-Ablation fares worse on Top-8 $S_{ab}$ recall in 200M ($0.12$); Head DLA misses the circuit because Layer 5 / Layer 12 heads act indirectly via final MLPs ($|\mathrm{DLA}| \le 0.37$); and while Kobayashi Value-Norm achieves high unsigned correlation ($r(S_{ab}) = 0.840\text{--}0.875$), it is blind to causal sign ($\rho(\mathrm{ToW}) = 0.246\text{--}0.277$).
+
+Asymmetric Source-Field Ablation (Figure~\ref{fig:blindspot}c) provides definitive causal proof. On 25M's hidden pair $\{5.1, 5.7\}$ ($n=23$ hybrids), whole-head zero-ablation shifts $\mathrm{logit}('1')-\mathrm{logit}('2')$ from $+2.288$ ($[+0.244, +4.379]$) to $+2.044$ ($[-0.011, +4.277]$, Wilcoxon $p = 0.731$, flip rate unchanged at $30.4\%$). Yet selectively removing only $\text{cell\_a}$ collapses the metric to \textbf{$-4.243$} ($[-6.273, -2.050]$, $87.0\%$ predicting `'2'`, $p = 2.38\times 10^{-7}$), whereas removing only $\text{cell\_b}$ drives it to \textbf{$+8.586$} ($[+6.762, +10.450]$, $4.3\%$ predicting `'2'`, $p = 2.38\times 10^{-7}$)—a $12.83$-logit swing. In 200M $\{12.6, 10.1\}$ ($n=42$), whole-head ZA is likewise non-significant ($-1.595 \to +0.113$, $p = 0.145$), while $-\text{cell\_a}$ vs.\ $-\text{cell\_b}$ induces a \textbf{$15.10$-logit bidirectional swing} ($-8.435$ vs.\ $+6.661$, both $p = 4.55\times 10^{-13}$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_sdca_blindspot_and_asymmetric.pdf}
+  \caption{\textbf{Intra-head cancellation and causal proof.} (a,b) Whole-head zero-ablation $|\Delta_{\mathrm{ZA}}|$ vs.\ SDCA total source activity $S_{\mathrm{total}}$ across all 64 (25M) and 256 (200M) heads, colored by Cancellation Index ($\mathrm{CI}$). Heads 5.1, 5.7, 12.6 ($\mathrm{CI}=0.99$), and 13.13 sit in the upper-left blind spot. (c) Asymmetric Source-Field Ablation with 95\% bootstrap CIs: whole ZA is statistically null, whereas selective removal of $\text{cell\_a}$ or $\text{cell\_b}$ drives massive opposite shifts ($p < 10^{-6}$).}
+  \label{fig:blindspot}
+\end{figure}
+
+\subsection{Scale-Induced Mechanism Inversion and SDCA-Path to Final-MLP Neurons}
+\label{sec:inversion}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_overview_and_scaling.pdf}
+  \caption{\textbf{Scaling from 25M to 200M preserves relative depth while inverting mechanism polarity.} (a) On 42 conflicting $\mathrm{BaTiO_3}$ pairs, 25M produces $b.a$ hybrids ($35.7\%$, swap $33.3\%$), whereas 200M always copies $a$'s integer ($42/42$) and shifts to $a.b$ hybrids ($50.0\%$, swap $47.6\%$). (b) Competition localizes to relative depth $\approx 70\text{--}80\%$ in both models. (c) Conditional final-block decomposition reveals that 25M MLP7 overrides $b \to a$ ($-2.19 \to +2.29$), whereas 200M MLP15 pulls $a \to b$ ($+13.53 \to -1.60$).}
+  \label{fig:overview}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_sdca_path_and_neurons.pdf}
+  \caption{\textbf{SDCA-Path downstream attribution to final-MLP neurons.} (a) 25M $\Delta_{\mathrm{path}}$ matrix mapping Top-10 $(\text{head} \leftarrow \text{field})$ sources onto Top-8 `'1'`-writer and Top-5 `'2'`-writer neurons in MLP7; competing sources converge onto shared bottleneck neuron \texttt{n530}. (b) In 200M, $52\text{--}71\%$ of Top-10 head effects are mediated through MLP15. (c) Zeroing the top 10 (`0.5\%`) `'1'`-writer neurons in 25M MLP7 flips $95.7\%$ of hybrids to `'2'`.}
+  \label{fig:path}
+\end{figure}
+
+Scaling CrystaLLM by $8\times$ yields dramatically sharper physical priors—spontaneous tetragonal \texttt{P4mm\_sg} $\mathrm{BaTiO_3}$ shifts from $(a=3.522, c=6.093)$ \AA\ (25M) to $(a=3.969, c=4.070)$ \AA\ (200M, near experimental $3.99/4.03$ \AA)---and concentrates source competition at the same $\approx 70\text{--}80\%$ relative depth (Figure~\ref{fig:overview}b). Remarkably, however, hybrid errors persist ($35.7\% \to 50.0\%$) via a complete \textbf{mechanism inversion} (Figure~\ref{fig:overview}a,c):
+\begin{itemize}
+    \item In \textbf{25M}, the integer stage K1 follows $b$ on $23/41$ pairs ($b$ is larger more often in those splits), while MLP7 strongly overrides K2 toward $a$ ($\mathrm{pre\_L7} = -2.19 \to \mathrm{post\_Attn7} = -2.13 \to \mathrm{post\_MLP7} = +2.29$), producing $b.a$ hybrids.
+    \item In \textbf{200M}, K1 locks onto $a$ on $42/42$ pairs ($100\%$), and pre-final residual states strongly favor $a$'s decimal ($\mathrm{pre\_L15} = +13.53$, $\mathrm{post\_Attn15} = +11.32$), yet \textbf{MLP15 pulls the balance down to $-1.60$}, flipping $50.0\%$ of pairs into $a.b$ hybrids.
+\end{itemize}
+SDCA-Path (Figure~\ref{fig:path}) shows that $76.4\text{--}86.1\%$ (25M) and $52.1\text{--}71.0\%$ (200M) of the top $(\text{head} \leftarrow \text{field})$ causal effects flow through the final MLP. Rather than specialized ``conflict detectors,'' the top neurons are sparse \emph{digit writers} (e.g., 25M \texttt{n1296} aligned with `'1'` at $+0.90$, active $5.14$ on consistent $.1357$ controls; \texttt{n530} aligned with `'2'` at $+1.19$, active $5.34$ on $.2468$ controls). Both $a$-promoting and $b$-promoting SDCA paths converge with opposite signs onto \texttt{n530} (Figure~\ref{fig:path}a: $5.0\!\leftarrow\!\text{cell\_b}$ drives $-1.12$, $5.1\!\leftarrow\!\text{cell\_b}$ drives $-0.71$, while $5.6\!\leftarrow\!\text{cell\_a}$ contributes $+0.64$ and $5.1\!\leftarrow\!\text{cell\_a}$ contributes $+0.50$). Zeroing just the top 10 `'1'`-writer neurons ($0.5\%$ of MLP7) flips $95.7\%$ of 25M hybrids to `'2'` ($100\%$ by $k=20$; Figure~\ref{fig:path}c).
+
+\subsection{Cross-Family Circuit Universality and Decimal-Swap Controls}
+\label{sec:universality}
+
+\begin{table}[t]
+\centering
+\caption{Cross-family circuit universality and decimal-swap control across $\mathrm{BaTiO_3}$ (\texttt{Pm-3m}), $\mathrm{BaTiO_3}$-swap ($a=.2468, b=.1357$), $\mathrm{NaCl}$ (\texttt{Fm-3m}), and $\mathrm{Si}$ (\texttt{Fd-3m}). Asymmetric swings on $\{5.1, 5.7\}$ (25M) and $\{12.6, 10.1\}$ (200M) replicate across all chemistries.}
+\label{tab:cross}
+\small
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Model} & \textbf{Condition} & Hybrid & $r(\text{vs. BaTiO}_3)$ & Base & Whole ZA & $-\text{cell\_a}$ & $-\text{cell\_b}$ & Swing ($-b$ vs.\ $-a$) \\
+\midrule
+\multirow{4}{*}{25M}
+ & $\mathrm{BaTiO_3}$ (\texttt{Pm-3m})      & 0.357 (b.a) & 1.000 & $+2.29$ & $+2.04$ & $-4.24$ & $+8.59$ & $12.83$ \\
+ & $\mathrm{BaTiO_3}$-swap (\texttt{Pm-3m}) & 0.333 (b.a) & 0.883 & $-0.18$ & $-4.02$ & $-8.00$ & $+3.49$ & $11.49$ \\
+ & $\mathrm{NaCl}$ (\texttt{Fm-3m})         & 0.476 (b.a) & 0.866 & $+2.54$ & $+1.65$ & $-3.87$ & $+8.02$ & $11.89$ \\
+ & $\mathrm{Si}$ (\texttt{Fd-3m})           & 0.357 (b.a) & 0.922 & $+2.86$ & $+0.45$ & $-4.91$ & $+8.05$ & $12.96$ \\
+\midrule
+\multirow{4}{*}{200M}
+ & $\mathrm{BaTiO_3}$ (\texttt{Pm-3m})      & 0.500 (a.b) & 1.000 & $-1.60$ & $+0.11$ & $-8.44$ & $+6.66$ & $15.10$ \\
+ & $\mathrm{BaTiO_3}$-swap (\texttt{Pm-3m}) & 0.476 (a.b) & 0.779 & $-2.64$ & $-1.92$ & $-6.18$ & $+1.43$ & $7.61$ \\
+ & $\mathrm{NaCl}$ (\texttt{Fm-3m})         & 0.429 (a.b) & 0.927 & $+0.71$ & $-3.33$ & $-7.27$ & $+4.48$ & $11.75$ \\
+ & $\mathrm{Si}$ (\texttt{Fd-3m})           & 0.786 (a.b) & \textbf{0.950} & $-12.09$ & $-9.93$ & $-15.84$ & $-6.25$ & $9.59$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:cross} and Figure~\ref{fig:universality}b establish that the SDCA circuit is chemistry-independent. Across all heads $\times$ 2 lattice fields ($[\text{cell\_a}, \text{cell\_b}]$), SDCA vectors for ternary perovskite $\mathrm{BaTiO_3}$, binary rocksalt $\mathrm{NaCl}$, and elemental diamond-cubic $\mathrm{Si}$ correlate at $r = 0.866\text{--}0.922$ (25M) and \textbf{$r = 0.907\text{--}0.950$} (200M). Swapping the decimals ($a=.2468, b=.1357$) preserves hybrid rates ($35.7\% \to 33.3\%$ in 25M; $50.0\% \to 47.6\%$ in 200M) and yields strong circuit correlation ($r = 0.883$ and $0.779$), confirming positional rather than digit-identity control. Asymmetric interventions swing cleanly by $7.61\text{--}15.10$ logits in every tested family.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_universality_and_baselines.pdf}
+  \caption{\textbf{Baseline failure modes and cross-family universality.} (a) Correlation with tug-of-war score ($\rho(\mathrm{ToW})$) and Top-8 $S_{ab}$ recall across 5 baselines. (b) Consistent asymmetric $-\text{cell\_a}$ vs.\ $-\text{cell\_b}$ swings across crystal families and swapped decimals in both 25M and 200M.}
+  \label{fig:universality}
+\end{figure}
+
+\subsection{Symmetry Phase Transitions and Causal Linear Physical World Models}
+\label{sec:worldmodel}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_phase_transition_and_steering.pdf}
+  \caption{\textbf{Physical world models inside CrystaLLM.} (a) Interpolating the single \texttt{sg} token embedding between \texttt{Pm-3m\_sg} and \texttt{P4mm\_sg} triggers a step-like binary phase transition ($\max |dP/d\lambda| = 16.2$ in 25M, $20.0$ in 200M). (b) 45-perovskite 5-fold CV $R^2$ for predicted lattice length $a_{\mathrm{pred}}$ and cation radius $r_{\mathrm{avg}}$. (c) Leave-one-out causal linear steering across held-out perovskites (dotted lines: matched random orthogonal controls).}
+  \label{fig:worldmodel}
+\end{figure}
+
+\paragraph{Symmetry-Gating Phase Transition.}
+Under zero-length-mismatch counterfactuals ($T=111$, differing solely at the space-group token $\mathrm{sg\_pos} = 89$), position $\times$ layer residual patching in 25M shows that $100\%$ of the causal symmetry signal resides at $\mathrm{sg\_pos}$ in the embedding layer, teleports immediately at Layer 0 output ($98.7\%$) to the final query token, and stays there through Layer 7 ($100\%$). Component patching and 6-field SDCA reveal a U-shaped symmetry gate: early MLPs (\texttt{MLP0}: $61.3\%$ in 25M; \texttt{MLP0--2}: $24.4\% / 32.8\% / 19.1\%$ in 200M) fed by Layer-0 $\text{sg}$-reading heads (25M: $0.4, 0.1$; 200M: $0.3, 0.6, 0.15$) establish the mode, while the final MLP (\texttt{MLP7}: $65.9\%$; \texttt{MLP15}: $55.6\%$) writes the regime. Linearly interpolating the $\mathrm{sg}$ embedding between \texttt{Pm-3m\_sg} and \texttt{P4mm\_sg} produces a sharp, switch-like phase transition that steepens with scale (Figure~\ref{fig:worldmodel}a: $\max |dP('8')/d\lambda| = 16.21$ at $\lambda_c=0.500$ in 25M; $20.00$ at $\lambda_c=0.575$ in 200M).
+
+\paragraph{Linear Probing and 8-Perovskite LOO Causal Steering.}
+Once an uncentered-target Adam weight-decay bug in our initial probing setup is corrected via \texttt{RidgeCV} (Appendix~\ref{app:audit}), 45 cubic perovskites show high linear readability of both $a_{\mathrm{pred}}$ (5-fold CV $R^2 = 0.981$ at L7 in 25M, $\mathrm{MAE}=0.0199$ \AA; $R^2 = 0.971$ at L14 in 200M, $\mathrm{MAE}=0.0250$ \AA) and average cation radius $r_{\mathrm{avg}}$ ($R^2 = 0.980\text{--}0.984$; Figure~\ref{fig:worldmodel}b). Crucially, Table~\ref{tab:steering} and Figure~\ref{fig:worldmodel}c prove causal sufficiency via Leave-One-Out steering across 8 diverse perovskites: adding $\alpha \hat{w}$ learned from the remaining 44 perovskites smoothly and monotonically shifts generated lattice constants across all $8/8$ compounds ($\bar{\rho} = 0.985 \pm 0.015$ in 25M L4; $\bar{\rho} = 0.993 \pm 0.006$ in 200M L12), with 200M achieving a $16.4\times$ larger dynamic span ($0.475$ \AA\ vs.\ $0.029$ \AA\ random control, Wilcoxon $p = 0.0078$).
+
+\begin{table}[t]
+\centering
+\caption{Summary of 8-Perovskite Leave-One-Out Causal Linear Steering ($\alpha \in [-4\sigma, +4\sigma]$, 17 steps; full per-compound breakdown in Appendix Table~\ref{tab:loo_full}). All $8/8$ perovskites produce $17/17$ valid CIF numbers.}
+\label{tab:steering}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Model (Layer)} & \textbf{Mean $\rho_{\mathrm{steer}}$} & \textbf{Mean $|\rho_{\mathrm{rand}}|$} & \textbf{Wilcoxon $p$ ($\rho$)} & \textbf{Mean Span (\AA)} & \textbf{Rand Span (\AA)} & \textbf{Wilcoxon $p$ (Span)} \\
+\midrule
+25M (L4)  & $0.985 \pm 0.015$ & $0.792 \pm 0.256$ & 0.0078 & $0.104$ & $0.028$ & 0.0078 \\
+200M (L12) & \textbf{0.993 $\pm$ 0.006} & $0.574 \pm 0.298$ & 0.0078 & \textbf{0.475} & $0.029$ & 0.0078 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion, Limitations, and Broader Impact}
+\label{sec:discussion}
+
+\paragraph{Why Intra-Head Cancellation Emerges.}
+Why do attention heads in both 25M and 200M learn to pack opposing $\text{cell\_a}$ and $\text{cell\_b}$ causal signals inside the same head? In normal CIF training files for cubic crystals ($a = b = c$), attending to both $a$ and $b$ provides redundant confirmation of the shared cell edge. Under conflicting prompts, however, a head that reads both positions with aligned value subspaces maps $a$ and $b$ into opposing token preferences, turning a shared-edge verifier into a tug-of-war bottleneck. Standard component-level ablations therefore undercount precisely the heads responsible for cross-field integration.
+
+\paragraph{Limitations.}
+First, our empirical study focuses on one open-source model family (CrystaLLM 25M and 200M). While we demonstrate generalization across perovskites, rocksalts, and diamond-cubic crystals, evaluating SDCA-Path on other structured scientific modalities (e.g., SMILES reaction predictors, protein sequence models, or tool-calling JSON schemas) is an important next step. Second, SDCA assumes additivity across field projections inside attention blocks, which holds identically prior to $W_O$; interactions \emph{between} fields inside downstream MLPs are captured in $\Delta_{\mathrm{out}}$ individually rather than as higher-order Shapley coalitions. Finally, our steering experiments manipulate cubic lattice parameters; extending linear steering to anisotropic $c/a$ axial ratios or space-group conditioning remains future work.
+
+\paragraph{Broader Impact.}
+Generative crystal models are increasingly used to propose candidate inorganic materials under user-specified constraints. Showing that CrystaLLM resolves conflicting constraints via brittle hybrid stitching ($36\text{--}50\%$ rate even at 200M scale) highlights a concrete safety and reliability failure mode, while our causal linear steering and symmetry-gating diagnostics suggest practical avenues for verifiable constraint adherence.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\newpage
+\appendix
+
+\section{Methodological Audit Notes}
+\label{app:audit}
+During preliminary experiments, we uncovered three methodological pitfalls worth documenting for future mechanistic interpretability studies on CrystaLLM:
+\begin{enumerate}
+    \item \textbf{Eval-Mode Attention Dropout Bug:} Line 81 of \texttt{crystallm/\_model.py} originally passed \texttt{dropout\_p=self.dropout} ($0.1$) to \texttt{torch.nn.functional.scaled\_dot\_product\_attention} without checking \texttt{self.training}. Prior to our fix, repeated forward passes on identical prompts yielded stochastic probabilities (e.g., $P('3') = 0.955$ vs.\ $0.963$) and inflated single-head patching variance ($\pm 25\%$) into noise-free measurements whose deterministic values lie within $[-4.0\%, +4.8\%]$.
+    \item \textbf{Linear Probe Weight-Decay Artifact:} Training \texttt{nn.Linear(512, 1)} with \texttt{Adam(weight\_decay=0.1)} on uncentered lattice targets ($y \approx 5.5$ \AA) penalizes the bias toward zero, artificially inflating linear MAE to $2.215\text{--}2.353$ \AA\ across 16 rocksalt crystals (`Fm-3m`) and misleadingly suggesting nonlinear coding; replacing this with \texttt{StandardScaler + RidgeCV} lowers MAE to $0.045$ \AA\ (L4) and $0.083\text{--}0.086$ \AA\ LOOCV.
+    \item \textbf{Prompt Whitespace Alignment:} Official prompt generation (\texttt{bin/make\_prompt\_file.py}) strips leading whitespace from \texttt{get\_atomic\_props\_block\_for\_formula} and orders elements by electronegativity. Removing spurious leading spaces improves 25M cubic $\mathrm{BaTiO_3}$ accuracy from $4.0374$ \AA\ to $3.9904$ \AA\ (experimental $3.996$ \AA) and 200M \texttt{P4mm} from $(3.914, 4.060)$ \AA\ to $(3.969, 4.070)$ \AA.
+\end{enumerate}
+
+\section{Full 8-Perovskite Leave-One-Out Steering Results}
+\label{app:steering}
+
+\begin{table}[h]
+\centering
+\caption{Per-compound Leave-One-Out Causal Linear Steering over $\alpha \in [-4\sigma, +4\sigma]$ (17 steps; all compounds $17/17$ valid CIF numbers).}
+\label{tab:loo_full}
+\small
+\begin{tabular}{lcccccccccc}
+\toprule
+& \multicolumn{5}{c}{\textbf{25M (L4)}} & \multicolumn{5}{c}{\textbf{200M (L12)}} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+\textbf{Perovskite} & Base & Range (\AA) & Span & $\rho_{\mathrm{steer}}$ & Rand Span & Base & Range (\AA) & Span & $\rho_{\mathrm{steer}}$ & Rand Span \\
+\midrule
+$\mathrm{BaTiO_3}$ & 3.9904 & [3.9277, 4.0444] & 0.117 & $+0.996$ & 0.012 & 3.9947 & [3.7946, 4.1834] & 0.389 & $+0.998$ & 0.010 \\
+$\mathrm{SrTiO_3}$ & 3.9066 & [3.8322, 3.9484] & 0.116 & $+0.992$ & 0.018 & 3.9349 & [3.7590, 4.1287] & 0.370 & $+0.995$ & 0.041 \\
+$\mathrm{CaTiO_3}$ & 3.8326 & [3.7720, 3.9048] & 0.133 & $+0.993$ & 0.056 & 3.8359 & [3.6570, 4.0688] & 0.412 & $+0.995$ & 0.016 \\
+$\mathrm{BaZrO_3}$ & 4.1832 & [4.1354, 4.2292] & 0.094 & $+0.993$ & 0.071 & 4.2537 & [4.1610, 4.3862] & 0.225 & $+0.979$ & 0.053 \\
+$\mathrm{SrZrO_3}$ & 4.1384 & [4.1056, 4.1746] & 0.069 & $+0.977$ & 0.027 & 4.1692 & [3.9707, 4.3493] & 0.379 & $+0.986$ & 0.051 \\
+$\mathrm{KNbO_3}$  & 3.9927 & [3.9064, 4.0744] & 0.168 & $+0.996$ & 0.009 & 3.9737 & [3.6566, 4.1450] & 0.488 & $+0.996$ & 0.011 \\
+$\mathrm{LaAlO_3}$ & 3.7722 & [3.7606, 3.7844] & 0.024 & $+0.949$ & 0.000 & 3.7552 & [3.6580, 4.5679] & 0.910 & $+0.992$ & 0.007 \\
+$\mathrm{BaSnO_3}$ & 4.1392 & [4.0692, 4.1792] & 0.110 & $+0.988$ & 0.030 & 4.1569 & [3.7044, 4.3352] & 0.631 & $+0.998$ & 0.041 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Digit-Wise Decision Delay and Final-MLP Sparsity}
+\label{app:sparsity}
+Under digit-wise logit lens across 41 valid conflicting $\mathrm{BaTiO_3}$ pairs vs.\ 14 true consistent ($a = b$) controls in 25M, conflict delays the mean decision layer from $[7.57, 7.07, 6.14, 5.79, 6.00]$ (consistent) to $[7.73, 7.68, 6.98, 7.02, 6.00]$ (conflicting), with the largest delay ($1.23$ layers) in the 3rd decimal digit. In 25M MLP7 ($2{,}048$ neurons), zero-ablating $k \in \{0, 1, 3, 5, 10, 20, 40, 100\}$ top `'1'`-writer neurons shifts hybrid mean $\mathrm{logit}('1') - \mathrm{logit}('2')$ across $+2.29 \to +0.35 \to -1.45 \to -3.12 \to -6.72 \to -11.82 \to -15.33 \to -18.74$ ($30.4\% \to 95.7\%$ at $k=10$, $100.0\%$ at $k=20$). In 200M MLP15 ($4{,}096$ neurons), zeroing $k \in \{0, 1, 5, 10, 20, 40, 100\}$ `'1'`-writers shifts $-1.60 \to -3.25 \to -6.39 \to -8.67 \to -11.37 \to -15.65 \to -22.30$ ($50.0\% \to 97.6\%$ at $k=100$).
+
+\section{Reproducibility}
+All experiments were executed deterministically on Apple Silicon (MPS) with Python 3.9 and PyTorch. The full script suite (\texttt{a\_davranis\_haritasi.py} through \texttt{p\_makale\_istatistik\_ve\_kontroller.py}), figure generator (\texttt{makale/figurler\_uret.py}), and raw exported arrays (\texttt{makale/veriler/makale\_verileri.npz}, \texttt{makale\_ozet.json}) reside in \texttt{antigravity\_deneyler/}.
+
+\end{document}
