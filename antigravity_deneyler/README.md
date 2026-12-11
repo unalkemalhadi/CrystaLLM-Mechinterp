@@ -495,4 +495,38 @@ BaTiO₃ (`Pm-3m_sg`, `41/42` geçerli, 23 hibrit), NaCl (`Fm-3m_sg`, `42/42`, 3
 >
 > 📄 **Tam ICML/ICLR/NeurIPS Makale Paketi:** [makale/main.tex](file:///Users/kemal/Desktop/bitirme_projesi/CrystaLLM/antigravity_deneyler/makale/main.tex), [makale/references.bib](file:///Users/kemal/Desktop/bitirme_projesi/CrystaLLM/antigravity_deneyler/makale/references.bib), [makale/README.md](file:///Users/kemal/Desktop/bitirme_projesi/CrystaLLM/antigravity_deneyler/makale/README.md), doğrulama verileri [p_makale_istatistik_ve_kontroller.py](file:///Users/kemal/Desktop/bitirme_projesi/CrystaLLM/antigravity_deneyler/p_makale_istatistik_ve_kontroller.py) ve 5 adet 300-DPI İngilizce figür (`makale/figures/`).
 
+---
+
+## Q. İsim mi, Sayılar mı? (Kimyasal Sembol vs. Atomik Özellik Tablosu) — `q_sembol_mu_ozellik_mi.py`
+
+**Soru:** CrystaLLM `_cell_length_a` tahmin ederken prompt'taki fiziksel sayıları (`_atom_type_electronegativity`, `_atom_type_radius`, `_atom_type_ionic_radius`) gerçekten okuyup hesap mı yapıyor, yoksa element isimlerinden (`Li`, `Na`, `Ba`, `K`...) ezberleyip sayıları görmezden mi geliyor?
+
+- **Bölüm 1 — 2×2 Sahte Kimlik (Counterfactual Chemistry Swap):** 6 kristal çiftinde (3 kaya tuzu + 3 kübik perovskit) isimlerle fiziksel sayıları çaprazlar (`A adı + B sayıları` ve `B adı + A sayıları`) ve **Sayı Ağırlığı Skoru** hesaplar (`0.0 = sadece isimden ezber`, `1.0 = sadece sayılardan hesap`). Ayrıca 2 çiftte `data_...` başlığı, tablo sembolleri ve sayılar ayrı ayrı değiştirilir.
+- **Bölüm 2 — Tek Sütun Taraması:** `Na4Cl4` ve `BaTiO3`'te isimler sabitken yalnızca katyonun atomik yarıçapı, iyonik yarıçapı veya elektronegatifliği kademeli olarak değiştirilir.
+- **Bölüm 3 — Katman Katman Dikkat Payı:** `_cell_length_a ` konumunda her katmanın ortalama dikkatini formül, element sembolleri, fiziksel sayılar ve uzay grubu arasında bölüştürür.
+
+Çalıştırma (çıktı: `sonuclar/Q_sembol_mu_ozellik_mi.png`):
+```bash
+cd antigravity_deneyler
+../venv/bin/python q_sembol_mu_ozellik_mi.py              # 25M (varsayılan)
+../venv/bin/python q_sembol_mu_ozellik_mi.py --boyut large  # 200M
+```
+
+---
+
+## R. Kristal Açıları (`90°` vs `120°`) ve Açı Çatışması — `r_aci_kurallari_ve_celiski.py`
+
+**Soru:** Önceki tüm deneyler kenar uzunluklarını (`a, b, c`) inceledi; peki model `_cell_angle_alpha`, `_cell_angle_beta`, `_cell_angle_gamma` açılarını nasıl üretiyor?
+
+- **Bölüm 1 — Doğal Açı Haritası & Yanlış Açı Çatışması:** Farklı kristal sistemlerinde (kübik, tetragonal, ortorombik, hekzagonal, trigonal, monoklinik, triklinik) doğal açıları ölçer; ardından bilerek yanlış `alpha, beta` (örn. `75°`, `120°`, `60°`) vererek modelin uzay grubu kuralına mı uyduğunu yoksa yanlış açıyı mı kopyaladığını test eder.
+- **Bölüm 2 — Katman Katman Logit Lens (`90°` vs `120°`):** Yalnızca uzay grubu token'ında farklılaşan `Pm-3m_sg` (`γ = 90°`) vs hekzagonal (`γ = 120°`) çiftinde, `P('9')` ve `P('1')` olasılıklarının katmanlar boyunca nasıl ayrıştığını izler.
+- **Bölüm 3 — Basit Katman Patching (Attention vs. MLP):** Hekzagonal (`120°`) koşulunun her katmandaki Attention ve MLP çıktısını tek tek kübik (`90°`) koşuluna yamalayarak `90° → 120°` anahtarını hangi bileşenin taşıdığını ölçer.
+
+Çalıştırma (çıktı: `sonuclar/R_aci_kurallari_ve_celiski.png`):
+```bash
+cd antigravity_deneyler
+../venv/bin/python r_aci_kurallari_ve_celiski.py              # 25M (varsayılan)
+../venv/bin/python r_aci_kurallari_ve_celiski.py --boyut large  # 200M
+```
+
 
