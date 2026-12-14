@@ -1,14 +1,21 @@
 # 1. GEREKLİ KÜTÜPHANELER
+import re
+from pathlib import Path
 import torch
-import torch.nn.functional as F  # Olasılık hesaplamak için softmax fonksiyonunu buradan alacağız
-from crystallm import GPT, GPTConfig, CIFTokenizer
+import torch.nn.functional as F
+from pymatgen.core import Composition
+from crystallm import GPT, GPTConfig, CIFTokenizer, get_atomic_props_block_for_formula
 
-# 2. DONANIM VE MODEL KURULUMU (Önceki dosyadaki ile aynı temel altyapı)
+# 2. DONANIM, DETERMINİZM VE MODEL KURULUMU
+torch.manual_seed(42)
 device = 'mps' if torch.backends.mps.is_available() else 'cpu'
-ckpt_path = '../crystallm_v1_small/ckpt.pt'
+ckpt_path = Path(__file__).resolve().parent.parent / 'crystallm_v1_small' / 'ckpt.pt'
 checkpoint = torch.load(ckpt_path, map_location=device, weights_only=False)
 
-gptconf = GPTConfig(**checkpoint['model_args'])
+# Orijinal crystallm'deki eval() dropout hatasına karşı dropout'u açıkça 0.0 yapıyoruz
+model_args = dict(checkpoint['model_args'])
+model_args['dropout'] = 0.0
+gptconf = GPTConfig(**model_args)
 model = GPT(gptconf)
 
 state_dict = checkpoint['model']
@@ -20,95 +27,156 @@ model.load_state_dict(state_dict)
 model.eval()
 model.to(device)
 
-# 3. FİZİKSEL GİRDİYİ HAZIRLAMA (ÖNEMLİ DETAY: Sona boşluk ekliyoruz!)
-# Az önce model '_cell_length_a'dan hemen sonra boşluk (' ') koymuştu.
-# Şimdi doğrudan sayısal rakamı tahmin etmesini görmek için metnin sonuna o boşluğu biz ekliyoruz.
 tokenizer = CIFTokenizer()
-
-kristal_metni = """data_Na4Cl4
-loop_
-_atom_type_symbol
-_atom_type_electronegativity
-_atom_type_radius
-_atom_type_ionic_radius
-Na 0.93 1.80 1.16
-Cl 3.16 1.00 1.67
-_symmetry_space_group_name_H-M Fm-3m_sg
-_cell_length_a """
+rakam_idleri = [tokenizer.token_to_id[str(d)] for d in range(10)]
 
 
+# 3. RESMİ CRYSTALLM EĞİTİM FORMATINDA PROMPT OLUŞTURUCU
+def resmi_prompt_olustur(formul: str, space_group: str = "Fm-3m") -> str:
+    comp_str = Composition(formul).formula.replace(" ", "")
+    atom_blogu = get_atomic_props_block_for_formula(comp_str)
+    metin = f"data_{comp_str}\n{atom_blogu}\n_symmetry_space_group_name_H-M {space_group}\n"
+    metin = re.sub(r"^[ \t]+|[ \t]+$", "", metin, flags=re.MULTILINE)
+    return metin + "_cell_length_a "
 
-parcalar = tokenizer.tokenize_cif(kristal_metni)
-token_idleri = tokenizer.encode(parcalar)
-girdi_tensoru = torch.tensor([token_idleri], dtype=torch.long, device=device)
 
-# 4. HER KATMANIN ÇIKTISINI YAKALAMAK İÇİN KANCA (HOOK) YERLEŞTİRME
-residual_stream = {}
+def gizli_durumlari_topla(girdi_tensoru: torch.Tensor):
+    """
+    Embed (pre-L0), her katmandaki Attention sonrası (L_i.attn) ve
+    blok çıkışı / MLP sonrası (L_i.out) artık akım (residual stream) tensörlerini yakalar.
+    """
+    durumlar = []
+    kancalar = []
 
-def kanca_olustur(katman_no):
-    def casus(modul, girdi, cikti):
-        # Her katmanın işini bitirdikten sonraki (1, token_sayisi, 512) boyutundaki çıktısını kaydediyoruz.
-        # Bu sefer .cpu() yapmıyoruz, çünkü birazdan modelin M6 GPU'daki parçalarından (ln_f, lm_head) geçireceğiz.
-        residual_stream[katman_no] = cikti.detach()
-    return casus
+    def embed_kancasi(modul, girdi, cikti):
+        durumlar.append(("Embed(pre-L0)", cikti.detach().clone()))
 
-kancalar = []
-for katman_no, blok in enumerate(model.transformer.h):
-    kancalar.append(blok.register_forward_hook(kanca_olustur(katman_no)))
+    def attn_sonrasi_kanca(katman_no):
+        # Block.forward: x = x + attn(ln_1(x)); x = x + mlp(ln_2(x))
+        # Dolayısıyla ln_2 girişi tam olarak Attention sonrası artık akımdır.
+        def pre_hook(modul, girdi):
+            durumlar.append((f"L{katman_no}.attn", girdi[0].detach().clone()))
+        return pre_hook
 
-# Modeli çalıştırıp 8 katmanın tamamının verisini toplayalım
-with torch.no_grad():
-    logits, _ = model(girdi_tensoru)
+    def blok_cikis_kancasi(katman_no):
+        def post_hook(modul, girdi, cikti):
+            durumlar.append((f"L{katman_no}.out", cikti.detach().clone()))
+        return post_hook
 
-for k in kancalar:
-    k.remove()
+    kancalar.append(model.transformer.drop.register_forward_hook(embed_kancasi))
+    for katman_no, blok in enumerate(model.transformer.h):
+        kancalar.append(blok.ln_2.register_forward_pre_hook(attn_sonrasi_kanca(katman_no)))
+        kancalar.append(blok.register_forward_hook(blok_cikis_kancasi(katman_no)))
 
-# 5. LOGİT LENS ANALİZİ: HER KATMANIN TAHMİNİNİ AYRI AYRI OKUMA
-print("\n=== NaCl KAFES UZUNLUĞU (_cell_length_a) İÇİN LOGİT LENS ANALİZİ ===")
-print("(Not: NaCl'nin gerçek deneysel kafes sabiti a = 5.64 Å civarındadır)\n")
+    try:
+        with torch.no_grad():
+            son_logits, _ = model(girdi_tensoru)
+    finally:
+        for k in kancalar:
+            k.remove()
 
-with torch.no_grad():
-    for katman_no in range(gptconf.n_layer):
-        # O katmanın ürettiği gizli temsil matrisini alıyoruz -> Boyut: (1, 63, 512)
-        katman_ciktisi = residual_stream[katman_no]
-        
-        # KRİTİK ADIM 1 (LayerNorm): GPT-2/nanoGPT mimarisinde son tahminden önce mutlaka 
-        # son katman normalizasyonu (ln_f) uygulanır. Ara katmanları da adil okumak için bundan geçiriyoruz.
-        normalize_edilmis = model.transformer.ln_f(katman_ciktisi)
-        
-        # KRİTİK ADIM 2 (Unembedding / lm_head): 512 boyutlu fiziksel vektörü, 
-        # sözlükteki tüm tokenların puanlarına (logits) dönüştüren son matrisle çarpıyoruz.
-        katman_logits = model.lm_head(normalize_edilmis)
-        
-        # Sadece en son sıradaki token'ın (sayının geleceği yerin) puanlarını çekiyoruz
-        son_pozisyon_logits = katman_logits[0, -1, :]
-        
-        # Puanları %0 ile %100 arasında gerçek olasılıklara (Softmax) çeviriyoruz
-        olasiliklar = F.softmax(son_pozisyon_logits, dim=-1)
-        
-        # O katmanda en yüksek olasılığa sahip ilk 3 adayı (token'ı) buluyoruz
-        en_iyi_3_olasilik, en_iyi_3_id = torch.topk(olasiliklar, k=3)
-        
-        # Ekrana temiz bir tablo formatında yazdıralım
-        adaylar_metni = []
+    return durumlar, son_logits
+
+
+def tek_pozisyon_logit_lens(vektor: torch.Tensor):
+    """Sadece hedef tek pozisyon vektörünü ln_f -> lm_head'den geçirir."""
+    with torch.no_grad():
+        normlu = model.transformer.ln_f(vektor)
+        logits = model.lm_head(normlu)
+        olasiliklar = F.softmax(logits, dim=-1)
+    return logits, olasiliklar
+
+
+def logit_lens_raporla(formul: str, gercek_a: float, hedef_rakam: str):
+    metin = resmi_prompt_olustur(formul)
+    parcalar = tokenizer.tokenize_cif(metin)
+    assert '<unk>' not in parcalar, f"Beklenmeyen <unk> token bulundu: {parcalar}"
+    token_idleri = tokenizer.encode(parcalar)
+    girdi_tensoru = torch.tensor([token_idleri], dtype=torch.long, device=device)
+
+    durumlar, son_logits = gizli_durumlari_topla(girdi_tensoru)
+
+    # Tutarlılık kontrolü: L7.out Logit Lens == model() çıktısı
+    l7_logits, _ = tek_pozisyon_logit_lens(durumlar[-1][1][0, -1, :])
+    max_fark = (l7_logits - son_logits[0, -1, :]).abs().max().item()
+
+    print(f"\n=== {formul} (Deneysel a ≈ {gercek_a:.2f} Å, Hedef İlk Rakam: '{hedef_rakam}') ===")
+    print(f"Token sayısı T={len(parcalar)} | <unk>=0 | L7 vs forward max_diff={max_fark:.2e}")
+    print(f"{'Aşama':<14} | {'1. Aday':<18} | {'2. Aday':<18} | {'3. Aday':<18} | {'P(hedef|0-9)':<12} | {'‖h‖'}")
+    print("-" * 100)
+
+    for asama_adi, tensor in durumlar:
+        son_vektor = tensor[0, -1, :]
+        vektor_norm = son_vektor.norm().item()
+        logits, olasiliklar = tek_pozisyon_logit_lens(son_vektor)
+
+        en_iyi_3_prob, en_iyi_3_id = torch.topk(olasiliklar, k=3)
+        adaylar = []
         for i in range(3):
-            token_str = tokenizer.decode([en_iyi_3_id[i].item()])
-            prob_yuzde = en_iyi_3_olasilik[i].item() * 100
-            adaylar_metni.append(f"'{token_str}' (%{prob_yuzde:.1f})")
-            
-        print(f"Katman {katman_no}:  1. Aday: {adaylar_metni[0]:<14} | 2. Aday: {adaylar_metni[1]:<14} | 3. Aday: {adaylar_metni[2]}")
+            tok_str = repr(tokenizer.decode([en_iyi_3_id[i].item()]))
+            adaylar.append(f"{tok_str} (%{en_iyi_3_prob[i].item() * 100:4.1f})")
 
-        # --- EK KONTROL: TOKEN LİSTESİ VE TAM SAYI ÜRETİMİ ---
-print("\nSon 5 girdi token'ı:", parcalar[-5:])
+        # Sadece 0-9 rakamları arasındaki koşullu olasılık (weight-tying / 'y' artefaktını ayrıştırmak için)
+        rakam_probs = F.softmax(logits[rakam_idleri], dim=-1)
+        hedef_rakam_prob = rakam_probs[int(hedef_rakam)].item() * 100
 
-# Modelin kendi kendine 12 token daha üretmesini (sayıyı tamamlamasını) izleyelim
-uretilen_id = girdi_tensoru.clone()
+        print(f"{asama_adi:<14} | {adaylar[0]:<18} | {adaylar[1]:<18} | {adaylar[2]:<18} | %{hedef_rakam_prob:10.1f} | {vektor_norm:5.1f}")
+
+    return parcalar, girdi_tensoru
+
+
+# 4. ÇOKLU KRİSTAL LOGİT LENS (ÖNSEL DAĞILIM '5' İLE FİZİKSEL AYRIŞMAYI AYIRMAK İÇİN)
+print("Not: Erken katmanlarda ' ' görülmesi weight tying (wte == lm_head) özdeşlik artefaktıdır;")
+print("     Katman 4-5'teki 'y' / 'P6_122' ise ham Logit Lens'in ara-katman baz kayması (representation drift) etkisidir.")
+
+test_kristalleri = [
+    ("Na4Cl4", 5.64, "5"),
+    ("Li4F4",  4.03, "4"),
+    ("K4Br4",  6.60, "6"),
+]
+
+nacl_parcalar, nacl_girdi = None, None
+for formul, gercek_a, hedef_rakam in test_kristalleri:
+    parcalar, girdi_t = logit_lens_raporla(formul, gercek_a, hedef_rakam)
+    if formul == "Na4Cl4":
+        nacl_parcalar, nacl_girdi = parcalar, girdi_t
+
+
+# 5. Na4Cl4 İÇİN TAM SAYI ÜRETİMİ VE BASAMAK BAZLI (TAM SAYI + ONDALIK) LOGİT LENS
+print("\n=== Na4Cl4 OTOREGRESİF TAMAMLAMA VE BASAMAK BAZLI LOGİT LENS ===")
+print("Son 5 girdi token'ı:", nacl_parcalar[-5:])
+
+uretilen_id = nacl_girdi.clone()
 with torch.no_grad():
     for _ in range(12):
-        cikti_logits, _ = model(uretilen_id)
-        yeni_token = torch.argmax(cikti_logits[0, -1, :]).unsqueeze(0).unsqueeze(0)
+        # block_size (1024) sınırını koruyarak ileri besleme yap
+        girdi_kirpilmis = uretilen_id[:, -gptconf.block_size:]
+        cikti_logits, _ = model(girdi_kirpilmis)
+        yeni_token = torch.argmax(cikti_logits[0, -1, :]).view(1, 1)
         uretilen_id = torch.cat((uretilen_id, yeni_token), dim=1)
 
-print("Modelin tamamladığı devam metni:")
-print(tokenizer.decode(uretilen_id[0].tolist())[-60:])
+tam_metin = tokenizer.decode(uretilen_id[0].tolist())
+uretilen_a = tam_metin.split("_cell_length_a ")[-1].split("\n")[0].strip()
+print(f"Üretilen _cell_length_a değeri: {uretilen_a}")
+print("Devam metni:\n" + tam_metin[-60:])
+
+# Üretilen sayının her basamağı (örn. '5', '.', '5', '6', '9', '2') için katman çıkışları
+basamak_tokenlari = tokenizer.tokenize_cif(resmi_prompt_olustur("Na4Cl4") + uretilen_a)
+basamak_girdi = torch.tensor([tokenizer.encode(basamak_tokenlari)], dtype=torch.long, device=device)
+basamak_durumlar, _ = gizli_durumlari_topla(basamak_girdi)
+katman_cikislari = [(ad, t) for ad, t in basamak_durumlar if ad.endswith(".out")]
+
+baslangic_pos = len(nacl_parcalar) - 1  # '_cell_length_a ' sonundaki boşluk pozisyonu
+print("\nBasamak Bazlı Katman Çıkış Tahminleri (L0.out -> L7.out):")
+for adim in range(len(basamak_tokenlari) - len(nacl_parcalar)):
+    pos = baslangic_pos + adim
+    hedef_karakter = basamak_tokenlari[pos + 1]
+    satir = []
+    for ad, t in katman_cikislari:
+        _, probs = tek_pozisyon_logit_lens(t[0, pos, :])
+        p_val, tid = torch.max(probs, dim=-1)
+        tok = repr(tokenizer.decode([tid.item()]))
+        satir.append(f"{ad[:-4]}:{tok}({p_val.item()*100:3.0f}%)")
+    print(f"  Hedef {repr(hedef_karakter):<5} | " + " | ".join(satir))
+
 
