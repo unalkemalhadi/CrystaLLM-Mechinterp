@@ -1,0 +1,427 @@
+{
+  "random_control_fids": [
+    1618,
+    784,
+    1854,
+    103,
+    1734,
+    856,
+    394,
+    1456,
+    561,
+    1234
+  ],
+  "test1_gamma_angle": {
+    "n_120": 25,
+    "n_90": 25,
+    "ablation_on_120_crystals": {
+      "sae_clean": {
+        "mean_P_120": 0.9999,
+        "mean_P_90": 0.0001,
+        "mean_logit_1_minus_9": 21.446,
+        "frac_flipped_to_90": 0.0
+      },
+      "ablate_F702": {
+        "mean_P_120": 0.813,
+        "mean_P_90": 0.187,
+        "mean_logit_1_minus_9": 11.136,
+        "frac_flipped_to_90": 0.2
+      },
+      "ablate_F316": {
+        "mean_P_120": 0.7745,
+        "mean_P_90": 0.2255,
+        "mean_logit_1_minus_9": 10.301,
+        "frac_flipped_to_90": 0.24
+      },
+      "ablate_F702_F316": {
+        "mean_P_120": 0.2076,
+        "mean_P_90": 0.7923,
+        "mean_logit_1_minus_9": -10.405,
+        "frac_flipped_to_90": 0.76
+      },
+      "ablate_2_random": {
+        "mean_P_120": 0.9999,
+        "mean_P_90": 0.0001,
+        "mean_logit_1_minus_9": 21.446,
+        "frac_flipped_to_90": 0.0
+      }
+    },
+    "steering_on_90_crystals": {
+      "F702": [
+        {
+          "alpha": 0.0,
+          "mean_P_120": 0.0,
+          "mean_P_90": 1.0,
+          "mean_logit_1_minus_9": -27.004,
+          "frac_flipped_to_120": 0.0
+        },
+        {
+          "alpha": 5.0,
+          "mean_P_120": 0.0,
+          "mean_P_90": 1.0,
+          "mean_logit_1_minus_9": -20.743,
+          "frac_flipped_to_120": 0.0
+        },
+        {
+          "alpha": 10.0,
+          "mean_P_120": 0.0175,
+          "mean_P_90": 0.9825,
+          "mean_logit_1_minus_9": -10.345,
+          "frac_flipped_to_120": 0.0
+        },
+        {
+          "alpha": 15.0,
+          "mean_P_120": 0.4369,
+          "mean_P_90": 0.5563,
+          "mean_logit_1_minus_9": -0.207,
+          "frac_flipped_to_120": 0.4
+        },
+        {
+          "alpha": 20.0,
+          "mean_P_120": 0.9232,
+          "mean_P_90": 0.0476,
+          "mean_logit_1_minus_9": 5.946,
+          "frac_flipped_to_120": 0.96
+        }
+      ],
+      "F316": [
+        {
+          "alpha": 0.0,
+          "mean_P_120": 0.0,
+          "mean_P_90": 1.0,
+          "mean_logit_1_minus_9": -27.004,
+          "frac_flipped_to_120": 0.0
+        },
+        {
+          "alpha": 5.0,
+          "mean_P_120": 0.0,
+          "mean_P_90": 1.0,
+          "mean_logit_1_minus_9": -20.507,
+          "frac_flipped_to_120": 0.0
+        },
+        {
+          "alpha": 10.0,
+          "mean_P_120": 0.0018,
+          "mean_P_90": 0.9982,
+          "mean_logit_1_minus_9": -10.499,
+          "frac_flipped_to_120": 0.0
+        },
+        {
+          "alpha": 15.0,
+          "mean_P_120": 0.3822,
+          "mean_P_90": 0.6176,
+          "mean_logit_1_minus_9": -0.986,
+          "frac_flipped_to_120": 0.32
+        },
+        {
+          "alpha": 20.0,
+          "mean_P_120": 0.937,
+          "mean_P_90": 0.0624,
+          "mean_logit_1_minus_9": 5.547,
+          "frac_flipped_to_120": 0.96
+        }
+      ],
+      "F702+F316_norm": [
+        {
+          "alpha": 0.0,
+          "mean_P_120": 0.0,
+          "mean_P_90": 1.0,
+          "mean_logit_1_minus_9": -27.004,
+          "frac_flipped_to_120": 0.0
+        },
+        {
+          "alpha": 5.0,
+          "mean_P_120": 0.0,
+          "mean_P_90": 1.0,
+          "mean_logit_1_minus_9": -16.122,
+          "frac_flipped_to_120": 0.0
+        },
+        {
+          "alpha": 10.0,
+          "mean_P_120": 0.4139,
+          "mean_P_90": 0.5861,
+          "mean_logit_1_minus_9": -0.467,
+          "frac_flipped_to_120": 0.4
+        },
+        {
+          "alpha": 15.0,
+          "mean_P_120": 0.9996,
+          "mean_P_90": 0.0004,
+          "mean_logit_1_minus_9": 9.843,
+          "frac_flipped_to_120": 1.0
+        },
+        {
+          "alpha": 20.0,
+          "mean_P_120": 1.0,
+          "mean_P_90": 0.0,
+          "mean_logit_1_minus_9": 13.857,
+          "frac_flipped_to_120": 1.0
+        }
+      ],
+      "random_ctrl_mean": [
+        {
+          "alpha": 0.0,
+          "mean_P_120": 0.0,
+          "mean_P_90": 1.0,
+          "mean_logit_1_minus_9": -27.004,
+          "frac_flipped_to_120": 0.0
+        },
+        {
+          "alpha": 5.0,
+          "mean_P_120": 0.0,
+          "mean_P_90": 0.9991,
+          "mean_logit_1_minus_9": -25.914,
+          "frac_flipped_to_120": 0.0
+        },
+        {
+          "alpha": 10.0,
+          "mean_P_120": 0.0,
+          "mean_P_90": 0.8071,
+          "mean_logit_1_minus_9": -23.47,
+          "frac_flipped_to_120": 0.0
+        },
+        {
+          "alpha": 15.0,
+          "mean_P_120": 0.0,
+          "mean_P_90": 0.7987,
+          "mean_logit_1_minus_9": -19.883,
+          "frac_flipped_to_120": 0.0
+        },
+        {
+          "alpha": 20.0,
+          "mean_P_120": 0.0,
+          "mean_P_90": 0.7809,
+          "mean_logit_1_minus_9": -15.945,
+          "frac_flipped_to_120": 0.0
+        }
+      ]
+    }
+  },
+  "test2_lattice_a": {
+    "n_crystals": 40,
+    "alphas": [
+      -15.0,
+      -10.0,
+      -5.0,
+      0.0,
+      5.0,
+      10.0,
+      15.0
+    ],
+    "steering": {
+      "F1753_large_vol": [
+        {
+          "alpha": -15.0,
+          "mean_expected_digit": 4.8289
+        },
+        {
+          "alpha": -10.0,
+          "mean_expected_digit": 4.8822
+        },
+        {
+          "alpha": -5.0,
+          "mean_expected_digit": 4.9254
+        },
+        {
+          "alpha": 0.0,
+          "mean_expected_digit": 4.944
+        },
+        {
+          "alpha": 5.0,
+          "mean_expected_digit": 4.9556
+        },
+        {
+          "alpha": 10.0,
+          "mean_expected_digit": 4.9648
+        },
+        {
+          "alpha": 15.0,
+          "mean_expected_digit": 4.9672
+        }
+      ],
+      "F946_small_a": [
+        {
+          "alpha": -15.0,
+          "mean_expected_digit": 5.3858
+        },
+        {
+          "alpha": -10.0,
+          "mean_expected_digit": 5.4053
+        },
+        {
+          "alpha": -5.0,
+          "mean_expected_digit": 5.0681
+        },
+        {
+          "alpha": 0.0,
+          "mean_expected_digit": 4.944
+        },
+        {
+          "alpha": 5.0,
+          "mean_expected_digit": 4.8938
+        },
+        {
+          "alpha": 10.0,
+          "mean_expected_digit": 4.7634
+        },
+        {
+          "alpha": 15.0,
+          "mean_expected_digit": 4.2649
+        }
+      ],
+      "random_ctrl_5": [
+        {
+          "alpha": -15.0,
+          "mean_expected_digit": 4.9583
+        },
+        {
+          "alpha": -10.0,
+          "mean_expected_digit": 4.9562
+        },
+        {
+          "alpha": -5.0,
+          "mean_expected_digit": 4.9465
+        },
+        {
+          "alpha": 0.0,
+          "mean_expected_digit": 4.944
+        },
+        {
+          "alpha": 5.0,
+          "mean_expected_digit": 4.9388
+        },
+        {
+          "alpha": 10.0,
+          "mean_expected_digit": 4.9283
+        },
+        {
+          "alpha": 15.0,
+          "mean_expected_digit": 4.9041
+        }
+      ]
+    }
+  },
+  "test3_cubic_b_equals_a": {
+    "n_crystals": 30,
+    "alphas": [
+      0.0,
+      5.0,
+      10.0,
+      15.0,
+      20.0
+    ],
+    "steering": {
+      "F1557_cubic": [
+        {
+          "alpha": 0.0,
+          "mean_P_copy_a": 0.0251,
+          "mean_P_true_b": 0.8781,
+          "mean_logit_a_minus_b": -12.768,
+          "frac_prefers_copy_a": 0.033
+        },
+        {
+          "alpha": 5.0,
+          "mean_P_copy_a": 0.0362,
+          "mean_P_true_b": 0.8315,
+          "mean_logit_a_minus_b": -12.653,
+          "frac_prefers_copy_a": 0.033
+        },
+        {
+          "alpha": 10.0,
+          "mean_P_copy_a": 0.0702,
+          "mean_P_true_b": 0.6061,
+          "mean_logit_a_minus_b": -11.126,
+          "frac_prefers_copy_a": 0.1
+        },
+        {
+          "alpha": 15.0,
+          "mean_P_copy_a": 0.0713,
+          "mean_P_true_b": 0.2494,
+          "mean_logit_a_minus_b": -8.733,
+          "frac_prefers_copy_a": 0.167
+        },
+        {
+          "alpha": 20.0,
+          "mean_P_copy_a": 0.0518,
+          "mean_P_true_b": 0.1117,
+          "mean_logit_a_minus_b": -6.522,
+          "frac_prefers_copy_a": 0.167
+        }
+      ],
+      "F624_cubic_b": [
+        {
+          "alpha": 0.0,
+          "mean_P_copy_a": 0.0251,
+          "mean_P_true_b": 0.8781,
+          "mean_logit_a_minus_b": -12.768,
+          "frac_prefers_copy_a": 0.033
+        },
+        {
+          "alpha": 5.0,
+          "mean_P_copy_a": 0.0587,
+          "mean_P_true_b": 0.8155,
+          "mean_logit_a_minus_b": -11.674,
+          "frac_prefers_copy_a": 0.067
+        },
+        {
+          "alpha": 10.0,
+          "mean_P_copy_a": 0.1949,
+          "mean_P_true_b": 0.675,
+          "mean_logit_a_minus_b": -6.391,
+          "frac_prefers_copy_a": 0.233
+        },
+        {
+          "alpha": 15.0,
+          "mean_P_copy_a": 0.3669,
+          "mean_P_true_b": 0.5383,
+          "mean_logit_a_minus_b": -1.986,
+          "frac_prefers_copy_a": 0.4
+        },
+        {
+          "alpha": 20.0,
+          "mean_P_copy_a": 0.4183,
+          "mean_P_true_b": 0.4632,
+          "mean_logit_a_minus_b": 0.24,
+          "frac_prefers_copy_a": 0.467
+        }
+      ],
+      "random_ctrl_5": [
+        {
+          "alpha": 0.0,
+          "mean_P_copy_a": 0.0251,
+          "mean_P_true_b": 0.8781,
+          "mean_logit_a_minus_b": -12.768,
+          "frac_prefers_copy_a": 0.033
+        },
+        {
+          "alpha": 5.0,
+          "mean_P_copy_a": 0.0246,
+          "mean_P_true_b": 0.8656,
+          "mean_logit_a_minus_b": -12.648,
+          "frac_prefers_copy_a": 0.033
+        },
+        {
+          "alpha": 10.0,
+          "mean_P_copy_a": 0.0265,
+          "mean_P_true_b": 0.7943,
+          "mean_logit_a_minus_b": -11.784,
+          "frac_prefers_copy_a": 0.013
+        },
+        {
+          "alpha": 15.0,
+          "mean_P_copy_a": 0.0254,
+          "mean_P_true_b": 0.6433,
+          "mean_logit_a_minus_b": -10.236,
+          "frac_prefers_copy_a": 0.04
+        },
+        {
+          "alpha": 20.0,
+          "mean_P_copy_a": 0.0302,
+          "mean_P_true_b": 0.5985,
+          "mean_logit_a_minus_b": -8.49,
+          "frac_prefers_copy_a": 0.06
+        }
+      ]
+    }
+  }
+}
