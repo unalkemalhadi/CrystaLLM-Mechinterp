@@ -22,6 +22,7 @@ Mechanistic interpretability experiments investigating how **CrystaLLM** (`cryst
 | `activation_patching_attn_vs_mlp.py` | Layer-wise Attention vs. MLP activation patching and path-isolated Direct Attention vs. Direct MLP decomposition |
 | `probing_layer_sweep.py` | Sub-layer linear probing sweep (`Embed`, `Attn`, `MLP`) across all 17 stages with selectivity controls |
 | `sae_deneyi/` | Layer-5 TopK Sparse Autoencoder (`512 → 2048`, `k=16`) trained on 3,000 real crystals (2,400 train / 600 test), feature interpretation, 3 causal steering checks, figures, and step-by-step report ([RAPOR.md](sae_deneyi/RAPOR.md)) |
+| `200M/` | CrystaLLM-large (200M, 16L) vs. 25M (8L) layer-role comparison (ablation, Attn vs. MLP patching, Tuned Lens digit emergence), 200M Layer-11 TopK SAE (`1024 → 4096`, `k=32`), Natural Language Autoencoder (`200M/nla_deneyi/`), slide figures, and summaries ([200M/README.md](200M/README.md)) |
 | `antigravity_deneyler/` | Supplementary mechanistic interpretability experiments (conflicting lattice inputs, digit-level source tracing, induction/copying circuits, and 200M model comparisons) |
 
 ---

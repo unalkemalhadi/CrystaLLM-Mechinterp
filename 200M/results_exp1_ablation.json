@@ -1,0 +1,3328 @@
+{
+  "small": {
+    "size": "small",
+    "n_layer": 8,
+    "n_head": 8,
+    "n_embd": 512,
+    "baseline_mae_vs_exp_A": 0.05655000000000001,
+    "baselines": [
+      {
+        "family": "Rock-salt",
+        "name": "LiF",
+        "space_group": "Fm-3m",
+        "exp_a": 4.03,
+        "full_a": 4.0004,
+        "full_raw": "4.0004",
+        "full_first": "4",
+        "err_vs_exp": 0.029600000000000293
+      },
+      {
+        "family": "Rock-salt",
+        "name": "MgO",
+        "space_group": "Fm-3m",
+        "exp_a": 4.21,
+        "full_a": 4.1706,
+        "full_raw": "4.1706",
+        "full_first": "4",
+        "err_vs_exp": 0.03939999999999966
+      },
+      {
+        "family": "Rock-salt",
+        "name": "NaCl",
+        "space_group": "Fm-3m",
+        "exp_a": 5.64,
+        "full_a": 5.5692,
+        "full_raw": "5.5692",
+        "full_first": "5",
+        "err_vs_exp": 0.07079999999999931
+      },
+      {
+        "family": "Rock-salt",
+        "name": "KBr",
+        "space_group": "Fm-3m",
+        "exp_a": 6.6,
+        "full_a": 6.6222,
+        "full_raw": "6.6222",
+        "full_first": "6",
+        "err_vs_exp": 0.022200000000000664
+      },
+      {
+        "family": "Oxide-Perov",
+        "name": "MgSiO3",
+        "space_group": "Pm-3m",
+        "exp_a": 3.45,
+        "full_a": 3.5026,
+        "full_raw": "3.5026",
+        "full_first": "3",
+        "err_vs_exp": 0.05259999999999998
+      },
+      {
+        "family": "Oxide-Perov",
+        "name": "SrTiO3",
+        "space_group": "Pm-3m",
+        "exp_a": 3.91,
+        "full_a": 3.9066,
+        "full_raw": "3.9066",
+        "full_first": "3",
+        "err_vs_exp": 0.0034000000000000696
+      },
+      {
+        "family": "Oxide-Perov",
+        "name": "BaTiO3",
+        "space_group": "Pm-3m",
+        "exp_a": 4.0,
+        "full_a": 3.9904,
+        "full_raw": "3.9904",
+        "full_first": "3",
+        "err_vs_exp": 0.009599999999999831
+      },
+      {
+        "family": "Oxide-Perov",
+        "name": "BaZrO3",
+        "space_group": "Pm-3m",
+        "exp_a": 4.2,
+        "full_a": 4.1832,
+        "full_raw": "4.1832",
+        "full_first": "4",
+        "err_vs_exp": 0.016799999999999926
+      },
+      {
+        "family": "Halide-Perov",
+        "name": "CsPbCl3",
+        "space_group": "Pm-3m",
+        "exp_a": 5.6,
+        "full_a": 5.7302,
+        "full_raw": "5.7302",
+        "full_first": "5",
+        "err_vs_exp": 0.13020000000000032
+      },
+      {
+        "family": "Halide-Perov",
+        "name": "CsPbBr3",
+        "space_group": "Pm-3m",
+        "exp_a": 5.87,
+        "full_a": 5.9622,
+        "full_raw": "5.9622",
+        "full_first": "5",
+        "err_vs_exp": 0.09220000000000006
+      },
+      {
+        "family": "Halide-Perov",
+        "name": "CsSnI3",
+        "space_group": "Pm-3m",
+        "exp_a": 6.22,
+        "full_a": 6.3184,
+        "full_raw": "6.3184",
+        "full_first": "6",
+        "err_vs_exp": 0.09839999999999982
+      },
+      {
+        "family": "Halide-Perov",
+        "name": "CsPbI3",
+        "space_group": "Pm-3m",
+        "exp_a": 6.29,
+        "full_a": 6.4026,
+        "full_raw": "6.4026",
+        "full_first": "6",
+        "err_vs_exp": 0.11259999999999959
+      },
+      {
+        "family": "B2 / Intermet.",
+        "name": "CuZn",
+        "space_group": "Pm-3m",
+        "exp_a": 2.95,
+        "full_a": 2.9308,
+        "full_raw": "2.9308",
+        "full_first": "2",
+        "err_vs_exp": 0.019200000000000106
+      },
+      {
+        "family": "B2 / Intermet.",
+        "name": "Ni3Al",
+        "space_group": "Pm-3m",
+        "exp_a": 3.57,
+        "full_a": 3.5527,
+        "full_raw": "3.5527",
+        "full_first": "3",
+        "err_vs_exp": 0.01729999999999965
+      },
+      {
+        "family": "B2 / Intermet.",
+        "name": "Cu3Au",
+        "space_group": "Pm-3m",
+        "exp_a": 3.75,
+        "full_a": 3.739,
+        "full_raw": "3.7390",
+        "full_first": "3",
+        "err_vs_exp": 0.01100000000000012
+      },
+      {
+        "family": "B2 / Intermet.",
+        "name": "CsCl",
+        "space_group": "Pm-3m",
+        "exp_a": 4.12,
+        "full_a": 4.0736,
+        "full_raw": "4.0736",
+        "full_first": "4",
+        "err_vs_exp": 0.04640000000000022
+      },
+      {
+        "family": "Other FCC",
+        "name": "Cu",
+        "space_group": "Fm-3m",
+        "exp_a": 3.61,
+        "full_a": 3.5401,
+        "full_raw": "3.5401",
+        "full_first": "3",
+        "err_vs_exp": 0.06990000000000007
+      },
+      {
+        "family": "Other FCC",
+        "name": "Al",
+        "space_group": "Fm-3m",
+        "exp_a": 4.05,
+        "full_a": 4.1102,
+        "full_raw": "4.1102",
+        "full_first": "4",
+        "err_vs_exp": 0.06020000000000003
+      },
+      {
+        "family": "Other FCC",
+        "name": "CaF2",
+        "space_group": "Fm-3m",
+        "exp_a": 5.46,
+        "full_a": 5.3286,
+        "full_raw": "5.3286",
+        "full_first": "5",
+        "err_vs_exp": 0.13140000000000018
+      },
+      {
+        "family": "Other FCC",
+        "name": "Cu2MnAl",
+        "space_group": "Fm-3m",
+        "exp_a": 5.95,
+        "full_a": 5.8522,
+        "full_raw": "5.8522",
+        "full_first": "5",
+        "err_vs_exp": 0.09780000000000033
+      }
+    ],
+    "layers": [
+      {
+        "layer": 0,
+        "rel_depth": 0.0,
+        "valid_count": 0,
+        "valid_rate_pct": 0.0,
+        "mean_drift_A": null,
+        "median_drift_A": null,
+        "max_drift_A": null,
+        "first_digit_acc_pct": 5.0,
+        "family_mean_drift_A": {},
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "91100",
+            "val": null
+          },
+          {
+            "name": "MgO",
+            "raw": "0.0.712",
+            "val": null
+          },
+          {
+            "name": "NaCl",
+            "raw": "4740.12",
+            "val": null
+          },
+          {
+            "name": "KBr",
+            "raw": "29770.1",
+            "val": null
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "1200311",
+            "val": null
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "000014",
+            "val": null
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "7111111",
+            "val": null
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "7111111",
+            "val": null
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "2033_atom_type_electronegativity_atom_type_electronegativity_atom_type_electronegativity",
+            "val": null
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "2033333",
+            "val": null
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "2033333",
+            "val": null
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "0.0",
+            "val": null
+          },
+          {
+            "name": "CuZn",
+            "raw": "0000000",
+            "val": null
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "311",
+            "val": null
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "5200004",
+            "val": null
+          },
+          {
+            "name": "CsCl",
+            "raw": "81",
+            "val": null
+          },
+          {
+            "name": "Cu",
+            "raw": "74.5551",
+            "val": null
+          },
+          {
+            "name": "Al",
+            "raw": "10.00.0",
+            "val": null
+          },
+          {
+            "name": "CaF2",
+            "raw": "0.2.124",
+            "val": null
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "1232111",
+            "val": null
+          }
+        ]
+      },
+      {
+        "layer": 1,
+        "rel_depth": 0.14285714285714285,
+        "valid_count": 20,
+        "valid_rate_pct": 100.0,
+        "mean_drift_A": 0.1868100000000001,
+        "median_drift_A": 0.039100000000000135,
+        "max_drift_A": 1.3500000000000005,
+        "first_digit_acc_pct": 90.0,
+        "family_mean_drift_A": {
+          "Rock-salt": 0.1049,
+          "Oxide-Perov": 0.01385000000000014,
+          "Halide-Perov": 0.09114999999999984,
+          "B2 / Intermet.": 0.02562500000000012,
+          "Other FCC": 0.6985250000000003
+        },
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "4.3084",
+            "val": 4.3084
+          },
+          {
+            "name": "MgO",
+            "raw": "4.1622",
+            "val": 4.1622
+          },
+          {
+            "name": "NaCl",
+            "raw": "5.6424",
+            "val": 5.6424
+          },
+          {
+            "name": "KBr",
+            "raw": "6.5922",
+            "val": 6.5922
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "3.5424",
+            "val": 3.5424
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "3.9064",
+            "val": 3.9064
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "3.9856",
+            "val": 3.9856
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "4.1726",
+            "val": 4.1726
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "5.6922",
+            "val": 5.6922
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "5.9122",
+            "val": 5.9122
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "6.1622",
+            "val": 6.1622
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "6.2822",
+            "val": 6.2822
+          },
+          {
+            "name": "CuZn",
+            "raw": "2.9262",
+            "val": 2.9262
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "3.5324",
+            "val": 3.5324
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "3.7584",
+            "val": 3.7584
+          },
+          {
+            "name": "CsCl",
+            "raw": "4.0154",
+            "val": 4.0154
+          },
+          {
+            "name": "Cu",
+            "raw": "4.8522",
+            "val": 4.8522
+          },
+          {
+            "name": "Al",
+            "raw": "5.4602",
+            "val": 5.4602
+          },
+          {
+            "name": "CaF2",
+            "raw": "5.4222",
+            "val": 5.4222
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "5.8906",
+            "val": 5.8906
+          }
+        ]
+      },
+      {
+        "layer": 2,
+        "rel_depth": 0.2857142857142857,
+        "valid_count": 20,
+        "valid_rate_pct": 100.0,
+        "mean_drift_A": 0.205145,
+        "median_drift_A": 0.03534999999999999,
+        "max_drift_A": 1.3129999999999997,
+        "first_digit_acc_pct": 90.0,
+        "family_mean_drift_A": {
+          "Rock-salt": 0.21594999999999986,
+          "Oxide-Perov": 0.023849999999999927,
+          "Halide-Perov": 0.045675000000000354,
+          "B2 / Intermet.": 0.11597500000000005,
+          "Other FCC": 0.6242749999999999
+        },
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "4.3246",
+            "val": 4.3246
+          },
+          {
+            "name": "MgO",
+            "raw": "4.6222",
+            "val": 4.6222
+          },
+          {
+            "name": "NaCl",
+            "raw": "5.5822",
+            "val": 5.5822
+          },
+          {
+            "name": "KBr",
+            "raw": "6.6972",
+            "val": 6.6972
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "3.5324",
+            "val": 3.5324
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "3.8792",
+            "val": 3.8792
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "3.9672",
+            "val": 3.9672
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "4.1982",
+            "val": 4.1982
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "5.6522",
+            "val": 5.6522
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "5.9022",
+            "val": 5.9022
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "6.3246",
+            "val": 6.3246
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "6.3641",
+            "val": 6.3641
+          },
+          {
+            "name": "CuZn",
+            "raw": "2.9284",
+            "val": 2.9284
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "3.5522",
+            "val": 3.5522
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "3.7712",
+            "val": 3.7712
+          },
+          {
+            "name": "CsCl",
+            "raw": "4.5024",
+            "val": 4.5024
+          },
+          {
+            "name": "Cu",
+            "raw": "4.5984",
+            "val": 4.5984
+          },
+          {
+            "name": "Al",
+            "raw": "2.7972",
+            "val": 2.7972
+          },
+          {
+            "name": "CaF2",
+            "raw": "5.4284",
+            "val": 5.4284
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "5.8262",
+            "val": 5.8262
+          }
+        ]
+      },
+      {
+        "layer": 3,
+        "rel_depth": 0.42857142857142855,
+        "valid_count": 20,
+        "valid_rate_pct": 100.0,
+        "mean_drift_A": 0.16887000000000005,
+        "median_drift_A": 0.041100000000000136,
+        "max_drift_A": 1.1865000000000006,
+        "first_digit_acc_pct": 80.0,
+        "family_mean_drift_A": {
+          "Rock-salt": 0.11919999999999997,
+          "Oxide-Perov": 0.03337499999999993,
+          "Halide-Perov": 0.02385000000000015,
+          "B2 / Intermet.": 0.06877499999999992,
+          "Other FCC": 0.5991500000000003
+        },
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "4.2786",
+            "val": 4.2786
+          },
+          {
+            "name": "MgO",
+            "raw": "4.3022",
+            "val": 4.3022
+          },
+          {
+            "name": "NaCl",
+            "raw": "5.5982",
+            "val": 5.5982
+          },
+          {
+            "name": "KBr",
+            "raw": "6.5842",
+            "val": 6.5842
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "3.4982",
+            "val": 3.4982
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "3.9267",
+            "val": 3.9267
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "4.0242",
+            "val": 4.0242
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "4.2584",
+            "val": 4.2584
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "5.7622",
+            "val": 5.7622
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "5.9606",
+            "val": 5.9606
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "6.3626",
+            "val": 6.3626
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "6.4202",
+            "val": 6.4202
+          },
+          {
+            "name": "CuZn",
+            "raw": "3.0004",
+            "val": 3.0004
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "3.5772",
+            "val": 3.5772
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "3.8152",
+            "val": 3.8152
+          },
+          {
+            "name": "CsCl",
+            "raw": "4.1784",
+            "val": 4.1784
+          },
+          {
+            "name": "Cu",
+            "raw": "4.7266",
+            "val": 4.7266
+          },
+          {
+            "name": "Al",
+            "raw": "5.2262",
+            "val": 5.2262
+          },
+          {
+            "name": "CaF2",
+            "raw": "5.4227",
+            "val": 5.4227
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "5.8522",
+            "val": 5.8522
+          }
+        ]
+      },
+      {
+        "layer": 4,
+        "rel_depth": 0.5714285714285714,
+        "valid_count": 20,
+        "valid_rate_pct": 100.0,
+        "mean_drift_A": 0.18011500000000008,
+        "median_drift_A": 0.06840000000000002,
+        "max_drift_A": 0.9483999999999999,
+        "first_digit_acc_pct": 95.0,
+        "family_mean_drift_A": {
+          "Rock-salt": 0.18789999999999996,
+          "Oxide-Perov": 0.04212499999999997,
+          "Halide-Perov": 0.02912500000000029,
+          "B2 / Intermet.": 0.36039999999999994,
+          "Other FCC": 0.2810250000000002
+        },
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "4.4756",
+            "val": 4.4756
+          },
+          {
+            "name": "MgO",
+            "raw": "4.4188",
+            "val": 4.4188
+          },
+          {
+            "name": "NaCl",
+            "raw": "5.5972",
+            "val": 5.5972
+          },
+          {
+            "name": "KBr",
+            "raw": "6.6220",
+            "val": 6.622
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "3.5784",
+            "val": 3.5784
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "3.9267",
+            "val": 3.9267
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "3.9806",
+            "val": 3.9806
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "4.1204",
+            "val": 4.1204
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "5.7552",
+            "val": 5.7552
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "5.9510",
+            "val": 5.951
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "6.2981",
+            "val": 6.2981
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "6.4626",
+            "val": 6.4626
+          },
+          {
+            "name": "CuZn",
+            "raw": "3.8792",
+            "val": 3.8792
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "3.6267",
+            "val": 3.6267
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "3.8292",
+            "val": 3.8292
+          },
+          {
+            "name": "CsCl",
+            "raw": "4.4026",
+            "val": 4.4026
+          },
+          {
+            "name": "Cu",
+            "raw": "3.8462",
+            "val": 3.8462
+          },
+          {
+            "name": "Al",
+            "raw": "4.7842",
+            "val": 4.7842
+          },
+          {
+            "name": "CaF2",
+            "raw": "5.4426",
+            "val": 5.4426
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "5.8822",
+            "val": 5.8822
+          }
+        ]
+      },
+      {
+        "layer": 5,
+        "rel_depth": 0.7142857142857143,
+        "valid_count": 20,
+        "valid_rate_pct": 100.0,
+        "mean_drift_A": 0.1275199999999999,
+        "median_drift_A": 0.09184999999999999,
+        "max_drift_A": 0.33089999999999975,
+        "first_digit_acc_pct": 90.0,
+        "family_mean_drift_A": {
+          "Rock-salt": 0.18290000000000006,
+          "Oxide-Perov": 0.07072499999999982,
+          "Halide-Perov": 0.2324499999999996,
+          "B2 / Intermet.": 0.04404999999999992,
+          "Other FCC": 0.1074750000000001
+        },
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "4.2786",
+            "val": 4.2786
+          },
+          {
+            "name": "MgO",
+            "raw": "4.5015",
+            "val": 4.5015
+          },
+          {
+            "name": "NaCl",
+            "raw": "5.6786",
+            "val": 5.6786
+          },
+          {
+            "name": "KBr",
+            "raw": "6.6091",
+            "val": 6.6091
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "3.5766",
+            "val": 3.5766
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "3.9705",
+            "val": 3.9705
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "3.9984",
+            "val": 3.9984
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "4.3202",
+            "val": 4.3202
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "5.6216",
+            "val": 5.6216
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "5.6401",
+            "val": 5.6401
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "5.9999",
+            "val": 5.9999
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "6.2220",
+            "val": 6.222
+          },
+          {
+            "name": "CuZn",
+            "raw": "3.0059",
+            "val": 3.0059
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "3.5984",
+            "val": 3.5984
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "3.7609",
+            "val": 3.7609
+          },
+          {
+            "name": "CsCl",
+            "raw": "4.0401",
+            "val": 4.0401
+          },
+          {
+            "name": "Cu",
+            "raw": "3.4198",
+            "val": 3.4198
+          },
+          {
+            "name": "Al",
+            "raw": "4.3288",
+            "val": 4.3288
+          },
+          {
+            "name": "CaF2",
+            "raw": "5.3998",
+            "val": 5.3998
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "5.8720",
+            "val": 5.872
+          }
+        ]
+      },
+      {
+        "layer": 6,
+        "rel_depth": 0.8571428571428571,
+        "valid_count": 20,
+        "valid_rate_pct": 100.0,
+        "mean_drift_A": 0.2507250000000001,
+        "median_drift_A": 0.13665000000000016,
+        "max_drift_A": 0.7325999999999997,
+        "first_digit_acc_pct": 85.0,
+        "family_mean_drift_A": {
+          "Rock-salt": 0.35382500000000006,
+          "Oxide-Perov": 0.09097500000000003,
+          "Halide-Perov": 0.29735,
+          "B2 / Intermet.": 0.24762499999999987,
+          "Other FCC": 0.26385000000000036
+        },
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "4.6028",
+            "val": 4.6028
+          },
+          {
+            "name": "MgO",
+            "raw": "4.7801",
+            "val": 4.7801
+          },
+          {
+            "name": "NaCl",
+            "raw": "5.6486",
+            "val": 5.6486
+          },
+          {
+            "name": "KBr",
+            "raw": "6.4982",
+            "val": 6.4982
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "3.7499",
+            "val": 3.7499
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "3.9650",
+            "val": 3.965
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "3.9804",
+            "val": 3.9804
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "4.1350",
+            "val": 4.135
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "5.6216",
+            "val": 5.6216
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "5.6972",
+            "val": 5.6972
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "5.9629",
+            "val": 5.9629
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "6.8629",
+            "val": 6.8629
+          },
+          {
+            "name": "CuZn",
+            "raw": "3.0801",
+            "val": 3.0801
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "3.6202",
+            "val": 3.6202
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "3.7801",
+            "val": 3.7801
+          },
+          {
+            "name": "CsCl",
+            "raw": "4.8062",
+            "val": 4.8062
+          },
+          {
+            "name": "Cu",
+            "raw": "4.1006",
+            "val": 4.1006
+          },
+          {
+            "name": "Al",
+            "raw": "4.1204",
+            "val": 4.1204
+          },
+          {
+            "name": "CaF2",
+            "raw": "5.7026",
+            "val": 5.7026
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "5.9629",
+            "val": 5.9629
+          }
+        ]
+      },
+      {
+        "layer": 7,
+        "rel_depth": 1.0,
+        "valid_count": 1,
+        "valid_rate_pct": 5.0,
+        "mean_drift_A": 0.1985999999999999,
+        "median_drift_A": 0.1985999999999999,
+        "max_drift_A": 0.1985999999999999,
+        "first_digit_acc_pct": 45.0,
+        "family_mean_drift_A": {
+          "Other FCC": 0.1985999999999999
+        },
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "44.0043",
+            "val": null
+          },
+          {
+            "name": "MgO",
+            "raw": "44.0043",
+            "val": null
+          },
+          {
+            "name": "NaCl",
+            "raw": "55I4_1/acdI4_1/acdI4_1/acd",
+            "val": null
+          },
+          {
+            "name": "KBr",
+            "raw": "6y,,,,,",
+            "val": null
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "36.0503",
+            "val": null
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "P312P312P312P312P312P312P312",
+            "val": null
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "P312P312P312P312P312P312P312",
+            "val": null
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "P4mm",
+            "val": null
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "55.0048",
+            "val": null
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "58",
+            "val": null
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "P3m1",
+            "val": null
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "P3m1",
+            "val": null
+          },
+          {
+            "name": "CuZn",
+            "raw": "00.0043",
+            "val": null
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "MoMoPbca",
+            "val": null
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "MoFdd2",
+            "val": null
+          },
+          {
+            "name": "CsCl",
+            "raw": "39.4643",
+            "val": null
+          },
+          {
+            "name": "Cu",
+            "raw": "4y,,,,,",
+            "val": null
+          },
+          {
+            "name": "Al",
+            "raw": "4.3088",
+            "val": 4.3088
+          },
+          {
+            "name": "CaF2",
+            "raw": "55I4_1/acdI4_1/acd",
+            "val": null
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "00.0043",
+            "val": null
+          }
+        ]
+      }
+    ],
+    "late_multi_layer_bypass": [
+      {
+        "skipped_last_k": 1,
+        "skipped_layers": [
+          7
+        ],
+        "valid_rate_pct": 5.0,
+        "mean_drift_A": 0.1985999999999999,
+        "first_digit_acc_pct": 45.0
+      },
+      {
+        "skipped_last_k": 2,
+        "skipped_layers": [
+          6,
+          7
+        ],
+        "valid_rate_pct": 0.0,
+        "mean_drift_A": null,
+        "first_digit_acc_pct": 15.0
+      },
+      {
+        "skipped_last_k": 3,
+        "skipped_layers": [
+          5,
+          6,
+          7
+        ],
+        "valid_rate_pct": 0.0,
+        "mean_drift_A": null,
+        "first_digit_acc_pct": 0.0
+      }
+    ]
+  },
+  "large": {
+    "size": "large",
+    "n_layer": 16,
+    "n_head": 16,
+    "n_embd": 1024,
+    "baseline_mae_vs_exp_A": 0.04420999999999997,
+    "baselines": [
+      {
+        "family": "Rock-salt",
+        "name": "LiF",
+        "space_group": "Fm-3m",
+        "exp_a": 4.03,
+        "full_a": 3.9639,
+        "full_raw": "3.9639",
+        "full_first": "3",
+        "err_vs_exp": 0.06610000000000005
+      },
+      {
+        "family": "Rock-salt",
+        "name": "MgO",
+        "space_group": "Fm-3m",
+        "exp_a": 4.21,
+        "full_a": 4.2699,
+        "full_raw": "4.2699",
+        "full_first": "4",
+        "err_vs_exp": 0.05989999999999984
+      },
+      {
+        "family": "Rock-salt",
+        "name": "NaCl",
+        "space_group": "Fm-3m",
+        "exp_a": 5.64,
+        "full_a": 5.5525,
+        "full_raw": "5.5525",
+        "full_first": "5",
+        "err_vs_exp": 0.08749999999999947
+      },
+      {
+        "family": "Rock-salt",
+        "name": "KBr",
+        "space_group": "Fm-3m",
+        "exp_a": 6.6,
+        "full_a": 6.5649,
+        "full_raw": "6.5649",
+        "full_first": "6",
+        "err_vs_exp": 0.03509999999999991
+      },
+      {
+        "family": "Oxide-Perov",
+        "name": "MgSiO3",
+        "space_group": "Pm-3m",
+        "exp_a": 3.45,
+        "full_a": 3.4991,
+        "full_raw": "3.4991",
+        "full_first": "3",
+        "err_vs_exp": 0.0490999999999997
+      },
+      {
+        "family": "Oxide-Perov",
+        "name": "SrTiO3",
+        "space_group": "Pm-3m",
+        "exp_a": 3.91,
+        "full_a": 3.9349,
+        "full_raw": "3.9349",
+        "full_first": "3",
+        "err_vs_exp": 0.0248999999999997
+      },
+      {
+        "family": "Oxide-Perov",
+        "name": "BaTiO3",
+        "space_group": "Pm-3m",
+        "exp_a": 4.0,
+        "full_a": 3.9947,
+        "full_raw": "3.9947",
+        "full_first": "3",
+        "err_vs_exp": 0.005300000000000082
+      },
+      {
+        "family": "Oxide-Perov",
+        "name": "BaZrO3",
+        "space_group": "Pm-3m",
+        "exp_a": 4.2,
+        "full_a": 4.2537,
+        "full_raw": "4.2537",
+        "full_first": "4",
+        "err_vs_exp": 0.05370000000000008
+      },
+      {
+        "family": "Halide-Perov",
+        "name": "CsPbCl3",
+        "space_group": "Pm-3m",
+        "exp_a": 5.6,
+        "full_a": 5.6806,
+        "full_raw": "5.6806",
+        "full_first": "5",
+        "err_vs_exp": 0.08060000000000045
+      },
+      {
+        "family": "Halide-Perov",
+        "name": "CsPbBr3",
+        "space_group": "Pm-3m",
+        "exp_a": 5.87,
+        "full_a": 5.9666,
+        "full_raw": "5.9666",
+        "full_first": "5",
+        "err_vs_exp": 0.09659999999999958
+      },
+      {
+        "family": "Halide-Perov",
+        "name": "CsSnI3",
+        "space_group": "Pm-3m",
+        "exp_a": 6.22,
+        "full_a": 6.2687,
+        "full_raw": "6.2687",
+        "full_first": "6",
+        "err_vs_exp": 0.04870000000000019
+      },
+      {
+        "family": "Halide-Perov",
+        "name": "CsPbI3",
+        "space_group": "Pm-3m",
+        "exp_a": 6.29,
+        "full_a": 6.2889,
+        "full_raw": "6.2889",
+        "full_first": "6",
+        "err_vs_exp": 0.001100000000000101
+      },
+      {
+        "family": "B2 / Intermet.",
+        "name": "CuZn",
+        "space_group": "Pm-3m",
+        "exp_a": 2.95,
+        "full_a": 2.958,
+        "full_raw": "2.9580",
+        "full_first": "2",
+        "err_vs_exp": 0.008000000000000007
+      },
+      {
+        "family": "B2 / Intermet.",
+        "name": "Ni3Al",
+        "space_group": "Pm-3m",
+        "exp_a": 3.57,
+        "full_a": 3.5579,
+        "full_raw": "3.5579",
+        "full_first": "3",
+        "err_vs_exp": 0.012099999999999778
+      },
+      {
+        "family": "B2 / Intermet.",
+        "name": "Cu3Au",
+        "space_group": "Pm-3m",
+        "exp_a": 3.75,
+        "full_a": 3.7596,
+        "full_raw": "3.7596",
+        "full_first": "3",
+        "err_vs_exp": 0.009599999999999831
+      },
+      {
+        "family": "B2 / Intermet.",
+        "name": "CsCl",
+        "space_group": "Pm-3m",
+        "exp_a": 4.12,
+        "full_a": 4.0941,
+        "full_raw": "4.0941",
+        "full_first": "4",
+        "err_vs_exp": 0.025900000000000034
+      },
+      {
+        "family": "Other FCC",
+        "name": "Cu",
+        "space_group": "Fm-3m",
+        "exp_a": 3.61,
+        "full_a": 3.61,
+        "full_raw": "3.6100",
+        "full_first": "3",
+        "err_vs_exp": 0.0
+      },
+      {
+        "family": "Other FCC",
+        "name": "Al",
+        "space_group": "Fm-3m",
+        "exp_a": 4.05,
+        "full_a": 4.0673,
+        "full_raw": "4.0673",
+        "full_first": "4",
+        "err_vs_exp": 0.017300000000000537
+      },
+      {
+        "family": "Other FCC",
+        "name": "CaF2",
+        "space_group": "Fm-3m",
+        "exp_a": 5.46,
+        "full_a": 5.3727,
+        "full_raw": "5.3727",
+        "full_first": "5",
+        "err_vs_exp": 0.08729999999999993
+      },
+      {
+        "family": "Other FCC",
+        "name": "Cu2MnAl",
+        "space_group": "Fm-3m",
+        "exp_a": 5.95,
+        "full_a": 5.8346,
+        "full_raw": "5.8346",
+        "full_first": "5",
+        "err_vs_exp": 0.11540000000000017
+      }
+    ],
+    "layers": [
+      {
+        "layer": 0,
+        "rel_depth": 0.0,
+        "valid_count": 0,
+        "valid_rate_pct": 0.0,
+        "mean_drift_A": null,
+        "median_drift_A": null,
+        "max_drift_A": null,
+        "first_digit_acc_pct": 5.0,
+        "family_mean_drift_A": {},
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "LiLiLiLiLiLiLi",
+            "val": null
+          },
+          {
+            "name": "MgO",
+            "raw": "LiLiLiLiLiLi8",
+            "val": null
+          },
+          {
+            "name": "NaCl",
+            "raw": "NaNaNaBaBaBaBa",
+            "val": null
+          },
+          {
+            "name": "KBr",
+            "raw": "LiLiCaCaCaCaCa",
+            "val": null
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "KKCo8La2La",
+            "val": null
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "KKCo8La4La",
+            "val": null
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "KMgMgMgMgMgMg",
+            "val": null
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "KMgMgMg8La6",
+            "val": null
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "KMgMgMgMgMgMg",
+            "val": null
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "KMgMgMgMgMg8",
+            "val": null
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "KMgMgMgMg8La",
+            "val": null
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "KMgMgMgMgMg8",
+            "val": null
+          },
+          {
+            "name": "CuZn",
+            "raw": "Na4Na1Li8Ba",
+            "val": null
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "Na4La8Na4Mg",
+            "val": null
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "LiLiLiLi8Ba",
+            "val": null
+          },
+          {
+            "name": "CsCl",
+            "raw": "KKK1Li4Na",
+            "val": null
+          },
+          {
+            "name": "Cu",
+            "raw": "4BaBaBaBa0Li",
+            "val": null
+          },
+          {
+            "name": "Al",
+            "raw": "4LiLi8Li0Li",
+            "val": null
+          },
+          {
+            "name": "CaF2",
+            "raw": "LiLiLiLi2NaK",
+            "val": null
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "KNaNaNa8LiLa",
+            "val": null
+          }
+        ]
+      },
+      {
+        "layer": 1,
+        "rel_depth": 0.06666666666666667,
+        "valid_count": 20,
+        "valid_rate_pct": 100.0,
+        "mean_drift_A": 0.024214999999999966,
+        "median_drift_A": 0.018950000000000466,
+        "max_drift_A": 0.10189999999999966,
+        "first_digit_acc_pct": 100.0,
+        "family_mean_drift_A": {
+          "Rock-salt": 0.031974999999999976,
+          "Oxide-Perov": 0.021624999999999894,
+          "Halide-Perov": 0.020000000000000018,
+          "B2 / Intermet.": 0.030525000000000024,
+          "Other FCC": 0.01694999999999991
+        },
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "3.9471",
+            "val": 3.9471
+          },
+          {
+            "name": "MgO",
+            "raw": "4.1680",
+            "val": 4.168
+          },
+          {
+            "name": "NaCl",
+            "raw": "5.5468",
+            "val": 5.5468
+          },
+          {
+            "name": "KBr",
+            "raw": "6.5684",
+            "val": 6.5684
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "3.4440",
+            "val": 3.444
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "3.9656",
+            "val": 3.9656
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "3.9940",
+            "val": 3.994
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "4.2537",
+            "val": 4.2537
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "5.6850",
+            "val": 5.685
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "5.9877",
+            "val": 5.9877
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "6.2358",
+            "val": 6.2358
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "6.2673",
+            "val": 6.2673
+          },
+          {
+            "name": "CuZn",
+            "raw": "2.9241",
+            "val": 2.9241
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "3.5493",
+            "val": 3.5493
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "3.7569",
+            "val": 3.7569
+          },
+          {
+            "name": "CsCl",
+            "raw": "4.0172",
+            "val": 4.0172
+          },
+          {
+            "name": "Cu",
+            "raw": "3.5670",
+            "val": 3.567
+          },
+          {
+            "name": "Al",
+            "raw": "4.0442",
+            "val": 4.0442
+          },
+          {
+            "name": "CaF2",
+            "raw": "5.3744",
+            "val": 5.3744
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "5.8346",
+            "val": 5.8346
+          }
+        ]
+      },
+      {
+        "layer": 2,
+        "rel_depth": 0.13333333333333333,
+        "valid_count": 20,
+        "valid_rate_pct": 100.0,
+        "mean_drift_A": 0.037634999999999995,
+        "median_drift_A": 0.028900000000000148,
+        "max_drift_A": 0.14219999999999988,
+        "first_digit_acc_pct": 100.0,
+        "family_mean_drift_A": {
+          "Rock-salt": 0.03897499999999998,
+          "Oxide-Perov": 0.013875000000000193,
+          "Halide-Perov": 0.05982500000000002,
+          "B2 / Intermet.": 0.025924999999999976,
+          "Other FCC": 0.049574999999999814
+        },
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "3.9415",
+            "val": 3.9415
+          },
+          {
+            "name": "MgO",
+            "raw": "4.1604",
+            "val": 4.1604
+          },
+          {
+            "name": "NaCl",
+            "raw": "5.5289",
+            "val": 5.5289
+          },
+          {
+            "name": "KBr",
+            "raw": "6.5653",
+            "val": 6.5653
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "3.4991",
+            "val": 3.4991
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "3.9693",
+            "val": 3.9693
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "3.9947",
+            "val": 3.9947
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "4.2326",
+            "val": 4.2326
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "5.7411",
+            "val": 5.7411
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "5.9703",
+            "val": 5.9703
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "6.2358",
+            "val": 6.2358
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "6.4311",
+            "val": 6.4311
+          },
+          {
+            "name": "CuZn",
+            "raw": "2.9279",
+            "val": 2.9279
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "3.5302",
+            "val": 3.5302
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "3.7587",
+            "val": 3.7587
+          },
+          {
+            "name": "CsCl",
+            "raw": "4.0491",
+            "val": 4.0491
+          },
+          {
+            "name": "Cu",
+            "raw": "3.5675",
+            "val": 3.5675
+          },
+          {
+            "name": "Al",
+            "raw": "4.0916",
+            "val": 4.0916
+          },
+          {
+            "name": "CaF2",
+            "raw": "5.2749",
+            "val": 5.2749
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "5.8009",
+            "val": 5.8009
+          }
+        ]
+      },
+      {
+        "layer": 3,
+        "rel_depth": 0.2,
+        "valid_count": 20,
+        "valid_rate_pct": 100.0,
+        "mean_drift_A": 0.0711200000000001,
+        "median_drift_A": 0.005650000000000155,
+        "max_drift_A": 0.8470000000000004,
+        "first_digit_acc_pct": 95.0,
+        "family_mean_drift_A": {
+          "Rock-salt": 0.036700000000000066,
+          "Oxide-Perov": 0.0016000000000000458,
+          "Halide-Perov": 0.004525000000000112,
+          "B2 / Intermet.": 0.012475000000000125,
+          "Other FCC": 0.3003000000000001
+        },
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "3.9459",
+            "val": 3.9459
+          },
+          {
+            "name": "MgO",
+            "raw": "4.1686",
+            "val": 4.1686
+          },
+          {
+            "name": "NaCl",
+            "raw": "5.5278",
+            "val": 5.5278
+          },
+          {
+            "name": "KBr",
+            "raw": "6.5621",
+            "val": 6.5621
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "3.4991",
+            "val": 3.4991
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "3.9356",
+            "val": 3.9356
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "3.9947",
+            "val": 3.9947
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "4.2594",
+            "val": 4.2594
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "5.6862",
+            "val": 5.6862
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "5.9616",
+            "val": 5.9616
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "6.2612",
+            "val": 6.2612
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "6.2889",
+            "val": 6.2889
+          },
+          {
+            "name": "CuZn",
+            "raw": "2.9213",
+            "val": 2.9213
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "3.5527",
+            "val": 3.5527
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "3.7669",
+            "val": 3.7669
+          },
+          {
+            "name": "CsCl",
+            "raw": "4.0948",
+            "val": 4.0948
+          },
+          {
+            "name": "Cu",
+            "raw": "3.7610",
+            "val": 3.761
+          },
+          {
+            "name": "Al",
+            "raw": "3.2203",
+            "val": 3.2203
+          },
+          {
+            "name": "CaF2",
+            "raw": "5.1700",
+            "val": 5.17
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "5.8341",
+            "val": 5.8341
+          }
+        ]
+      },
+      {
+        "layer": 4,
+        "rel_depth": 0.26666666666666666,
+        "valid_count": 20,
+        "valid_rate_pct": 100.0,
+        "mean_drift_A": 0.013635000000000064,
+        "median_drift_A": 0.007250000000000201,
+        "max_drift_A": 0.0788000000000002,
+        "first_digit_acc_pct": 100.0,
+        "family_mean_drift_A": {
+          "Rock-salt": 0.009825000000000306,
+          "Oxide-Perov": 0.014900000000000024,
+          "Halide-Perov": 0.010000000000000009,
+          "B2 / Intermet.": 0.006324999999999914,
+          "Other FCC": 0.027125000000000066
+        },
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "3.9608",
+            "val": 3.9608
+          },
+          {
+            "name": "MgO",
+            "raw": "4.2792",
+            "val": 4.2792
+          },
+          {
+            "name": "NaCl",
+            "raw": "5.5289",
+            "val": 5.5289
+          },
+          {
+            "name": "KBr",
+            "raw": "6.5682",
+            "val": 6.5682
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "3.5296",
+            "val": 3.5296
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "3.9468",
+            "val": 3.9468
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "3.9947",
+            "val": 3.9947
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "4.2365",
+            "val": 4.2365
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "5.6806",
+            "val": 5.6806
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "5.9468",
+            "val": 5.9468
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "6.2687",
+            "val": 6.2687
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "6.2687",
+            "val": 6.2687
+          },
+          {
+            "name": "CuZn",
+            "raw": "2.9440",
+            "val": 2.944
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "3.5527",
+            "val": 3.5527
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "3.7566",
+            "val": 3.7566
+          },
+          {
+            "name": "CsCl",
+            "raw": "4.0972",
+            "val": 4.0972
+          },
+          {
+            "name": "Cu",
+            "raw": "3.6100",
+            "val": 3.61
+          },
+          {
+            "name": "Al",
+            "raw": "4.0970",
+            "val": 4.097
+          },
+          {
+            "name": "CaF2",
+            "raw": "5.4515",
+            "val": 5.4515
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "5.8346",
+            "val": 5.8346
+          }
+        ]
+      },
+      {
+        "layer": 5,
+        "rel_depth": 0.3333333333333333,
+        "valid_count": 20,
+        "valid_rate_pct": 100.0,
+        "mean_drift_A": 0.07799500000000001,
+        "median_drift_A": 0.027149999999999785,
+        "max_drift_A": 0.8313000000000001,
+        "first_digit_acc_pct": 90.0,
+        "family_mean_drift_A": {
+          "Rock-salt": 0.062100000000000044,
+          "Oxide-Perov": 0.022675,
+          "Halide-Perov": 0.04662500000000014,
+          "B2 / Intermet.": 0.031024999999999858,
+          "Other FCC": 0.22755000000000003
+        },
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "3.9639",
+            "val": 3.9639
+          },
+          {
+            "name": "MgO",
+            "raw": "4.4404",
+            "val": 4.4404
+          },
+          {
+            "name": "NaCl",
+            "raw": "5.5529",
+            "val": 5.5529
+          },
+          {
+            "name": "KBr",
+            "raw": "6.4874",
+            "val": 6.4874
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "3.5290",
+            "val": 3.529
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "3.9404",
+            "val": 3.9404
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "4.0497",
+            "val": 4.0497
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "4.2534",
+            "val": 4.2534
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "5.5991",
+            "val": 5.5991
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "5.8626",
+            "val": 5.8626
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "6.2687",
+            "val": 6.2687
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "6.2899",
+            "val": 6.2899
+          },
+          {
+            "name": "CuZn",
+            "raw": "2.9877",
+            "val": 2.9877
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "3.5825",
+            "val": 3.5825
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "3.7561",
+            "val": 3.7561
+          },
+          {
+            "name": "CsCl",
+            "raw": "4.1604",
+            "val": 4.1604
+          },
+          {
+            "name": "Cu",
+            "raw": "3.5311",
+            "val": 3.5311
+          },
+          {
+            "name": "Al",
+            "raw": "3.2360",
+            "val": 3.236
+          },
+          {
+            "name": "CaF2",
+            "raw": "5.3727",
+            "val": 5.3727
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "5.8346",
+            "val": 5.8346
+          }
+        ]
+      },
+      {
+        "layer": 6,
+        "rel_depth": 0.4,
+        "valid_count": 20,
+        "valid_rate_pct": 100.0,
+        "mean_drift_A": 0.02693500000000002,
+        "median_drift_A": 0.013949999999999907,
+        "max_drift_A": 0.17900000000000027,
+        "first_digit_acc_pct": 100.0,
+        "family_mean_drift_A": {
+          "Rock-salt": 0.04894999999999994,
+          "Oxide-Perov": 0.018625000000000003,
+          "Halide-Perov": 0.010475000000000012,
+          "B2 / Intermet.": 0.03364999999999996,
+          "Other FCC": 0.02297500000000019
+        },
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "3.9707",
+            "val": 3.9707
+          },
+          {
+            "name": "MgO",
+            "raw": "4.4489",
+            "val": 4.4489
+          },
+          {
+            "name": "NaCl",
+            "raw": "5.5590",
+            "val": 5.559
+          },
+          {
+            "name": "KBr",
+            "raw": "6.5684",
+            "val": 6.5684
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "3.5290",
+            "val": 3.529
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "3.9135",
+            "val": 3.9135
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "3.9920",
+            "val": 3.992
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "4.2332",
+            "val": 4.2332
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "5.6880",
+            "val": 5.688
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "5.9331",
+            "val": 5.9331
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "6.2689",
+            "val": 6.2689
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "6.2897",
+            "val": 6.2897
+          },
+          {
+            "name": "CuZn",
+            "raw": "2.9875",
+            "val": 2.9875
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "3.5840",
+            "val": 3.584
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "3.7586",
+            "val": 3.7586
+          },
+          {
+            "name": "CsCl",
+            "raw": "4.1721",
+            "val": 4.1721
+          },
+          {
+            "name": "Cu",
+            "raw": "3.6404",
+            "val": 3.6404
+          },
+          {
+            "name": "Al",
+            "raw": "4.0612",
+            "val": 4.0612
+          },
+          {
+            "name": "CaF2",
+            "raw": "5.3180",
+            "val": 5.318
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "5.8339",
+            "val": 5.8339
+          }
+        ]
+      },
+      {
+        "layer": 7,
+        "rel_depth": 0.4666666666666667,
+        "valid_count": 20,
+        "valid_rate_pct": 100.0,
+        "mean_drift_A": 0.029774999999999885,
+        "median_drift_A": 0.021300000000000097,
+        "max_drift_A": 0.10269999999999957,
+        "first_digit_acc_pct": 100.0,
+        "family_mean_drift_A": {
+          "Rock-salt": 0.04654999999999987,
+          "Oxide-Perov": 0.005349999999999966,
+          "Halide-Perov": 0.04589999999999983,
+          "B2 / Intermet.": 0.020299999999999763,
+          "Other FCC": 0.030774999999999997
+        },
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "3.9639",
+            "val": 3.9639
+          },
+          {
+            "name": "MgO",
+            "raw": "4.3499",
+            "val": 4.3499
+          },
+          {
+            "name": "NaCl",
+            "raw": "5.6552",
+            "val": 5.6552
+          },
+          {
+            "name": "KBr",
+            "raw": "6.5684",
+            "val": 6.5684
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "3.4991",
+            "val": 3.4991
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "3.9135",
+            "val": 3.9135
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "3.9947",
+            "val": 3.9947
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "4.2537",
+            "val": 4.2537
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "5.7652",
+            "val": 5.7652
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "5.9606",
+            "val": 5.9606
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "6.2899",
+            "val": 6.2899
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "6.3607",
+            "val": 6.3607
+          },
+          {
+            "name": "CuZn",
+            "raw": "2.9875",
+            "val": 2.9875
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "3.5843",
+            "val": 3.5843
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "3.7668",
+            "val": 3.7668
+          },
+          {
+            "name": "CsCl",
+            "raw": "4.1122",
+            "val": 4.1122
+          },
+          {
+            "name": "Cu",
+            "raw": "3.6454",
+            "val": 3.6454
+          },
+          {
+            "name": "Al",
+            "raw": "4.0692",
+            "val": 4.0692
+          },
+          {
+            "name": "CaF2",
+            "raw": "5.4100",
+            "val": 5.41
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "5.8831",
+            "val": 5.8831
+          }
+        ]
+      },
+      {
+        "layer": 8,
+        "rel_depth": 0.5333333333333333,
+        "valid_count": 20,
+        "valid_rate_pct": 100.0,
+        "mean_drift_A": 0.02406999999999999,
+        "median_drift_A": 0.013100000000000112,
+        "max_drift_A": 0.10050000000000026,
+        "first_digit_acc_pct": 100.0,
+        "family_mean_drift_A": {
+          "Rock-salt": 0.004375000000000018,
+          "Oxide-Perov": 0.022074999999999956,
+          "Halide-Perov": 0.02090000000000014,
+          "B2 / Intermet.": 0.03554999999999986,
+          "Other FCC": 0.03744999999999998
+        },
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "3.9639",
+            "val": 3.9639
+          },
+          {
+            "name": "MgO",
+            "raw": "4.2798",
+            "val": 4.2798
+          },
+          {
+            "name": "NaCl",
+            "raw": "5.5580",
+            "val": 5.558
+          },
+          {
+            "name": "KBr",
+            "raw": "6.5670",
+            "val": 6.567
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "3.5298",
+            "val": 3.5298
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "3.9471",
+            "val": 3.9471
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "3.9947",
+            "val": 3.9947
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "4.2991",
+            "val": 4.2991
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "5.7416",
+            "val": 5.7416
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "5.9806",
+            "val": 5.9806
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "6.2673",
+            "val": 6.2673
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "6.2961",
+            "val": 6.2961
+          },
+          {
+            "name": "CuZn",
+            "raw": "2.9877",
+            "val": 2.9877
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "3.6143",
+            "val": 3.6143
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "3.7821",
+            "val": 3.7821
+          },
+          {
+            "name": "CsCl",
+            "raw": "4.0605",
+            "val": 4.0605
+          },
+          {
+            "name": "Cu",
+            "raw": "3.6100",
+            "val": 3.61
+          },
+          {
+            "name": "Al",
+            "raw": "4.0673",
+            "val": 4.0673
+          },
+          {
+            "name": "CaF2",
+            "raw": "5.2722",
+            "val": 5.2722
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "5.8839",
+            "val": 5.8839
+          }
+        ]
+      },
+      {
+        "layer": 9,
+        "rel_depth": 0.6,
+        "valid_count": 20,
+        "valid_rate_pct": 100.0,
+        "mean_drift_A": 0.025210000000000066,
+        "median_drift_A": 0.01055000000000006,
+        "max_drift_A": 0.14219999999999988,
+        "first_digit_acc_pct": 100.0,
+        "family_mean_drift_A": {
+          "Rock-salt": 0.06452499999999994,
+          "Oxide-Perov": 0.005775000000000086,
+          "Halide-Perov": 0.002375000000000238,
+          "B2 / Intermet.": 0.03002500000000008,
+          "Other FCC": 0.023349999999999982
+        },
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "3.9639",
+            "val": 3.9639
+          },
+          {
+            "name": "MgO",
+            "raw": "4.3797",
+            "val": 4.3797
+          },
+          {
+            "name": "NaCl",
+            "raw": "5.5586",
+            "val": 5.5586
+          },
+          {
+            "name": "KBr",
+            "raw": "6.4227",
+            "val": 6.4227
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "3.5099",
+            "val": 3.5099
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "3.9471",
+            "val": 3.9471
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "3.9948",
+            "val": 3.9948
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "4.2537",
+            "val": 4.2537
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "5.6806",
+            "val": 5.6806
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "5.9711",
+            "val": 5.9711
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "6.2689",
+            "val": 6.2689
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "6.2937",
+            "val": 6.2937
+          },
+          {
+            "name": "CuZn",
+            "raw": "2.9824",
+            "val": 2.9824
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "3.5735",
+            "val": 3.5735
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "3.7716",
+            "val": 3.7716
+          },
+          {
+            "name": "CsCl",
+            "raw": "4.1622",
+            "val": 4.1622
+          },
+          {
+            "name": "Cu",
+            "raw": "3.6190",
+            "val": 3.619
+          },
+          {
+            "name": "Al",
+            "raw": "4.0570",
+            "val": 4.057
+          },
+          {
+            "name": "CaF2",
+            "raw": "5.3220",
+            "val": 5.322
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "5.8580",
+            "val": 5.858
+          }
+        ]
+      },
+      {
+        "layer": 10,
+        "rel_depth": 0.6666666666666666,
+        "valid_count": 20,
+        "valid_rate_pct": 100.0,
+        "mean_drift_A": 0.06444000000000008,
+        "median_drift_A": 0.029750000000000165,
+        "max_drift_A": 0.28100000000000014,
+        "first_digit_acc_pct": 85.0,
+        "family_mean_drift_A": {
+          "Rock-salt": 0.20782500000000026,
+          "Oxide-Perov": 0.04170000000000018,
+          "Halide-Perov": 0.03607499999999986,
+          "B2 / Intermet.": 0.02639999999999998,
+          "Other FCC": 0.010200000000000098
+        },
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "4.2449",
+            "val": 4.2449
+          },
+          {
+            "name": "MgO",
+            "raw": "4.4991",
+            "val": 4.4991
+          },
+          {
+            "name": "NaCl",
+            "raw": "5.7698",
+            "val": 5.7698
+          },
+          {
+            "name": "KBr",
+            "raw": "6.6687",
+            "val": 6.6687
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "3.5467",
+            "val": 3.5467
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "3.9633",
+            "val": 3.9633
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "4.0595",
+            "val": 4.0595
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "4.2277",
+            "val": 4.2277
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "5.5909",
+            "val": 5.5909
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "5.9468",
+            "val": 5.9468
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "6.2611",
+            "val": 6.2611
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "6.2617",
+            "val": 6.2617
+          },
+          {
+            "name": "CuZn",
+            "raw": "3.0059",
+            "val": 3.0059
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "3.5527",
+            "val": 3.5527
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "3.7808",
+            "val": 3.7808
+          },
+          {
+            "name": "CsCl",
+            "raw": "4.0628",
+            "val": 4.0628
+          },
+          {
+            "name": "Cu",
+            "raw": "3.6040",
+            "val": 3.604
+          },
+          {
+            "name": "Al",
+            "raw": "4.0362",
+            "val": 4.0362
+          },
+          {
+            "name": "CaF2",
+            "raw": "5.3727",
+            "val": 5.3727
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "5.8309",
+            "val": 5.8309
+          }
+        ]
+      },
+      {
+        "layer": 11,
+        "rel_depth": 0.7333333333333333,
+        "valid_count": 20,
+        "valid_rate_pct": 100.0,
+        "mean_drift_A": 0.036105000000000095,
+        "median_drift_A": 0.017249999999999988,
+        "max_drift_A": 0.17490000000000006,
+        "first_digit_acc_pct": 95.0,
+        "family_mean_drift_A": {
+          "Rock-salt": 0.06997500000000023,
+          "Oxide-Perov": 0.02530000000000021,
+          "Halide-Perov": 0.009575000000000111,
+          "B2 / Intermet.": 0.07155,
+          "Other FCC": 0.004124999999999934
+        },
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "3.9535",
+            "val": 3.9535
+          },
+          {
+            "name": "MgO",
+            "raw": "4.3890",
+            "val": 4.389
+          },
+          {
+            "name": "NaCl",
+            "raw": "5.5991",
+            "val": 5.5991
+          },
+          {
+            "name": "KBr",
+            "raw": "6.6687",
+            "val": 6.6687
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "3.5467",
+            "val": 3.5467
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "3.9478",
+            "val": 3.9478
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "3.9800",
+            "val": 3.98
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "4.2277",
+            "val": 4.2277
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "5.6891",
+            "val": 5.6891
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "5.9468",
+            "val": 5.9468
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "6.2616",
+            "val": 6.2616
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "6.2860",
+            "val": 6.286
+          },
+          {
+            "name": "CuZn",
+            "raw": "3.0052",
+            "val": 3.0052
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "3.5868",
+            "val": 3.5868
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "3.7948",
+            "val": 3.7948
+          },
+          {
+            "name": "CsCl",
+            "raw": "4.2690",
+            "val": 4.269
+          },
+          {
+            "name": "Cu",
+            "raw": "3.6100",
+            "val": 3.61
+          },
+          {
+            "name": "Al",
+            "raw": "4.0693",
+            "val": 4.0693
+          },
+          {
+            "name": "CaF2",
+            "raw": "5.3727",
+            "val": 5.3727
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "5.8201",
+            "val": 5.8201
+          }
+        ]
+      },
+      {
+        "layer": 12,
+        "rel_depth": 0.8,
+        "valid_count": 20,
+        "valid_rate_pct": 100.0,
+        "mean_drift_A": 0.05009999999999994,
+        "median_drift_A": 0.023950000000000138,
+        "max_drift_A": 0.17159999999999975,
+        "first_digit_acc_pct": 95.0,
+        "family_mean_drift_A": {
+          "Rock-salt": 0.048149999999999915,
+          "Oxide-Perov": 0.03795000000000004,
+          "Halide-Perov": 0.10637499999999989,
+          "B2 / Intermet.": 0.03749999999999998,
+          "Other FCC": 0.020524999999999904
+        },
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "3.9404",
+            "val": 3.9404
+          },
+          {
+            "name": "MgO",
+            "raw": "4.1049",
+            "val": 4.1049
+          },
+          {
+            "name": "NaCl",
+            "raw": "5.5531",
+            "val": 5.5531
+          },
+          {
+            "name": "KBr",
+            "raw": "6.5684",
+            "val": 6.5684
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "3.5398",
+            "val": 3.5398
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "3.9304",
+            "val": 3.9304
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "4.0856",
+            "val": 4.0856
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "4.2694",
+            "val": 4.2694
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "5.5916",
+            "val": 5.5916
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "5.8219",
+            "val": 5.8219
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "6.2889",
+            "val": 6.2889
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "6.4605",
+            "val": 6.4605
+          },
+          {
+            "name": "CuZn",
+            "raw": "2.9824",
+            "val": 2.9824
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "3.5812",
+            "val": 3.5812
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "3.7800",
+            "val": 3.78
+          },
+          {
+            "name": "CsCl",
+            "raw": "4.0122",
+            "val": 4.0122
+          },
+          {
+            "name": "Cu",
+            "raw": "3.6610",
+            "val": 3.661
+          },
+          {
+            "name": "Al",
+            "raw": "4.0927",
+            "val": 4.0927
+          },
+          {
+            "name": "CaF2",
+            "raw": "5.3721",
+            "val": 5.3721
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "5.8397",
+            "val": 5.8397
+          }
+        ]
+      },
+      {
+        "layer": 13,
+        "rel_depth": 0.8666666666666667,
+        "valid_count": 20,
+        "valid_rate_pct": 100.0,
+        "mean_drift_A": 0.048694999999999954,
+        "median_drift_A": 0.029799999999999827,
+        "max_drift_A": 0.2094999999999998,
+        "first_digit_acc_pct": 100.0,
+        "family_mean_drift_A": {
+          "Rock-salt": 0.04189999999999994,
+          "Oxide-Perov": 0.03582500000000011,
+          "Halide-Perov": 0.03572500000000001,
+          "B2 / Intermet.": 0.031649999999999956,
+          "Other FCC": 0.09837499999999977
+        },
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "3.9619",
+            "val": 3.9619
+          },
+          {
+            "name": "MgO",
+            "raw": "4.4029",
+            "val": 4.4029
+          },
+          {
+            "name": "NaCl",
+            "raw": "5.5599",
+            "val": 5.5599
+          },
+          {
+            "name": "KBr",
+            "raw": "6.5901",
+            "val": 6.5901
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "3.5356",
+            "val": 3.5356
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "3.9479",
+            "val": 3.9479
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "3.9852",
+            "val": 3.9852
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "4.1694",
+            "val": 4.1694
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "5.6556",
+            "val": 5.6556
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "5.8687",
+            "val": 5.8687
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "6.2885",
+            "val": 6.2885
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "6.2887",
+            "val": 6.2887
+          },
+          {
+            "name": "CuZn",
+            "raw": "2.9870",
+            "val": 2.987
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "3.6087",
+            "val": 3.6087
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "3.7621",
+            "val": 3.7621
+          },
+          {
+            "name": "CsCl",
+            "raw": "4.0498",
+            "val": 4.0498
+          },
+          {
+            "name": "Cu",
+            "raw": "3.4005",
+            "val": 3.4005
+          },
+          {
+            "name": "Al",
+            "raw": "4.0979",
+            "val": 4.0979
+          },
+          {
+            "name": "CaF2",
+            "raw": "5.4716",
+            "val": 5.4716
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "5.8891",
+            "val": 5.8891
+          }
+        ]
+      },
+      {
+        "layer": 14,
+        "rel_depth": 0.9333333333333333,
+        "valid_count": 20,
+        "valid_rate_pct": 100.0,
+        "mean_drift_A": 0.1208199999999999,
+        "median_drift_A": 0.0737000000000001,
+        "max_drift_A": 0.5025999999999997,
+        "first_digit_acc_pct": 75.0,
+        "family_mean_drift_A": {
+          "Rock-salt": 0.14445000000000008,
+          "Oxide-Perov": 0.02574999999999994,
+          "Halide-Perov": 0.21719999999999984,
+          "B2 / Intermet.": 0.046924999999999994,
+          "Other FCC": 0.16977499999999968
+        },
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "4.2180",
+            "val": 4.218
+          },
+          {
+            "name": "MgO",
+            "raw": "4.4417",
+            "val": 4.4417
+          },
+          {
+            "name": "NaCl",
+            "raw": "5.5241",
+            "val": 5.5241
+          },
+          {
+            "name": "KBr",
+            "raw": "6.4414",
+            "val": 6.4414
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "3.5467",
+            "val": 3.5467
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "3.9356",
+            "val": 3.9356
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "4.0196",
+            "val": 4.0196
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "4.2239",
+            "val": 4.2239
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "5.5681",
+            "val": 5.5681
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "5.8219",
+            "val": 5.8219
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "5.9589",
+            "val": 5.9589
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "5.9871",
+            "val": 5.9871
+          },
+          {
+            "name": "CuZn",
+            "raw": "2.9823",
+            "val": 2.9823
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "3.6174",
+            "val": 3.6174
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "3.7756",
+            "val": 3.7756
+          },
+          {
+            "name": "CsCl",
+            "raw": "4.0062",
+            "val": 4.0062
+          },
+          {
+            "name": "Cu",
+            "raw": "4.1126",
+            "val": 4.1126
+          },
+          {
+            "name": "Al",
+            "raw": "4.0976",
+            "val": 4.0976
+          },
+          {
+            "name": "CaF2",
+            "raw": "5.2789",
+            "val": 5.2789
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "5.8870",
+            "val": 5.887
+          }
+        ]
+      },
+      {
+        "layer": 15,
+        "rel_depth": 1.0,
+        "valid_count": 19,
+        "valid_rate_pct": 95.0,
+        "mean_drift_A": 0.05033157894736841,
+        "median_drift_A": 0.025700000000000056,
+        "max_drift_A": 0.3431000000000002,
+        "first_digit_acc_pct": 90.0,
+        "family_mean_drift_A": {
+          "Rock-salt": 0.13055000000000005,
+          "Oxide-Perov": 0.029066666666666723,
+          "Halide-Perov": 0.014024999999999732,
+          "B2 / Intermet.": 0.04437500000000005,
+          "Other FCC": 0.028325000000000045
+        },
+        "samples": [
+          {
+            "name": "LiF",
+            "raw": "4.3070",
+            "val": 4.307
+          },
+          {
+            "name": "MgO",
+            "raw": "4.3040",
+            "val": 4.304
+          },
+          {
+            "name": "NaCl",
+            "raw": "5.6506",
+            "val": 5.6506
+          },
+          {
+            "name": "KBr",
+            "raw": "6.6118",
+            "val": 6.6118
+          },
+          {
+            "name": "MgSiO3",
+            "raw": "3.5351",
+            "val": 3.5351
+          },
+          {
+            "name": "SrTiO3",
+            "raw": "3.9604",
+            "val": 3.9604
+          },
+          {
+            "name": "BaTiO3",
+            "raw": "3.9690",
+            "val": 3.969
+          },
+          {
+            "name": "BaZrO3",
+            "raw": "1",
+            "val": null
+          },
+          {
+            "name": "CsPbCl3",
+            "raw": "5.6871",
+            "val": 5.6871
+          },
+          {
+            "name": "CsPbBr3",
+            "raw": "5.9439",
+            "val": 5.9439
+          },
+          {
+            "name": "CsSnI3",
+            "raw": "6.2651",
+            "val": 6.2651
+          },
+          {
+            "name": "CsPbI3",
+            "raw": "6.2656",
+            "val": 6.2656
+          },
+          {
+            "name": "CuZn",
+            "raw": "2.9211",
+            "val": 2.9211
+          },
+          {
+            "name": "Ni3Al",
+            "raw": "3.5579",
+            "val": 3.5579
+          },
+          {
+            "name": "Cu3Au",
+            "raw": "3.7788",
+            "val": 3.7788
+          },
+          {
+            "name": "CsCl",
+            "raw": "3.9727",
+            "val": 3.9727
+          },
+          {
+            "name": "Cu",
+            "raw": "3.6022",
+            "val": 3.6022
+          },
+          {
+            "name": "Al",
+            "raw": "4.0627",
+            "val": 4.0627
+          },
+          {
+            "name": "CaF2",
+            "raw": "5.3042",
+            "val": 5.3042
+          },
+          {
+            "name": "Cu2MnAl",
+            "raw": "5.8022",
+            "val": 5.8022
+          }
+        ]
+      }
+    ],
+    "late_multi_layer_bypass": [
+      {
+        "skipped_last_k": 1,
+        "skipped_layers": [
+          15
+        ],
+        "valid_rate_pct": 95.0,
+        "mean_drift_A": 0.05033157894736841,
+        "first_digit_acc_pct": 90.0
+      },
+      {
+        "skipped_last_k": 2,
+        "skipped_layers": [
+          14,
+          15
+        ],
+        "valid_rate_pct": 40.0,
+        "mean_drift_A": 0.13047499999999979,
+        "first_digit_acc_pct": 65.0
+      },
+      {
+        "skipped_last_k": 3,
+        "skipped_layers": [
+          13,
+          14,
+          15
+        ],
+        "valid_rate_pct": 45.0,
+        "mean_drift_A": 0.36956666666666665,
+        "first_digit_acc_pct": 40.0
+      }
+    ]
+  }
+}

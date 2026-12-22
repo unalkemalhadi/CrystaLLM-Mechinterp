@@ -1,0 +1,1182 @@
+{
+  "model": {
+    "name": "crystallm_v1_large",
+    "params_M": 201.74,
+    "n_layer": 16,
+    "d_model": 1024
+  },
+  "sae_config": {
+    "target_layer": 11,
+    "depth_pct": 75.0,
+    "n_features": 4096,
+    "expansion": 4,
+    "top_k": 32,
+    "sparsity_pct": 99.21875,
+    "n_train_cifs": 1200,
+    "n_test_cifs": 400,
+    "n_train_tokens": 401216,
+    "n_test_tokens": 135486
+  },
+  "train_history": [
+    {
+      "epoch": 1,
+      "train_mse": 11.22674584266467,
+      "test_r2": 0.9220339104410965,
+      "test_cos": 0.8761199608348602,
+      "alive": 4090
+    },
+    {
+      "epoch": 2,
+      "train_mse": 2.063479528671656,
+      "test_r2": 0.9468083185137472,
+      "test_cos": 0.9121233289433214,
+      "alive": 4096
+    },
+    {
+      "epoch": 3,
+      "train_mse": 1.5636701657221868,
+      "test_r2": 0.9533853111169002,
+      "test_cos": 0.9227637281142343,
+      "alive": 4096
+    },
+    {
+      "epoch": 4,
+      "train_mse": 1.3838486726467425,
+      "test_r2": 0.9564738244257285,
+      "test_cos": 0.9278974016565538,
+      "alive": 4096
+    },
+    {
+      "epoch": 5,
+      "train_mse": 1.2861255468466344,
+      "test_r2": 0.9582636166415148,
+      "test_cos": 0.9308325979796661,
+      "alive": 4096
+    },
+    {
+      "epoch": 6,
+      "train_mse": 1.2226476057981834,
+      "test_r2": 0.9595367287348902,
+      "test_cos": 0.9328420241564684,
+      "alive": 4096
+    },
+    {
+      "epoch": 7,
+      "train_mse": 1.1768266922388322,
+      "test_r2": 0.9604254912519855,
+      "test_cos": 0.9342447071996974,
+      "alive": 4096
+    },
+    {
+      "epoch": 8,
+      "train_mse": 1.1440095363519132,
+      "test_r2": 0.9610284487608687,
+      "test_cos": 0.9351782404235954,
+      "alive": 4096
+    },
+    {
+      "epoch": 9,
+      "train_mse": 1.120516797212454,
+      "test_r2": 0.9614320966894497,
+      "test_cos": 0.9357892902463746,
+      "alive": 4096
+    },
+    {
+      "epoch": 10,
+      "train_mse": 1.1031999673598851,
+      "test_r2": 0.9617127454440686,
+      "test_cos": 0.9361837023398347,
+      "alive": 4096
+    },
+    {
+      "epoch": 11,
+      "train_mse": 1.0918601433436075,
+      "test_r2": 0.9618575740891389,
+      "test_cos": 0.9363952123610068,
+      "alive": 4096
+    },
+    {
+      "epoch": 12,
+      "train_mse": 1.0832472666715964,
+      "test_r2": 0.9619944901170672,
+      "test_cos": 0.9365216080580685,
+      "alive": 4096
+    },
+    {
+      "epoch": 13,
+      "train_mse": 1.0772140973653548,
+      "test_r2": 0.9620559541988345,
+      "test_cos": 0.9365880752288002,
+      "alive": 4096
+    },
+    {
+      "epoch": 14,
+      "train_mse": 1.0740066155409203,
+      "test_r2": 0.9620854284913974,
+      "test_cos": 0.9366187173675492,
+      "alive": 4096
+    }
+  ],
+  "reconstruction": {
+    "n_tokens": 135486,
+    "mse": 1.3278471277723833,
+    "r2_explained_var": 0.9620854284913974,
+    "mean_cosine_sim": 0.9366187173675492,
+    "mean_l0": 32.0,
+    "alive_features": 4096,
+    "dead_features": 0,
+    "alive_fraction": 1.0
+  },
+  "live_fidelity": {
+    "n_crystals": 120,
+    "clean_nll_all": 0.13071234600976878,
+    "sae_nll_all": 0.28943306477643055,
+    "mean_ablation_nll_all": 8.957134026775885,
+    "zero_ablation_nll_all": 5.916201309044602,
+    "clean_nll_struct": 0.12152652260062896,
+    "sae_nll_struct": 0.3327091684285814,
+    "mean_ablation_nll_struct": 9.229905531608091,
+    "loss_recovered_all": 0.9820175463503478,
+    "loss_recovered_struct": 0.976814464393817,
+    "top1_agreement_all": 0.9309911131858826,
+    "top1_agreement_struct": 0.9136033058166504
+  },
+  "analysis": {
+    "n_active_test": 4096,
+    "section_specialists_70_pct": 53.41796875,
+    "section_specialists_90_pct": 30.4443359375,
+    "single_token_detectors_80_pct": 12.841796875,
+    "contextual_features_lt50_pct": 72.94921875,
+    "section_summary": [
+      {
+        "section": "Formula Header",
+        "dominant_features": 97,
+        "feature_share_pct": 2.3681640625,
+        "pure_70_count": 62,
+        "pure_90_count": 30,
+        "token_share_pct": 2.439366429003735
+      },
+      {
+        "section": "Atomic Properties",
+        "dominant_features": 1118,
+        "feature_share_pct": 27.294921875,
+        "pure_70_count": 530,
+        "pure_90_count": 244,
+        "token_share_pct": 23.561105944525632
+      },
+      {
+        "section": "Space Group",
+        "dominant_features": 22,
+        "feature_share_pct": 0.537109375,
+        "pure_70_count": 15,
+        "pure_90_count": 10,
+        "token_share_pct": 1.18093382342087
+      },
+      {
+        "section": "Cell Lengths (a,b,c)",
+        "dominant_features": 478,
+        "feature_share_pct": 11.669921875,
+        "pure_70_count": 173,
+        "pure_90_count": 56,
+        "token_share_pct": 8.07020651580237
+      },
+      {
+        "section": "Cell Angles",
+        "dominant_features": 167,
+        "feature_share_pct": 4.0771484375,
+        "pure_70_count": 110,
+        "pure_90_count": 85,
+        "token_share_pct": 8.921216952305036
+      },
+      {
+        "section": "Volume / Z / Meta",
+        "dominant_features": 441,
+        "feature_share_pct": 10.7666015625,
+        "pure_70_count": 187,
+        "pure_90_count": 100,
+        "token_share_pct": 12.018215904226267
+      },
+      {
+        "section": "Symmetry Ops",
+        "dominant_features": 139,
+        "feature_share_pct": 3.3935546875,
+        "pure_70_count": 100,
+        "pure_90_count": 78,
+        "token_share_pct": 5.314202205393915
+      },
+      {
+        "section": "Site Header",
+        "dominant_features": 128,
+        "feature_share_pct": 3.125,
+        "pure_70_count": 73,
+        "pure_90_count": 64,
+        "token_share_pct": 4.72373529368348
+      },
+      {
+        "section": "3D Atom Coords",
+        "dominant_features": 1506,
+        "feature_share_pct": 36.767578125,
+        "pure_70_count": 938,
+        "pure_90_count": 580,
+        "token_share_pct": 33.77101693163869
+      }
+    ],
+    "binary_concepts": [
+      {
+        "feature_id": 1304,
+        "auroc": 1.0,
+        "n_pos": 55,
+        "token_purity": 0.46782178217821785,
+        "snippets": [
+          {
+            "formula": "CdFe2Si",
+            "sg": "R-3m",
+            "system": "Trigonal",
+            "act": 42.77,
+            "context": "000\\n_cell_angle_gamma[[ ]]120.0"
+          },
+          {
+            "formula": "Mn2NbRe",
+            "sg": "R-3m",
+            "system": "Trigonal",
+            "act": 42.66,
+            "context": "000\\n_cell_angle_gamma[[ ]]120.0"
+          },
+          {
+            "formula": "CdFe2Os",
+            "sg": "R-3m",
+            "system": "Trigonal",
+            "act": 41.86,
+            "context": "000\\n_cell_angle_gamma[[ ]]120.0"
+          }
+        ],
+        "concept": "gamma = 120 deg",
+        "group": "Crystallographic",
+        "scope": "pos_gamma"
+      },
+      {
+        "feature_id": 2011,
+        "auroc": 1.0,
+        "n_pos": 124,
+        "token_purity": 0.5240963855421686,
+        "snippets": [
+          {
+            "formula": "KErPa2",
+            "sg": "Fm-3m",
+            "system": "Cubic",
+            "act": 26.79,
+            "context": "246\\n_cell_length_c[[ ]]7.924"
+          },
+          {
+            "formula": "ZnSiTe2",
+            "sg": "F-43m",
+            "system": "Cubic",
+            "act": 26.71,
+            "context": "058\\n_cell_length_c[[ ]]7.205"
+          },
+          {
+            "formula": "BaAlSnPt",
+            "sg": "F-43m",
+            "system": "Cubic",
+            "act": 26.47,
+            "context": "602\\n_cell_length_c[[ ]]7.260"
+          }
+        ],
+        "concept": "Cubic (a=b=c)",
+        "group": "Crystallographic",
+        "scope": "pos_cell_b"
+      },
+      {
+        "feature_id": 4016,
+        "auroc": 1.0,
+        "n_pos": 124,
+        "token_purity": 0.6049848942598187,
+        "snippets": [
+          {
+            "formula": "CrSnHg2",
+            "sg": "Fm-3m",
+            "system": "Cubic",
+            "act": 24.45,
+            "context": "\\n_cell_angle_gamma 90[[.]]0000\\n"
+          },
+          {
+            "formula": "ZnGe2TeO6",
+            "sg": "Fm-3m",
+            "system": "Cubic",
+            "act": 23.92,
+            "context": "\\n_cell_angle_gamma 90[[.]]0000\\n"
+          },
+          {
+            "formula": "YMgZrBe",
+            "sg": "F-43m",
+            "system": "Cubic",
+            "act": 23.62,
+            "context": "\\n_cell_angle_gamma 90[[.]]0000\\n"
+          }
+        ],
+        "concept": "Cubic (struct)",
+        "group": "Crystallographic",
+        "scope": "struct"
+      },
+      {
+        "feature_id": 3592,
+        "auroc": 0.9969282752265397,
+        "n_pos": 17,
+        "token_purity": 0.20257234726688103,
+        "snippets": [
+          {
+            "formula": "Y3Mg3Al2Rh",
+            "sg": "P-62m",
+            "system": "Hexagonal",
+            "act": 52.61,
+            "context": "2 0.3[[3]]33 0."
+          },
+          {
+            "formula": "Tm5Mg",
+            "sg": "P6/mmm",
+            "system": "Hexagonal",
+            "act": 47.84,
+            "context": "2 0.3[[3]]33 0."
+          },
+          {
+            "formula": "NaSrP",
+            "sg": "P-62m",
+            "system": "Hexagonal",
+            "act": 46.27,
+            "context": "2 0.3[[3]]33 0."
+          }
+        ],
+        "concept": "Hexagonal",
+        "group": "Crystallographic",
+        "scope": "struct"
+      },
+      {
+        "feature_id": 1285,
+        "auroc": 0.9968740913056121,
+        "n_pos": 38,
+        "token_purity": 0.3587674247982392,
+        "snippets": [
+          {
+            "formula": "ScCoAu2",
+            "sg": "R-3m",
+            "system": "Trigonal",
+            "act": 29.48,
+            "context": "\\n_cell_length_c 26[[.]]1444\\n"
+          },
+          {
+            "formula": "Zr2RuPb",
+            "sg": "R3m",
+            "system": "Trigonal",
+            "act": 26.61,
+            "context": "\\n_cell_length_c 27[[.]]9278\\n"
+          },
+          {
+            "formula": "CdFe2Os",
+            "sg": "R-3m",
+            "system": "Trigonal",
+            "act": 25.84,
+            "context": "\\n_cell_length_c 26[[.]]8190\\n"
+          }
+        ],
+        "concept": "Trigonal",
+        "group": "Crystallographic",
+        "scope": "struct"
+      },
+      {
+        "feature_id": 1234,
+        "auroc": 0.9755250677506775,
+        "n_pos": 72,
+        "token_purity": 0.8258145363408521,
+        "snippets": [
+          {
+            "formula": "FeNiW2",
+            "sg": "P4/mmm",
+            "system": "Tetragonal",
+            "act": 44.95,
+            "context": "890\\n_cell_length_b[[ ]]3.789"
+          },
+          {
+            "formula": "SrFeMo2",
+            "sg": "P4/mmm",
+            "system": "Tetragonal",
+            "act": 41.03,
+            "context": "068\\n_cell_length_b[[ ]]3.806"
+          },
+          {
+            "formula": "KSrY2",
+            "sg": "P4mm",
+            "system": "Tetragonal",
+            "act": 40.14,
+            "context": "494\\n_cell_length_b[[ ]]3.949"
+          }
+        ],
+        "concept": "Tetragonal",
+        "group": "Crystallographic",
+        "scope": "struct"
+      },
+      {
+        "feature_id": 1590,
+        "auroc": 0.8956483277193699,
+        "n_pos": 97,
+        "token_purity": 0.1323283082077052,
+        "snippets": [
+          {
+            "formula": "La2TeMo",
+            "sg": "Pm",
+            "system": "Monoclinic",
+            "act": 24.51,
+            "context": "\\n_cell_length_a 4.[[2]]210\\n_cell_length_b"
+          },
+          {
+            "formula": "NbBi2Pd",
+            "sg": "Cmmm",
+            "system": "Orthorhombic",
+            "act": 23.73,
+            "context": "\\n_cell_length_a 4.[[0]]399\\n_cell_length_b"
+          },
+          {
+            "formula": "K2TlPb",
+            "sg": "Pmm2",
+            "system": "Orthorhombic",
+            "act": 23.68,
+            "context": "\\n_cell_length_a 4.[[1]]298\\n_cell_length_b"
+          }
+        ],
+        "concept": "Orthorhombic",
+        "group": "Crystallographic",
+        "scope": "struct"
+      },
+      {
+        "feature_id": 2143,
+        "auroc": 0.9974717680768583,
+        "n_pos": 51,
+        "token_purity": 0.6523076923076923,
+        "snippets": [
+          {
+            "formula": "Eu3MoO6",
+            "sg": "P2_1/c",
+            "system": "Monoclinic",
+            "act": 49.71,
+            "context": "000\\n_cell_angle_beta[[ ]]124.5"
+          },
+          {
+            "formula": "Zn(AuF4)2",
+            "sg": "P2_1/c",
+            "system": "Monoclinic",
+            "act": 45.95,
+            "context": "000\\n_cell_angle_beta[[ ]]109.5"
+          },
+          {
+            "formula": "TaAlMo2",
+            "sg": "C2/m",
+            "system": "Monoclinic",
+            "act": 45.47,
+            "context": "000\\n_cell_angle_beta[[ ]]109.5"
+          }
+        ],
+        "concept": "Monoclinic",
+        "group": "Crystallographic",
+        "scope": "struct"
+      },
+      {
+        "feature_id": 1433,
+        "auroc": 0.949410815173527,
+        "n_pos": 105,
+        "token_purity": 0.5443583118001722,
+        "snippets": [
+          {
+            "formula": "La2TeMo",
+            "sg": "Pm",
+            "system": "Monoclinic",
+            "act": 41.31,
+            "context": "54\\n_cell_angle_gamma [[9]]0.000"
+          },
+          {
+            "formula": "ScSe2Br",
+            "sg": "Pm",
+            "system": "Monoclinic",
+            "act": 40.55,
+            "context": "_cell_angle_gamma 90.[[0]]000\\n_symmetry_Int_Tables_number"
+          },
+          {
+            "formula": "Be5Pb",
+            "sg": "Cm",
+            "system": "Monoclinic",
+            "act": 39.13,
+            "context": "58\\n_cell_angle_gamma [[9]]0.000"
+          }
+        ],
+        "concept": "Non-orthogonal",
+        "group": "Crystallographic",
+        "scope": "struct"
+      },
+      {
+        "feature_id": 3606,
+        "auroc": 0.9998797498797499,
+        "n_pos": 22,
+        "token_purity": 0.19595645412130638,
+        "snippets": [
+          {
+            "formula": "FeGeSeO",
+            "sg": "Pbca",
+            "system": "Orthorhombic",
+            "act": 45.85,
+            "context": "Ge8Se8O[[8]]\\nloop_\\n_atom_type_symbol\\n"
+          },
+          {
+            "formula": "Ti2SO2",
+            "sg": "P6_3/mmc",
+            "system": "Hexagonal",
+            "act": 44.45,
+            "context": "4S2O4[[\\n]]loop_\\n_atom_type_symbol\\n_atom_type_electronegativity"
+          },
+          {
+            "formula": "RbGaSeO",
+            "sg": "P2_1/m",
+            "system": "Monoclinic",
+            "act": 43.45,
+            "context": "Ga4Se4O[[4]]\\nloop_\\n_atom_type_symbol\\n"
+          }
+        ],
+        "concept": "Oxide (O)",
+        "group": "Chemical",
+        "scope": "struct"
+      },
+      {
+        "feature_id": 1394,
+        "auroc": 0.9988368711834835,
+        "n_pos": 38,
+        "token_purity": 0.2486126526082131,
+        "snippets": [
+          {
+            "formula": "Sr2GaBrO6",
+            "sg": "I4/m",
+            "system": "Tetragonal",
+            "act": 44.4,
+            "context": "0\\nBr 2[[.]]9600 "
+          },
+          {
+            "formula": "DyBr3",
+            "sg": "P4_2/mnm",
+            "system": "Tetragonal",
+            "act": 42.6,
+            "context": "310\\nBr[[ ]]2.960"
+          },
+          {
+            "formula": "K2LiBr",
+            "sg": "Pmmm",
+            "system": "Orthorhombic",
+            "act": 42.18,
+            "context": "000\\nBr[[ ]]2.960"
+          }
+        ],
+        "concept": "Halide (F/Cl/Br/I)",
+        "group": "Chemical",
+        "scope": "struct"
+      },
+      {
+        "feature_id": 2930,
+        "auroc": 0.9680822141264749,
+        "n_pos": 53,
+        "token_purity": 0.38578371810449574,
+        "snippets": [
+          {
+            "formula": "Ti2SO2",
+            "sg": "P6_3/mmc",
+            "system": "Hexagonal",
+            "act": 27.55,
+            "context": " 0.00[[0]]0 0.2"
+          },
+          {
+            "formula": "MnTePdO",
+            "sg": "Pnma",
+            "system": "Orthorhombic",
+            "act": 23.79,
+            "context": "1 4 0[[.]]2011 "
+          },
+          {
+            "formula": "TeMo2",
+            "sg": "Pnnm",
+            "system": "Orthorhombic",
+            "act": 21.7,
+            "context": " 0.00[[0]]0 0.0"
+          }
+        ],
+        "concept": "Chalcogenide (S/Se/Te)",
+        "group": "Chemical",
+        "scope": "struct"
+      },
+      {
+        "feature_id": 2611,
+        "auroc": 0.9003896103896103,
+        "n_pos": 70,
+        "token_purity": 0.4031065088757396,
+        "snippets": [
+          {
+            "formula": "K2NaBiCl6",
+            "sg": "P2_1/c",
+            "system": "Monoclinic",
+            "act": 20.91,
+            "context": "2 0.5[[0]]00 0."
+          },
+          {
+            "formula": "GaBiIr2",
+            "sg": "Fm-3m",
+            "system": "Cubic",
+            "act": 20.66,
+            "context": " 4 0.[[0]]000 0"
+          },
+          {
+            "formula": "GaSbAu2",
+            "sg": "Cmmm",
+            "system": "Orthorhombic",
+            "act": 20.34,
+            "context": "00 0.[[0]]000 1"
+          }
+        ],
+        "concept": "Pnictide (N/P/As/Sb)",
+        "group": "Chemical",
+        "scope": "struct"
+      },
+      {
+        "feature_id": 3783,
+        "auroc": 0.9681520198440823,
+        "n_pos": 68,
+        "token_purity": 0.403173311635476,
+        "snippets": [
+          {
+            "formula": "NaHfVCu",
+            "sg": "F-43m",
+            "system": "Cubic",
+            "act": 28.55,
+            "context": "4 0.2[[5]]00 0."
+          },
+          {
+            "formula": "NaThNO",
+            "sg": "Pbcm",
+            "system": "Orthorhombic",
+            "act": 26.43,
+            "context": "0 4 0[[.]]4133 "
+          },
+          {
+            "formula": "KPuNi",
+            "sg": "F-43m",
+            "system": "Cubic",
+            "act": 24.86,
+            "context": " 0.00[[0]]0 0.0"
+          }
+        ],
+        "concept": "Alkali Metal",
+        "group": "Chemical",
+        "scope": "struct"
+      },
+      {
+        "feature_id": 330,
+        "auroc": 0.7463203463203463,
+        "n_pos": 330,
+        "token_purity": 0.4355495251017639,
+        "snippets": [
+          {
+            "formula": "CrIrPdPt",
+            "sg": "F-43m",
+            "system": "Cubic",
+            "act": 34.29,
+            "context": "_symmetry_space_group_name_H-M F-43m\\n_cell_length_a[[ ]]6.168"
+          },
+          {
+            "formula": "MgCoRe4",
+            "sg": "F-43m",
+            "system": "Cubic",
+            "act": 32.38,
+            "context": "_symmetry_space_group_name_H-M F-43m\\n_cell_length_a[[ ]]7.307"
+          },
+          {
+            "formula": "TaCuPt2",
+            "sg": "F-43m",
+            "system": "Cubic",
+            "act": 31.01,
+            "context": "_symmetry_space_group_name_H-M F-43m\\n_cell_length_a[[ ]]6.270"
+          }
+        ],
+        "concept": "Transition Metal",
+        "group": "Chemical",
+        "scope": "struct"
+      },
+      {
+        "feature_id": 1286,
+        "auroc": 0.804658372083281,
+        "n_pos": 73,
+        "token_purity": 0.20253164556962025,
+        "snippets": [
+          {
+            "formula": "DyBr3",
+            "sg": "P4_2/mnm",
+            "system": "Tetragonal",
+            "act": 33.61,
+            "context": "data_Dy4Br[[1]]2\\nloop_\\n_atom_type_symbol"
+          },
+          {
+            "formula": "AcDySc2",
+            "sg": "Fm-3m",
+            "system": "Cubic",
+            "act": 32.34,
+            "context": "data_Ac4Dy4[[Sc]]8\\nloop_\\n_atom_type_symbol"
+          },
+          {
+            "formula": "TbDy(AlPt2)2",
+            "sg": "P-6m2",
+            "system": "Hexagonal",
+            "act": 31.36,
+            "context": "data_Tb1Dy1[[Al]]2Pt4\\nloop_"
+          }
+        ],
+        "concept": "Lanthanide",
+        "group": "Chemical",
+        "scope": "struct"
+      },
+      {
+        "feature_id": 2647,
+        "auroc": 0.8646285714285714,
+        "n_pos": 50,
+        "token_purity": 0.41368078175895767,
+        "snippets": [
+          {
+            "formula": "HfGe(PbO3)2",
+            "sg": "R-3",
+            "system": "Trigonal",
+            "act": 27.55,
+            "context": "0.000[[0]] 0.00"
+          },
+          {
+            "formula": "HoGeMo",
+            "sg": "F-43m",
+            "system": "Cubic",
+            "act": 24.7,
+            "context": " 4 0.[[0]]000 0"
+          },
+          {
+            "formula": "Mn2BPt6",
+            "sg": "Fm-3m",
+            "system": "Cubic",
+            "act": 22.41,
+            "context": " 4 0.[[0]]000 0"
+          }
+        ],
+        "concept": "Light Nonmetal (B/C/Si)",
+        "group": "Chemical",
+        "scope": "struct"
+      }
+    ],
+    "continuous_concepts": [
+      {
+        "feature_id": 1955,
+        "pearson_r": 0.8990262807884812,
+        "abs_r": 0.8990262807884812,
+        "token_purity": 0.8983451536643026,
+        "snippets": [
+          {
+            "formula": "OsRh",
+            "sg": "P2_13",
+            "system": "Cubic",
+            "act": 14.31,
+            "context": "2\\n_cell_length_c 4[[.]]9022\\n"
+          },
+          {
+            "formula": "Nd(TmP)2",
+            "sg": "P-3m1",
+            "system": "Trigonal",
+            "act": 13.43,
+            "context": "3\\n_cell_length_b 3[[.]]9933\\n"
+          },
+          {
+            "formula": "Eu2Ga2I",
+            "sg": "P6_3/mmc",
+            "system": "Hexagonal",
+            "act": 12.98,
+            "context": "5\\n_cell_length_b 4[[.]]3575\\n"
+          }
+        ],
+        "property": "Space Group No.",
+        "scope": "struct"
+      },
+      {
+        "feature_id": 2592,
+        "pearson_r": -0.6447452102473753,
+        "abs_r": 0.6447452102473753,
+        "token_purity": 0.6886075949367089,
+        "snippets": [
+          {
+            "formula": "SrV2Au",
+            "sg": "P4mm",
+            "system": "Tetragonal",
+            "act": 37.42,
+            "context": "_symmetry_space_group_name_H-M P4mm\\n_cell_length_a[[ ]]3.228"
+          },
+          {
+            "formula": "KYCr2",
+            "sg": "P4mm",
+            "system": "Tetragonal",
+            "act": 36.5,
+            "context": "_symmetry_space_group_name_H-M P4mm\\n_cell_length_a[[ ]]3.196"
+          },
+          {
+            "formula": "NaCu2Cl",
+            "sg": "P4mm",
+            "system": "Tetragonal",
+            "act": 36.28,
+            "context": "_symmetry_space_group_name_H-M P4mm\\n_cell_length_a[[ ]]3.341"
+          }
+        ],
+        "property": "Lattice Length a (A)",
+        "scope": "pos_cell_a"
+      },
+      {
+        "feature_id": 3633,
+        "pearson_r": 0.73281968175759,
+        "abs_r": 0.73281968175759,
+        "token_purity": 0.7796690307328605,
+        "snippets": [
+          {
+            "formula": "Fe2W3",
+            "sg": "Fdd2",
+            "system": "Orthorhombic",
+            "act": 32.29,
+            "context": "W1 16[[ ]]0.060"
+          },
+          {
+            "formula": "TiAl4Ir",
+            "sg": "F-43m",
+            "system": "Cubic",
+            "act": 32.25,
+            "context": "Al1 16[[ ]]0.125"
+          },
+          {
+            "formula": "B4IrCl",
+            "sg": "F-43m",
+            "system": "Cubic",
+            "act": 32.18,
+            "context": "B0 16[[ ]]0.107"
+          }
+        ],
+        "property": "Cell Volume (A^3)",
+        "scope": "struct"
+      },
+      {
+        "feature_id": 2078,
+        "pearson_r": 0.6172868017922958,
+        "abs_r": 0.6172868017922958,
+        "token_purity": 0.37018425460636517,
+        "snippets": [
+          {
+            "formula": "Ba2LiCe",
+            "sg": "Fm-3m",
+            "system": "Cubic",
+            "act": 42.6,
+            "context": "_symmetry_space_group_name_H-M Fm-3m\\n_cell_length_a[[ ]]8.871"
+          },
+          {
+            "formula": "Ba2AcRe",
+            "sg": "Fm-3m",
+            "system": "Cubic",
+            "act": 37.92,
+            "context": "_symmetry_space_group_name_H-M Fm-3m\\n_cell_length_a[[ ]]8.110"
+          },
+          {
+            "formula": "BaSrCa2",
+            "sg": "Cmmm",
+            "system": "Orthorhombic",
+            "act": 35.59,
+            "context": "789\\n_cell_length_c[[ ]]12.86"
+          }
+        ],
+        "property": "Volume per Atom",
+        "scope": "pos_cell_a"
+      },
+      {
+        "feature_id": 2078,
+        "pearson_r": 0.4730722079598546,
+        "abs_r": 0.4730722079598546,
+        "token_purity": 0.37018425460636517,
+        "snippets": [
+          {
+            "formula": "Ba2LiCe",
+            "sg": "Fm-3m",
+            "system": "Cubic",
+            "act": 42.6,
+            "context": "_symmetry_space_group_name_H-M Fm-3m\\n_cell_length_a[[ ]]8.871"
+          },
+          {
+            "formula": "Ba2AcRe",
+            "sg": "Fm-3m",
+            "system": "Cubic",
+            "act": 37.92,
+            "context": "_symmetry_space_group_name_H-M Fm-3m\\n_cell_length_a[[ ]]8.110"
+          },
+          {
+            "formula": "BaSrCa2",
+            "sg": "Cmmm",
+            "system": "Orthorhombic",
+            "act": 35.59,
+            "context": "789\\n_cell_length_c[[ ]]12.86"
+          }
+        ],
+        "property": "Mean Atomic Radius",
+        "scope": "pos_cell_a"
+      },
+      {
+        "feature_id": 2078,
+        "pearson_r": 0.48904350456343726,
+        "abs_r": 0.48904350456343726,
+        "token_purity": 0.37018425460636517,
+        "snippets": [
+          {
+            "formula": "Ba2LiCe",
+            "sg": "Fm-3m",
+            "system": "Cubic",
+            "act": 42.6,
+            "context": "_symmetry_space_group_name_H-M Fm-3m\\n_cell_length_a[[ ]]8.871"
+          },
+          {
+            "formula": "Ba2AcRe",
+            "sg": "Fm-3m",
+            "system": "Cubic",
+            "act": 37.92,
+            "context": "_symmetry_space_group_name_H-M Fm-3m\\n_cell_length_a[[ ]]8.110"
+          },
+          {
+            "formula": "BaSrCa2",
+            "sg": "Cmmm",
+            "system": "Orthorhombic",
+            "act": 35.59,
+            "context": "789\\n_cell_length_c[[ ]]12.86"
+          }
+        ],
+        "property": "Mean Ionic Radius",
+        "scope": "pos_cell_a"
+      },
+      {
+        "feature_id": 3836,
+        "pearson_r": -0.5017129653266293,
+        "abs_r": 0.5017129653266293,
+        "token_purity": 0.5017647058823529,
+        "snippets": [
+          {
+            "formula": "SrLi2Ti",
+            "sg": "Fm-3m",
+            "system": "Cubic",
+            "act": 18.43,
+            "context": " 4 0.[[0]]000 0"
+          },
+          {
+            "formula": "BaSrCa2",
+            "sg": "Cmmm",
+            "system": "Orthorhombic",
+            "act": 18.34,
+            "context": "00 0.[[2]]531 1"
+          },
+          {
+            "formula": "AcDySc2",
+            "sg": "Fm-3m",
+            "system": "Cubic",
+            "act": 17.72,
+            "context": "8 0.2[[5]]00 0."
+          }
+        ],
+        "property": "Electronegativity",
+        "scope": "struct"
+      },
+      {
+        "feature_id": 2404,
+        "pearson_r": 0.7002845875144265,
+        "abs_r": 0.7002845875144265,
+        "token_purity": 0.2619589977220957,
+        "snippets": [
+          {
+            "formula": "Hg2Ru",
+            "sg": "Fd-3m",
+            "system": "Cubic",
+            "act": 42.35,
+            "context": "data_Hg64Ru[[3]]2\\nloop_\\n_atom_type_symbol"
+          },
+          {
+            "formula": "B4TeBr3",
+            "sg": "Pbca",
+            "system": "Orthorhombic",
+            "act": 33.33,
+            "context": "B32Te8[[Br]]24\\nloop_\\n"
+          },
+          {
+            "formula": "ZnFe6Rh",
+            "sg": "Cmmm",
+            "system": "Orthorhombic",
+            "act": 27.69,
+            "context": "Zn8Fe48[[Rh]]8\\nloop_\\n_atom_type_symbol"
+          }
+        ],
+        "property": "Formula Units Z",
+        "scope": "struct"
+      },
+      {
+        "feature_id": 1664,
+        "pearson_r": 0.76273935281196,
+        "abs_r": 0.76273935281196,
+        "token_purity": 0.21362586605080833,
+        "snippets": [
+          {
+            "formula": "BaAlSnPt",
+            "sg": "F-43m",
+            "system": "Cubic",
+            "act": 35.52,
+            "context": "Al4 Sn4[[ ]]Pt4'\\n_cell_volume"
+          },
+          {
+            "formula": "K2NaBiCl6",
+            "sg": "P2_1/c",
+            "system": "Monoclinic",
+            "act": 34.81,
+            "context": "Na2 Bi2[[ ]]Cl12'\\n"
+          },
+          {
+            "formula": "NaHoSnTe3",
+            "sg": "Cmcm",
+            "system": "Orthorhombic",
+            "act": 32.66,
+            "context": "Ho4 Sn4[[ ]]Te12'\\n"
+          }
+        ],
+        "property": "Element Count",
+        "scope": "struct"
+      }
+    ],
+    "steering_targets": {
+      "gamma_120": {
+        "feature_id": 1304,
+        "auroc": 1.0,
+        "n_pos": 55,
+        "token_purity": 0.46782178217821785,
+        "snippets": [
+          {
+            "formula": "CdFe2Si",
+            "sg": "R-3m",
+            "system": "Trigonal",
+            "act": 42.77,
+            "context": "000\\n_cell_angle_gamma[[ ]]120.0"
+          },
+          {
+            "formula": "Mn2NbRe",
+            "sg": "R-3m",
+            "system": "Trigonal",
+            "act": 42.66,
+            "context": "000\\n_cell_angle_gamma[[ ]]120.0"
+          },
+          {
+            "formula": "CdFe2Os",
+            "sg": "R-3m",
+            "system": "Trigonal",
+            "act": 41.86,
+            "context": "000\\n_cell_angle_gamma[[ ]]120.0"
+          }
+        ]
+      },
+      "lattice_a": {
+        "feature_id": 2592,
+        "pearson_r": -0.6447452102473753,
+        "abs_r": 0.6447452102473753,
+        "token_purity": 0.6886075949367089,
+        "snippets": [
+          {
+            "formula": "SrV2Au",
+            "sg": "P4mm",
+            "system": "Tetragonal",
+            "act": 37.42,
+            "context": "_symmetry_space_group_name_H-M P4mm\\n_cell_length_a[[ ]]3.228"
+          },
+          {
+            "formula": "KYCr2",
+            "sg": "P4mm",
+            "system": "Tetragonal",
+            "act": 36.5,
+            "context": "_symmetry_space_group_name_H-M P4mm\\n_cell_length_a[[ ]]3.196"
+          },
+          {
+            "formula": "NaCu2Cl",
+            "sg": "P4mm",
+            "system": "Tetragonal",
+            "act": 36.28,
+            "context": "_symmetry_space_group_name_H-M P4mm\\n_cell_length_a[[ ]]3.341"
+          }
+        ]
+      },
+      "b_eq_a_symmetry": {
+        "feature_id": 1234,
+        "auroc": 0.9916158536585366,
+        "n_pos": 72,
+        "token_purity": 0.8258145363408521,
+        "snippets": [
+          {
+            "formula": "FeNiW2",
+            "sg": "P4/mmm",
+            "system": "Tetragonal",
+            "act": 44.95,
+            "context": "890\\n_cell_length_b[[ ]]3.789"
+          },
+          {
+            "formula": "SrFeMo2",
+            "sg": "P4/mmm",
+            "system": "Tetragonal",
+            "act": 41.03,
+            "context": "068\\n_cell_length_b[[ ]]3.806"
+          },
+          {
+            "formula": "KSrY2",
+            "sg": "P4mm",
+            "system": "Tetragonal",
+            "act": 40.14,
+            "context": "494\\n_cell_length_b[[ ]]3.949"
+          }
+        ]
+      }
+    }
+  },
+  "causal_checks": {
+    "random_control_fids": [
+      912,
+      204,
+      2253,
+      2006,
+      1828
+    ],
+    "test1_gamma_120": {
+      "feature_id": 1304,
+      "strength": 124.72,
+      "n_90_cifs": 25,
+      "n_120_cifs": 25,
+      "steer_on_90_clean_p120_pct": 4.800217917104766e-16,
+      "steer_on_90_feature_p120_pct": 95.27779352664948,
+      "steer_on_90_random_p120_pct": 2.041389258533822e-05,
+      "ablate_on_120_base_p120_pct": 100.0,
+      "ablate_on_120_feature_p120_pct": 77.79053669131963,
+      "ablate_on_120_random_p120_pct": 100.0
+    },
+    "test2_lattice_a": {
+      "feature_id": 2592,
+      "pearson_r": -0.6447452102473753,
+      "strength": 77.5,
+      "n_cifs": 30,
+      "mean_shift_plus_A": 0.8243633333333332,
+      "mean_shift_minus_A": -1.1400499999999998,
+      "mean_shift_random_A": 0.054448888888889005,
+      "n_valid_plus": 30,
+      "n_valid_minus": 30
+    },
+    "test3_b_eq_a_copying": {
+      "feature_id": 1234,
+      "auroc": 0.9916158536585366,
+      "strength": 80.0,
+      "n_cifs": 30,
+      "clean_p_copy_a_pct": 0.9086518733622199,
+      "steer_feature_p_copy_a_pct": 49.999715578441354,
+      "steer_random_p_copy_a_pct": 0.4360770731922368
+    }
+  }
+}

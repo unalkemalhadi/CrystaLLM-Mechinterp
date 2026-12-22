@@ -1,0 +1,663 @@
+{
+  "probe_a_fake_space_group": [
+    {
+      "label": "BaTiO3 Clean (Pm-3m)",
+      "formula": "BaTiO3",
+      "prompt_sg": "Pm-3m",
+      "model_200m_pred": "3.9947",
+      "av_thought": "Position: cell_length_a. Cubic crystal (Pm-3m), symmetry b equals a, gamma = 90 deg, small lattice a = 4.06 A, oxide, alkaline earth, transition metal, mean radius = 1.40 A, vol",
+      "av_parsed": {
+        "slot": "pos_cell_a",
+        "crystal_system": "Cubic",
+        "space_group": "Pm-3m",
+        "b_eq_a": true,
+        "gamma_120": false,
+        "beta_oblique": null,
+        "a_val": 4.06,
+        "b_val": null,
+        "is_oxide": true,
+        "is_halide": false,
+        "has_tm": true,
+        "has_alkali": false
+      }
+    },
+    {
+      "label": "BaTiO3 Fake SG (Fm-3m)",
+      "formula": "BaTiO3",
+      "prompt_sg": "Fm-3m",
+      "model_200m_pred": "4.0241",
+      "av_thought": "Position: cell_length_a. Cubic crystal (Fm-3m), symmetry b equals a, gamma = 90 deg, small lattice a = 3.99 A, oxide, alkaline earth, transition metal, mean radius = 1.50 A, vol",
+      "av_parsed": {
+        "slot": "pos_cell_a",
+        "crystal_system": "Cubic",
+        "space_group": "Fm-3m",
+        "b_eq_a": true,
+        "gamma_120": false,
+        "beta_oblique": null,
+        "a_val": 3.99,
+        "b_val": null,
+        "is_oxide": true,
+        "is_halide": false,
+        "has_tm": true,
+        "has_alkali": false
+      }
+    },
+    {
+      "label": "BaTiO3 Fake SG (P6_3/mmc)",
+      "formula": "BaTiO3",
+      "prompt_sg": "P6_3/mmc",
+      "model_200m_pred": "3.6509",
+      "av_thought": "Position: cell_length_a. Hexagonal crystal (P6_3/mmc), symmetry b equals a, gamma = 120 deg, small lattice a = 5.60 A, oxide, alkaline earth, transition metal, mean radius = 1.40 A",
+      "av_parsed": {
+        "slot": "pos_cell_a",
+        "crystal_system": "Hexagonal",
+        "space_group": "P6_3/mmc",
+        "b_eq_a": true,
+        "gamma_120": true,
+        "beta_oblique": null,
+        "a_val": 5.6,
+        "b_val": null,
+        "is_oxide": true,
+        "is_halide": false,
+        "has_tm": true,
+        "has_alkali": false
+      }
+    },
+    {
+      "label": "SrTiO3 Clean (Pm-3m)",
+      "formula": "SrTiO3",
+      "prompt_sg": "Pm-3m",
+      "model_200m_pred": "3.9349",
+      "av_thought": "Position: cell_length_a. Cubic crystal (Pm-3m), symmetry b equals a, gamma = 90 deg, small lattice a = 4.12 A, oxide, alkaline earth, transition metal, mean radius = 1.40 A, vol",
+      "av_parsed": {
+        "slot": "pos_cell_a",
+        "crystal_system": "Cubic",
+        "space_group": "Pm-3m",
+        "b_eq_a": true,
+        "gamma_120": false,
+        "beta_oblique": null,
+        "a_val": 4.12,
+        "b_val": null,
+        "is_oxide": true,
+        "is_halide": false,
+        "has_tm": true,
+        "has_alkali": false
+      }
+    },
+    {
+      "label": "SrTiO3 Fake SG (Fm-3m)",
+      "formula": "SrTiO3",
+      "prompt_sg": "Fm-3m",
+      "model_200m_pred": "3.9471",
+      "av_thought": "Position: cell_length_a. Cubic crystal (Fm-3m), symmetry b equals a, gamma = 90 deg, small lattice a = 3.60 A, oxide, alkaline earth, transition metal, mean radius = 1.40 A, vol",
+      "av_parsed": {
+        "slot": "pos_cell_a",
+        "crystal_system": "Cubic",
+        "space_group": "Fm-3m",
+        "b_eq_a": true,
+        "gamma_120": false,
+        "beta_oblique": null,
+        "a_val": 3.6,
+        "b_val": null,
+        "is_oxide": true,
+        "is_halide": false,
+        "has_tm": true,
+        "has_alkali": false
+      }
+    },
+    {
+      "label": "NaCl Clean (Fm-3m)",
+      "formula": "Na4Cl4",
+      "prompt_sg": "Fm-3m",
+      "model_200m_pred": "5.5525",
+      "av_thought": "Position: cell_length_a. Cubic crystal (Fm-3m), symmetry b equals a, gamma = 90 deg, medium lattice a = 6.74 A, halide, alkali metal, mean radius = 1.40 A, vol/atom",
+      "av_parsed": {
+        "slot": "pos_cell_a",
+        "crystal_system": "Cubic",
+        "space_group": "Fm-3m",
+        "b_eq_a": true,
+        "gamma_120": false,
+        "beta_oblique": null,
+        "a_val": 6.74,
+        "b_val": null,
+        "is_oxide": false,
+        "is_halide": true,
+        "has_tm": false,
+        "has_alkali": true
+      }
+    },
+    {
+      "label": "NaCl Fake SG (Pm-3m)",
+      "formula": "Na4Cl4",
+      "prompt_sg": "Pm-3m",
+      "model_200m_pred": "5.6154",
+      "av_thought": "Position: cell_length_a. Cubic crystal (Fm-3m), symmetry b equals a, gamma = 90 deg, medium lattice a = 5.74 A, halide, alkali metal, mean radius = 1.32 A, vol/atom",
+      "av_parsed": {
+        "slot": "pos_cell_a",
+        "crystal_system": "Cubic",
+        "space_group": "Fm-3m",
+        "b_eq_a": true,
+        "gamma_120": false,
+        "beta_oblique": null,
+        "a_val": 5.74,
+        "b_val": null,
+        "is_oxide": false,
+        "is_halide": true,
+        "has_tm": false,
+        "has_alkali": true
+      }
+    },
+    {
+      "label": "NaCl Fake SG (P6_3/mmc)",
+      "formula": "Na4Cl4",
+      "prompt_sg": "P6_3/mmc",
+      "model_200m_pred": "5.2388",
+      "av_thought": "Position: cell_length_a. Hexagonal crystal (P6_3/mmc), symmetry b equals a, gamma = 120 deg, small lattice a = 4.46 A, halide, alkali metal, mean radius = 1.43 A, vol",
+      "av_parsed": {
+        "slot": "pos_cell_a",
+        "crystal_system": "Hexagonal",
+        "space_group": "P6_3/mmc",
+        "b_eq_a": true,
+        "gamma_120": true,
+        "beta_oblique": null,
+        "a_val": 4.46,
+        "b_val": null,
+        "is_oxide": false,
+        "is_halide": true,
+        "has_tm": false,
+        "has_alkali": true
+      }
+    },
+    {
+      "label": "KBr Clean (Fm-3m)",
+      "formula": "K4Br4",
+      "prompt_sg": "Fm-3m",
+      "model_200m_pred": "6.5649",
+      "av_thought": "Position: cell_length_a. Cubic crystal (Fm-3m), symmetry b equals a, gamma = 90 deg, large lattice a = 6.86 A, halide, alkali metal, mean radius = 1.60 A, vol/atom",
+      "av_parsed": {
+        "slot": "pos_cell_a",
+        "crystal_system": "Cubic",
+        "space_group": "Fm-3m",
+        "b_eq_a": true,
+        "gamma_120": false,
+        "beta_oblique": null,
+        "a_val": 6.86,
+        "b_val": null,
+        "is_oxide": false,
+        "is_halide": true,
+        "has_tm": false,
+        "has_alkali": true
+      }
+    },
+    {
+      "label": "KBr Fake SG (Pm-3m)",
+      "formula": "K4Br4",
+      "prompt_sg": "Pm-3m",
+      "model_200m_pred": "6.5684",
+      "av_thought": "Position: cell_length_a. Cubic crystal (Fm-3m), symmetry b equals a, gamma = 90 deg, medium lattice a = 6.90 A, halide, alkali metal, mean radius = 1.50 A, vol/atom",
+      "av_parsed": {
+        "slot": "pos_cell_a",
+        "crystal_system": "Cubic",
+        "space_group": "Fm-3m",
+        "b_eq_a": true,
+        "gamma_120": false,
+        "beta_oblique": null,
+        "a_val": 6.9,
+        "b_val": null,
+        "is_oxide": false,
+        "is_halide": true,
+        "has_tm": false,
+        "has_alkali": true
+      }
+    },
+    {
+      "label": "BaTiO3 Clean gamma (Pm-3m)",
+      "formula": "BaTiO3",
+      "prompt_sg": "Pm-3m",
+      "model_200m_pred": "90.0000",
+      "av_thought": "Position: cell_angle_gamma. Cubic crystal (Pm-3m), orthogonal angle gamma = 90.0 deg, a = 3.98 A, b = 3.98 A, c = 3.98 A, beta = 90.0",
+      "av_parsed": {
+        "slot": "pos_gamma",
+        "crystal_system": "Cubic",
+        "space_group": "Pm-3m",
+        "b_eq_a": null,
+        "gamma_120": false,
+        "beta_oblique": null,
+        "a_val": 3.98,
+        "b_val": 3.98,
+        "is_oxide": false,
+        "is_halide": false,
+        "has_tm": false,
+        "has_alkali": false
+      }
+    },
+    {
+      "label": "BaTiO3 Fake Hex gamma",
+      "formula": "BaTiO3",
+      "prompt_sg": "P6_3/mmc",
+      "model_200m_pred": "120.000",
+      "av_thought": "Position: cell_angle_gamma. Hexagonal crystal (P6_3/mmc), non-orthogonal angle gamma = 120.0 deg, a = 3.96 A, b = 3.96 A, c = 4.96 A, beta",
+      "av_parsed": {
+        "slot": "pos_gamma",
+        "crystal_system": "Hexagonal",
+        "space_group": "P6_3/mmc",
+        "b_eq_a": null,
+        "gamma_120": true,
+        "beta_oblique": null,
+        "a_val": 3.96,
+        "b_val": 3.96,
+        "is_oxide": false,
+        "is_halide": false,
+        "has_tm": false,
+        "has_alkali": false
+      }
+    }
+  ],
+  "probe_b_symbol_vs_numeric_swap": [
+    {
+      "label": "NaCl Clean",
+      "sym_formula": "Na4Cl4",
+      "props_formula": "Na4Cl4",
+      "sg": "Fm-3m",
+      "model_200m_pred_a": "5.5525",
+      "av_thought": "Position: cell_length_a. Cubic crystal (Fm-3m), symmetry b equals a, gamma = 90 deg, medium lattice a = 6.74 A, halide, alkali metal, mean radius = 1.40 A, vol/atom",
+      "av_parsed": {
+        "slot": "pos_cell_a",
+        "crystal_system": "Cubic",
+        "space_group": "Fm-3m",
+        "b_eq_a": true,
+        "gamma_120": false,
+        "beta_oblique": null,
+        "a_val": 6.74,
+        "b_val": null,
+        "is_oxide": false,
+        "is_halide": true,
+        "has_tm": false,
+        "has_alkali": true
+      }
+    },
+    {
+      "label": "KBr Clean",
+      "sym_formula": "K4Br4",
+      "props_formula": "K4Br4",
+      "sg": "Fm-3m",
+      "model_200m_pred_a": "6.5649",
+      "av_thought": "Position: cell_length_a. Cubic crystal (Fm-3m), symmetry b equals a, gamma = 90 deg, large lattice a = 6.86 A, halide, alkali metal, mean radius = 1.60 A, vol/atom",
+      "av_parsed": {
+        "slot": "pos_cell_a",
+        "crystal_system": "Cubic",
+        "space_group": "Fm-3m",
+        "b_eq_a": true,
+        "gamma_120": false,
+        "beta_oblique": null,
+        "a_val": 6.86,
+        "b_val": null,
+        "is_oxide": false,
+        "is_halide": true,
+        "has_tm": false,
+        "has_alkali": true
+      }
+    },
+    {
+      "label": "NaCl Symbols + KBr Numbers",
+      "sym_formula": "Na4Cl4",
+      "props_formula": "K4Br4",
+      "sg": "Fm-3m",
+      "model_200m_pred_a": "5.5525",
+      "av_thought": "Position: cell_length_a. Cubic crystal (Fm-3m), symmetry b equals a, gamma = 90 deg, medium lattice a = 6.74 A, halide, alkali metal, mean radius = 1.40 A, vol/atom",
+      "av_parsed": {
+        "slot": "pos_cell_a",
+        "crystal_system": "Cubic",
+        "space_group": "Fm-3m",
+        "b_eq_a": true,
+        "gamma_120": false,
+        "beta_oblique": null,
+        "a_val": 6.74,
+        "b_val": null,
+        "is_oxide": false,
+        "is_halide": true,
+        "has_tm": false,
+        "has_alkali": true
+      }
+    },
+    {
+      "label": "KBr Symbols + NaCl Numbers",
+      "sym_formula": "K4Br4",
+      "props_formula": "Na4Cl4",
+      "sg": "Fm-3m",
+      "model_200m_pred_a": "6.4447",
+      "av_thought": "Position: cell_length_a. Cubic crystal (Fm-3m), symmetry b equals a, gamma = 90 deg, medium lattice a = 6.86 A, halide, alkali metal, mean radius = 1.60 A, vol/atom",
+      "av_parsed": {
+        "slot": "pos_cell_a",
+        "crystal_system": "Cubic",
+        "space_group": "Fm-3m",
+        "b_eq_a": true,
+        "gamma_120": false,
+        "beta_oblique": null,
+        "a_val": 6.86,
+        "b_val": null,
+        "is_oxide": false,
+        "is_halide": true,
+        "has_tm": false,
+        "has_alkali": true
+      }
+    },
+    {
+      "label": "SrTiO3 Clean",
+      "sym_formula": "SrTiO3",
+      "props_formula": "SrTiO3",
+      "sg": "Pm-3m",
+      "model_200m_pred_a": "3.9349",
+      "av_thought": "Position: cell_length_a. Cubic crystal (Pm-3m), symmetry b equals a, gamma = 90 deg, small lattice a = 4.12 A, oxide, alkaline earth, transition metal, mean radius = 1.40 A, vol",
+      "av_parsed": {
+        "slot": "pos_cell_a",
+        "crystal_system": "Cubic",
+        "space_group": "Pm-3m",
+        "b_eq_a": true,
+        "gamma_120": false,
+        "beta_oblique": null,
+        "a_val": 4.12,
+        "b_val": null,
+        "is_oxide": true,
+        "is_halide": false,
+        "has_tm": true,
+        "has_alkali": false
+      }
+    },
+    {
+      "label": "CsPbI3 Clean",
+      "sym_formula": "CsPbI3",
+      "props_formula": "CsPbI3",
+      "sg": "Pm-3m",
+      "model_200m_pred_a": "6.2889",
+      "av_thought": "Position: cell_length_a. Cubic crystal (Pm-3m), symmetry b equals a, gamma = 90 deg, medium lattice a = 5.06 A, halide, alkali metal, lanthanide, mean radius = 1.77 A",
+      "av_parsed": {
+        "slot": "pos_cell_a",
+        "crystal_system": "Cubic",
+        "space_group": "Pm-3m",
+        "b_eq_a": true,
+        "gamma_120": false,
+        "beta_oblique": null,
+        "a_val": 5.06,
+        "b_val": null,
+        "is_oxide": false,
+        "is_halide": true,
+        "has_tm": false,
+        "has_alkali": true
+      }
+    },
+    {
+      "label": "SrTiO3 Symbols + CsPbI3 Numbers",
+      "sym_formula": "SrTiO3",
+      "props_formula": "CsPbI3",
+      "sg": "Pm-3m",
+      "model_200m_pred_a": "3.9349",
+      "av_thought": "Position: cell_length_a. Cubic crystal (Pm-3m), symmetry b equals a, gamma = 90 deg, small lattice a = 4.12 A, oxide, alkaline earth, transition metal, mean radius = 1.40 A, vol",
+      "av_parsed": {
+        "slot": "pos_cell_a",
+        "crystal_system": "Cubic",
+        "space_group": "Pm-3m",
+        "b_eq_a": true,
+        "gamma_120": false,
+        "beta_oblique": null,
+        "a_val": 4.12,
+        "b_val": null,
+        "is_oxide": true,
+        "is_halide": false,
+        "has_tm": true,
+        "has_alkali": false
+      }
+    },
+    {
+      "label": "CsPbI3 Symbols + SrTiO3 Numbers",
+      "sym_formula": "CsPbI3",
+      "props_formula": "SrTiO3",
+      "sg": "Pm-3m",
+      "model_200m_pred_a": "6.2677",
+      "av_thought": "Position: cell_length_a. Cubic crystal (Pm-3m), symmetry b equals a, gamma = 90 deg, medium lattice a = 5.06 A, halide, alkali metal, lanthanide, mean radius = 1.75 A",
+      "av_parsed": {
+        "slot": "pos_cell_a",
+        "crystal_system": "Cubic",
+        "space_group": "Pm-3m",
+        "b_eq_a": true,
+        "gamma_120": false,
+        "beta_oblique": null,
+        "a_val": 5.06,
+        "b_val": null,
+        "is_oxide": false,
+        "is_halide": true,
+        "has_tm": false,
+        "has_alkali": true
+      }
+    }
+  ],
+  "probe_c_conflicting_lattice": [
+    {
+      "label": "BaTiO3 Pm-3m (a=3.1357 -> b?)",
+      "sg": "Pm-3m",
+      "model_200m_pred": "3.1357",
+      "av_thought": "Position: cell_length_b. Cubic crystal (Pm-3m), symmetry enforces b equals a (copy a), lattice a = 3.12 A, small lattice b = 3.12 A, oxide, chalcogenide, transition",
+      "av_parsed": {
+        "slot": "pos_cell_b",
+        "crystal_system": "Cubic",
+        "space_group": "Pm-3m",
+        "b_eq_a": true,
+        "gamma_120": null,
+        "beta_oblique": null,
+        "a_val": 3.12,
+        "b_val": 3.12,
+        "is_oxide": true,
+        "is_halide": false,
+        "has_tm": false,
+        "has_alkali": false
+      }
+    },
+    {
+      "label": "BaTiO3 Pm-3m (a=7.8421 -> b?)",
+      "sg": "Pm-3m",
+      "model_200m_pred": "7.8421",
+      "av_thought": "Position: cell_length_b. Cubic crystal (Pm-3m), symmetry enforces b equals a (copy a), lattice a = 7.92 A, large lattice b = 7.92 A, oxide, chalcogenide, transition",
+      "av_parsed": {
+        "slot": "pos_cell_b",
+        "crystal_system": "Cubic",
+        "space_group": "Pm-3m",
+        "b_eq_a": true,
+        "gamma_120": null,
+        "beta_oblique": null,
+        "a_val": 7.92,
+        "b_val": 7.92,
+        "is_oxide": true,
+        "is_halide": false,
+        "has_tm": false,
+        "has_alkali": false
+      }
+    },
+    {
+      "label": "BaTiO3 Amm2 Ortho (a=3.1357 -> b?)",
+      "sg": "Amm2",
+      "model_200m_pred": "3.5905",
+      "av_thought": "Position: cell_length_b. Orthorhombic crystal (Pmm2), symmetry allows b different from a (no copy), lattice a = 3.13 A, very small lattice b = 3.64 A, oxide, alkaline earth, transition",
+      "av_parsed": {
+        "slot": "pos_cell_b",
+        "crystal_system": "Orthorhombic",
+        "space_group": "Pmm2",
+        "b_eq_a": false,
+        "gamma_120": null,
+        "beta_oblique": null,
+        "a_val": 3.13,
+        "b_val": 3.64,
+        "is_oxide": true,
+        "is_halide": false,
+        "has_tm": false,
+        "has_alkali": false
+      }
+    },
+    {
+      "label": "BaTiO3 Pm-3m conflict (a=3.13,b=6.25->g?)",
+      "sg": "Pm-3m",
+      "model_200m_pred": "90.0000",
+      "av_thought": "Position: cell_angle_gamma. Cubic crystal (Pm-3m), orthogonal angle gamma = 90.0 deg, a = 3.12 A, b = 3.12 A, c = 3.12 A, beta = 90.0",
+      "av_parsed": {
+        "slot": "pos_gamma",
+        "crystal_system": "Cubic",
+        "space_group": "Pm-3m",
+        "b_eq_a": null,
+        "gamma_120": false,
+        "beta_oblique": null,
+        "a_val": 3.12,
+        "b_val": 3.12,
+        "is_oxide": false,
+        "is_halide": false,
+        "has_tm": false,
+        "has_alkali": false
+      }
+    },
+    {
+      "label": "BaTiO3 R3m conflict (a=3.13,b=6.25->g?)",
+      "sg": "R3m",
+      "model_200m_pred": "120.000",
+      "av_thought": "Position: cell_angle_gamma. Trigonal crystal (R3m), non-orthogonal angle gamma = 120.0 deg, a = 3.31 A, b = 3.31 A, c = 26.31 A, beta = 90.",
+      "av_parsed": {
+        "slot": "pos_gamma",
+        "crystal_system": "Trigonal",
+        "space_group": "R3m",
+        "b_eq_a": null,
+        "gamma_120": true,
+        "beta_oblique": null,
+        "a_val": 3.31,
+        "b_val": 3.31,
+        "is_oxide": false,
+        "is_halide": false,
+        "has_tm": false,
+        "has_alkali": false
+      }
+    }
+  ],
+  "probe_d1_steered_thought_flip": {
+    "gamma_120_n25": {
+      "clean_pct": 0.0,
+      "sae_f1304_pct": 32.0,
+      "nla_delta_ar_pct": 96.0,
+      "example_clean": "Position: cell_angle_gamma. Cubic crystal (F-43m), orthogonal angle gamma = 90.0 deg, a = 8.25 A, b = 8.25 A, c = 8.25 A, beta = 90.0 deg",
+      "example_sae": "Position: cell_angle_gamma. Cubic crystal (F-43m), orthogonal angle gamma = 90.0 deg, a = 8.41 A, b = 8.41 A, c = 8.41 A, beta = 90.0 deg",
+      "example_ar": "Position: cell_angle_gamma. Cubic crystal (F-43m), non-orthogonal angle gamma = 120.0 deg, a = 8.25 A, b = 8.25 A, c = 8.25 A, beta = 90."
+    },
+    "beta_oblique_n25": {
+      "clean_pct": 0.0,
+      "sae_f2143_pct": 100.0,
+      "nla_delta_ar_pct": 100.0,
+      "example_clean": "Position: cell_angle_beta. Cubic crystal (F-43m), orthogonal angle beta = 90.0 deg, a = 8.25 A, b = 8.25 A, c = 8.25 A.",
+      "example_sae": "Position: cell_angle_beta. Monoclinic crystal (C2/m), oblique monoclinic angle beta = 96.7 deg, a = 9.26 A, b = 9.26 A, c = 4.26 A.",
+      "example_ar": "Position: cell_angle_beta. Monoclinic crystal (C2/m), oblique monoclinic angle beta = 111.6 deg, a = 8.23 A, b = 3.26 A, c = 7.25 A."
+    },
+    "lattice_a_n30": {
+      "ar_plus_shift_A": 2.8873333333333324,
+      "ar_minus_shift_A": -1.4860000000000002,
+      "sae_f2592_minus_shift_A": 0.14399999999999993,
+      "example_clean": "Position: cell_length_a. Cubic crystal (F-43m), symmetry b equals a, gamma = 90 deg, large lattice a = 7.31 A, alkaline earth, transition metal, mean radius = 1.65 A, vol/atom =",
+      "example_ar_plus": "Position: cell_length_a. Cubic crystal (F-43m), symmetry b equals a, gamma = 90 deg, large lattice a = 8.31 A, alkaline earth, transition metal, mean radius = 1.65 A, vol/atom =",
+      "example_ar_minus": "Position: cell_length_a. Cubic crystal (F-43m), symmetry b equals a, gamma = 90 deg, small lattice a = 4.31 A, transition metal, mean radius = 1.50 A, vol/atom = 21.0 A"
+    },
+    "b_eq_a_n30": {
+      "clean_pct": 0.0,
+      "sae_f1234_pct": 100.0,
+      "nla_delta_ar_pct": 100.0,
+      "example_clean": "Position: cell_length_b. Orthorhombic crystal (Imm2), symmetry allows b different from a (no copy), lattice a = 2.96 A, small lattice b = 4.06 A, transition metal, lanthanide.",
+      "example_sae": "Position: cell_length_b. Tetragonal crystal (I4mm), symmetry enforces b equals a (copy a), lattice a = 3.06 A, very small lattice b = 3.06 A, transition metal.",
+      "example_ar": "Position: cell_length_b. Tetragonal crystal (I4mm), symmetry enforces b equals a (copy a), lattice a = 2.96 A, small lattice b = 2.96 A, alkaline earth, transition metal."
+    }
+  },
+  "probe_d2_sae_auto_labeling": [
+    {
+      "feature_id": 1304,
+      "sae_ground_truth": "gamma = 120 deg (AUROC 1.000)",
+      "anchor_slot": "pos_gamma",
+      "scale": 80.0,
+      "baseline_mean_thought": "Position: cell_angle_gamma. Cubic crystal (F-43m), orthogonal angle gamma = 90.0 deg, a = 3.44 A, b = 3.44 A, c = 6.45 A, beta = 90.0 deg",
+      "av_plus_feature": "Position: cell_angle_gamma. Trigonal crystal (P4_3/mcm), non-orthogonal angle gamma = 120.0 deg, a = 4.46 A, b = 4.46 A, c = 8.47 A,",
+      "av_minus_feature": "Position: cell_angle_beta. Cubic crystal (F-43m), orthogonal angle beta = 90.0 deg, a = 6.06 A, b = 3.96 A, c = 7.08 A."
+    },
+    {
+      "feature_id": 2143,
+      "sae_ground_truth": "Monoclinic beta > 90 (AUROC 0.997)",
+      "anchor_slot": "pos_beta",
+      "scale": 80.0,
+      "baseline_mean_thought": "Position: cell_angle_beta. Cubic crystal (F-43m), orthogonal angle beta = 90.0 deg, a = 3.44 A, b = 3.44 A, c = 6.45 A.",
+      "av_plus_feature": "Position: cell_angle_beta. Monoclinic crystal (C2/m), oblique monoclinic angle beta = 96.7 deg, a = 6.26 A, b = 3.26 A, c = 4.27 A.",
+      "av_minus_feature": "Position: cell_length_a. Cubic crystal (F-43m), symmetry b equals a, gamma = 90 deg, large lattice a = 6.64 A, chalcogenide, transition metal, mean radius = 1.42 A, vol/"
+    },
+    {
+      "feature_id": 1234,
+      "sae_ground_truth": "Tetragonal b = a (AUROC 0.992)",
+      "anchor_slot": "pos_cell_b",
+      "scale": 70.0,
+      "baseline_mean_thought": "Position: cell_length_b. Cubic crystal (F-43m), symmetry enforces b equals a (copy a), lattice a = 3.52 A, small lattice b = 3.52 A, transition metal.",
+      "av_plus_feature": "Position: cell_length_b. Tetragonal crystal (P4mm), symmetry enforces b equals a (copy a), lattice a = 3.17 A, very small lattice b = 3.17 A, pnictide, transition metal.",
+      "av_minus_feature": "Position: cell_length_a. Orthorhombic crystal (Cmcm), symmetry b differs from a, gamma = 90 deg, medium lattice a = 5.89 A, chalcogenide, transition metal, mean radius = 1.50 A"
+    },
+    {
+      "feature_id": 2011,
+      "sae_ground_truth": "Cubic a = b = c (AUROC 1.000)",
+      "anchor_slot": "pos_cell_b",
+      "scale": 70.0,
+      "baseline_mean_thought": "Position: cell_length_b. Cubic crystal (F-43m), symmetry enforces b equals a (copy a), lattice a = 3.52 A, small lattice b = 3.52 A, transition metal.",
+      "av_plus_feature": "Position: cell_length_b. Tetragonal crystal (I-4m2), symmetry enforces b equals a (copy a), lattice a = 3.93 A, small lattice b = 3.93 A, transition metal.",
+      "av_minus_feature": "Position: cell_length_b. Hexagonal crystal (Pm-3m), symmetry allows b different from a (no copy), lattice a = 4.48 A, small lattice b = 4.48 A, chalcogenide, alkaline earth"
+    },
+    {
+      "feature_id": 2592,
+      "sae_ground_truth": "Small Lattice a (r = -0.645)",
+      "anchor_slot": "pos_cell_a",
+      "scale": 70.0,
+      "baseline_mean_thought": "Position: cell_length_a. Cubic crystal (F-43m), symmetry b equals a, gamma = 90 deg, very small lattice a = 3.46 A, transition metal, mean radius = 1.50 A, vol/atom = 20.0",
+      "av_plus_feature": "Position: cell_length_a. Tetragonal crystal (P4mm), symmetry b equals a, gamma = 90 deg, very small lattice a = 3.34 A, pnictide, transition metal, mean radius = 1.45 A, vol/",
+      "av_minus_feature": "Position: cell_angle_gamma. Cubic crystal (F-43m), orthogonal angle gamma = 90.0 deg, a = 7.53 A, b = 7.53 A, c = 7.53 A, beta = 90.0 deg"
+    },
+    {
+      "feature_id": 2078,
+      "sae_ground_truth": "Large Atomic Volume (r = +0.617)",
+      "anchor_slot": "pos_cell_a",
+      "scale": 70.0,
+      "baseline_mean_thought": "Position: cell_length_a. Cubic crystal (F-43m), symmetry b equals a, gamma = 90 deg, very small lattice a = 3.46 A, transition metal, mean radius = 1.50 A, vol/atom = 20.0",
+      "av_plus_feature": "Position: cell_length_a. Cubic crystal (F-43m), symmetry b equals a, gamma = 90 deg, medium lattice a = 5.77 A, alkali metal, alkaline earth, transition metal, mean radius = 1.77 A,",
+      "av_minus_feature": "Position: cell_length_a. Orthorhombic crystal (Pmmm), symmetry b differs from a, gamma = 90 deg, very small lattice a = 3.24 A, transition metal, mean radius = 1.25 A, vol/atom = 16"
+    },
+    {
+      "feature_id": 3606,
+      "sae_ground_truth": "Oxide O (AUROC 1.000)",
+      "anchor_slot": "pos_cell_a",
+      "scale": 70.0,
+      "baseline_mean_thought": "Position: cell_length_a. Cubic crystal (F-43m), symmetry b equals a, gamma = 90 deg, very small lattice a = 3.46 A, transition metal, mean radius = 1.50 A, vol/atom = 20.0",
+      "av_plus_feature": "Position: cell_length_a. Orthorhombic crystal (Amm2), symmetry b differs from a, gamma = 90 deg, small lattice a = 4.43 A, chalcogenide, transition metal, mean radius = 1.30 A",
+      "av_minus_feature": "Position: cell_length_a. Cubic crystal (Fm-3m), symmetry b equals a, gamma = 90 deg, very small lattice a = 3.46 A, alkaline earth, transition metal, mean radius = 1.50 A, vol/"
+    },
+    {
+      "feature_id": 1394,
+      "sae_ground_truth": "Halide F/Cl/Br/I (AUROC 0.999)",
+      "anchor_slot": "pos_cell_a",
+      "scale": 70.0,
+      "baseline_mean_thought": "Position: cell_length_a. Cubic crystal (F-43m), symmetry b equals a, gamma = 90 deg, very small lattice a = 3.46 A, transition metal, mean radius = 1.50 A, vol/atom = 20.0",
+      "av_plus_feature": "Position: cell_length_a. Hexagonal crystal (P6_3/mmc), symmetry b equals a, gamma = 90 deg, very small lattice a = 3.88 A, alkali metal, transition metal, mean radius = 1.50 A,",
+      "av_minus_feature": "Position: cell_length_a. Cubic crystal (F-43m), symmetry b equals a, gamma = 90 deg, large lattice a = 7.15 A, transition metal, mean radius = 1.37 A, vol/atom = 20.0 A"
+    },
+    {
+      "feature_id": 912,
+      "sae_ground_truth": "Random Control Feature #1",
+      "anchor_slot": "pos_gamma",
+      "scale": 80.0,
+      "baseline_mean_thought": "Position: cell_angle_gamma. Cubic crystal (F-43m), orthogonal angle gamma = 90.0 deg, a = 3.44 A, b = 3.44 A, c = 6.45 A, beta = 90.0 deg",
+      "av_plus_feature": "Position: cell_angle_gamma. Tetragonal crystal (I4/mmm), orthogonal angle gamma = 90.0 deg, a = 3.43 A, b = 3.43 A, c = 5.51 A, beta = 90.0",
+      "av_minus_feature": "Position: cell_angle_gamma. Cubic crystal (F-43m), orthogonal angle gamma = 90.0 deg, a = 6.29 A, b = 6.29 A, c = 14.49 A, beta = 90.0 deg"
+    },
+    {
+      "feature_id": 204,
+      "sae_ground_truth": "Random Control Feature #2",
+      "anchor_slot": "pos_cell_a",
+      "scale": 70.0,
+      "baseline_mean_thought": "Position: cell_length_a. Cubic crystal (F-43m), symmetry b equals a, gamma = 90 deg, very small lattice a = 3.46 A, transition metal, mean radius = 1.50 A, vol/atom = 20.0",
+      "av_plus_feature": "Position: cell_length_a. Orthorhombic crystal (Cmmm), symmetry b differs from a, gamma = 90 deg, very small lattice a = 3.46 A, transition metal, mean radius = 1.50 A, vol/atom = 19",
+      "av_minus_feature": "Position: cell_length_a. Cubic crystal (F-43m), symmetry b equals a, gamma = 90 deg, medium lattice a = 5.94 A, pnictide, alkaline earth, transition metal, mean radius = 1.42 A"
+    }
+  ],
+  "elapsed_sec": 36.1
+}

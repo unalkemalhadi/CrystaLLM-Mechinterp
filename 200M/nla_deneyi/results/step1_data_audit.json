@@ -1,0 +1,28 @@
+{
+  "model": "crystallm_v1_large (201.74M, 16L, d=1024)",
+  "target_layer": 11,
+  "positions": [
+    "pos_sg",
+    "pos_cell_a",
+    "pos_cell_b",
+    "pos_beta",
+    "pos_gamma"
+  ],
+  "n_train_cifs": 2400,
+  "n_test_cifs": 400,
+  "n_train_vectors": 12000,
+  "n_test_vectors": 2000,
+  "skipped_overlap_polymorphs": 6,
+  "formula_overlap_count": 0,
+  "causality_audit_max_diff": 1.0251998901367188e-05,
+  "test_first_5_cids": [
+    "NOMAD_Fs2ySmvCDDIgqn3EhOucLRbCK6l5",
+    "NOMAD_cBJVcwGsscVp37oRzBodzSJdEdSl",
+    "NOMAD_P3YBcCz1L_wwBNQlgcHKtkzoLOSJ",
+    "NOMAD_lF9MR-wwWp6BQaTqmSNRQayi6fx3",
+    "NOMAD_uXKXWGfi7LGmZaOhlwoV6E3vsXms"
+  ],
+  "test_gamma_120_count": 55,
+  "test_beta_oblique_count": 50,
+  "elapsed_sec": 71.0
+}

@@ -1,0 +1,527 @@
+[
+  {
+    "cid": "NOMAD_Fs2ySmvCDDIgqn3EhOucLRbCK6l5",
+    "formula": "SiAg2Mo",
+    "position": "pos_sg",
+    "ground_truth_text": "Position: space_group. Trigonal crystal (R-3m), transition metal, light nonmetal, very small cell a = 2.82 A, mean radius = 1.38 A, vol/atom = 16.3 A^3, Z = 3.",
+    "av_generated_text": "Position: space_group. Trigonal crystal (R-3m), transition metal, very small cell a = 2.87 A, mean radius = 1.33 A, vol/atom = 17.0 A^3, Z = 3."
+  },
+  {
+    "cid": "NOMAD_Fs2ySmvCDDIgqn3EhOucLRbCK6l5",
+    "formula": "SiAg2Mo",
+    "position": "pos_cell_a",
+    "ground_truth_text": "Position: cell_length_a. Trigonal crystal (R-3m), symmetry b equals a, gamma = 120 deg, very small lattice a = 2.82 A, transition metal, light nonmetal, mean radius = 1.38 A, vol/atom = 16.3 A^3.",
+    "av_generated_text": "Position: cell_length_a. Trigonal crystal (R-3m), symmetry b equals a, gamma = 120 deg, very small lattice a = 2.86 A, transition metal, light nonmetal, mean radius = 1.28 A, vol/"
+  },
+  {
+    "cid": "NOMAD_Fs2ySmvCDDIgqn3EhOucLRbCK6l5",
+    "formula": "SiAg2Mo",
+    "position": "pos_cell_b",
+    "ground_truth_text": "Position: cell_length_b. Trigonal crystal (R-3m), symmetry enforces b equals a (copy a), lattice a = 2.82 A, very small lattice b = 2.82 A, transition metal, light nonmetal.",
+    "av_generated_text": "Position: cell_length_b. Trigonal crystal (R-3m), symmetry enforces b equals a (copy a), lattice a = 2.85 A, very small lattice b = 2.85 A, transition metal."
+  },
+  {
+    "cid": "NOMAD_Fs2ySmvCDDIgqn3EhOucLRbCK6l5",
+    "formula": "SiAg2Mo",
+    "position": "pos_beta",
+    "ground_truth_text": "Position: cell_angle_beta. Trigonal crystal (R-3m), orthogonal angle beta = 90.0 deg, a = 2.82 A, b = 2.82 A, c = 28.40 A.",
+    "av_generated_text": "Position: cell_angle_beta. Trigonal crystal (R-3m), orthogonal angle beta = 90.0 deg, a = 2.86 A, b = 2.86 A, c = 28.81 A."
+  },
+  {
+    "cid": "NOMAD_Fs2ySmvCDDIgqn3EhOucLRbCK6l5",
+    "formula": "SiAg2Mo",
+    "position": "pos_gamma",
+    "ground_truth_text": "Position: cell_angle_gamma. Trigonal crystal (R-3m), non-orthogonal angle gamma = 120.0 deg, a = 2.82 A, b = 2.82 A, c = 28.40 A, beta = 90.0 deg.",
+    "av_generated_text": "Position: cell_angle_gamma. Trigonal crystal (R-3m), non-orthogonal angle gamma = 120.0 deg, a = 2.81 A, b = 2.81 A, c = 28.81 A, beta = 90"
+  },
+  {
+    "cid": "NOMAD_cBJVcwGsscVp37oRzBodzSJdEdSl",
+    "formula": "SrHg4Ru",
+    "position": "pos_sg",
+    "ground_truth_text": "Position: space_group. Cubic crystal (F-43m), alkaline earth, transition metal, large cell a = 8.26 A, mean radius = 1.60 A, vol/atom = 23.5 A^3, Z = 4.",
+    "av_generated_text": "Position: space_group. Cubic crystal (F-43m), alkaline earth, transition metal, large cell a = 7.49 A, mean radius = 1.65 A, vol/atom = 25.7 A^3, Z = 4."
+  },
+  {
+    "cid": "NOMAD_cBJVcwGsscVp37oRzBodzSJdEdSl",
+    "formula": "SrHg4Ru",
+    "position": "pos_cell_a",
+    "ground_truth_text": "Position: cell_length_a. Cubic crystal (F-43m), symmetry b equals a, gamma = 90 deg, large lattice a = 8.26 A, alkaline earth, transition metal, mean radius = 1.60 A, vol/atom = 23.5 A^3.",
+    "av_generated_text": "Position: cell_length_a. Cubic crystal (F-43m), symmetry b equals a, gamma = 90 deg, large lattice a = 7.31 A, alkaline earth, transition metal, mean radius = 1.65 A, vol/atom ="
+  },
+  {
+    "cid": "NOMAD_cBJVcwGsscVp37oRzBodzSJdEdSl",
+    "formula": "SrHg4Ru",
+    "position": "pos_cell_b",
+    "ground_truth_text": "Position: cell_length_b. Cubic crystal (F-43m), symmetry enforces b equals a (copy a), lattice a = 8.26 A, large lattice b = 8.26 A, alkaline earth, transition metal.",
+    "av_generated_text": "Position: cell_length_b. Cubic crystal (F-43m), symmetry enforces b equals a (copy a), lattice a = 8.25 A, large lattice b = 8.25 A, alkaline earth, transition metal."
+  },
+  {
+    "cid": "NOMAD_cBJVcwGsscVp37oRzBodzSJdEdSl",
+    "formula": "SrHg4Ru",
+    "position": "pos_beta",
+    "ground_truth_text": "Position: cell_angle_beta. Cubic crystal (F-43m), orthogonal angle beta = 90.0 deg, a = 8.26 A, b = 8.26 A, c = 8.26 A.",
+    "av_generated_text": "Position: cell_angle_beta. Cubic crystal (F-43m), orthogonal angle beta = 90.0 deg, a = 8.25 A, b = 8.25 A, c = 8.25 A."
+  },
+  {
+    "cid": "NOMAD_cBJVcwGsscVp37oRzBodzSJdEdSl",
+    "formula": "SrHg4Ru",
+    "position": "pos_gamma",
+    "ground_truth_text": "Position: cell_angle_gamma. Cubic crystal (F-43m), orthogonal angle gamma = 90.0 deg, a = 8.26 A, b = 8.26 A, c = 8.26 A, beta = 90.0 deg.",
+    "av_generated_text": "Position: cell_angle_gamma. Cubic crystal (F-43m), orthogonal angle gamma = 90.0 deg, a = 8.25 A, b = 8.25 A, c = 8.25 A, beta = 90.0 deg"
+  },
+  {
+    "cid": "NOMAD_P3YBcCz1L_wwBNQlgcHKtkzoLOSJ",
+    "formula": "ZrFe2Te",
+    "position": "pos_sg",
+    "ground_truth_text": "Position: space_group. Orthorhombic crystal (Cmm2), chalcogenide, transition metal, small cell a = 4.40 A, mean radius = 1.45 A, vol/atom = 17.3 A^3, Z = 2.",
+    "av_generated_text": "Position: space_group. Orthorhombic crystal (Cmmm), chalcogenide, transition metal, small cell a = 4.12 A, mean radius = 1.50 A, vol/atom = 19.6 A^3, Z = 2"
+  },
+  {
+    "cid": "NOMAD_P3YBcCz1L_wwBNQlgcHKtkzoLOSJ",
+    "formula": "ZrFe2Te",
+    "position": "pos_cell_a",
+    "ground_truth_text": "Position: cell_length_a. Orthorhombic crystal (Cmm2), symmetry b differs from a, gamma = 90 deg, small lattice a = 4.40 A, chalcogenide, transition metal, mean radius = 1.45 A, vol/atom = 17.3 A^3.",
+    "av_generated_text": "Position: cell_length_a. Orthorhombic crystal (Cmm2), symmetry b differs from a, gamma = 90 deg, small lattice a = 4.12 A, chalcogenide, transition metal, mean radius = 1.47 A"
+  },
+  {
+    "cid": "NOMAD_P3YBcCz1L_wwBNQlgcHKtkzoLOSJ",
+    "formula": "ZrFe2Te",
+    "position": "pos_cell_b",
+    "ground_truth_text": "Position: cell_length_b. Orthorhombic crystal (Cmm2), symmetry allows b different from a (no copy), lattice a = 4.40 A, medium lattice b = 4.84 A, chalcogenide, transition metal.",
+    "av_generated_text": "Position: cell_length_b. Orthorhombic crystal (Cmm2), symmetry allows b different from a (no copy), lattice a = 4.42 A, small lattice b = 4.62 A, chalcogenide, transition metal"
+  },
+  {
+    "cid": "NOMAD_P3YBcCz1L_wwBNQlgcHKtkzoLOSJ",
+    "formula": "ZrFe2Te",
+    "position": "pos_beta",
+    "ground_truth_text": "Position: cell_angle_beta. Orthorhombic crystal (Cmm2), orthogonal angle beta = 90.0 deg, a = 4.40 A, b = 4.84 A, c = 6.49 A.",
+    "av_generated_text": "Position: cell_angle_beta. Orthorhombic crystal (Cmm2), orthogonal angle beta = 90.0 deg, a = 4.45 A, b = 4.62 A, c = 6.45 A."
+  },
+  {
+    "cid": "NOMAD_P3YBcCz1L_wwBNQlgcHKtkzoLOSJ",
+    "formula": "ZrFe2Te",
+    "position": "pos_gamma",
+    "ground_truth_text": "Position: cell_angle_gamma. Orthorhombic crystal (Cmm2), orthogonal angle gamma = 90.0 deg, a = 4.40 A, b = 4.84 A, c = 6.49 A, beta = 90.0 deg.",
+    "av_generated_text": "Position: cell_angle_gamma. Orthorhombic crystal (Cmm2), orthogonal angle gamma = 90.0 deg, a = 4.45 A, b = 4.62 A, c = 7.30 A, beta = 90."
+  },
+  {
+    "cid": "NOMAD_lF9MR-wwWp6BQaTqmSNRQayi6fx3",
+    "formula": "NaCu2Cl",
+    "position": "pos_sg",
+    "ground_truth_text": "Position: space_group. Tetragonal crystal (P4mm), halide, alkali metal, transition metal, very small cell a = 3.34 A, mean radius = 1.38 A, vol/atom = 18.3 A^3, Z = 1.",
+    "av_generated_text": "Position: space_group. Monoclinic crystal (Pm), halide, alkali metal, transition metal, very small cell a = 3.31 A, mean radius = 1.37 A, vol/atom = 19.0 A^3, Z ="
+  },
+  {
+    "cid": "NOMAD_lF9MR-wwWp6BQaTqmSNRQayi6fx3",
+    "formula": "NaCu2Cl",
+    "position": "pos_cell_a",
+    "ground_truth_text": "Position: cell_length_a. Tetragonal crystal (P4mm), symmetry b equals a, gamma = 90 deg, very small lattice a = 3.34 A, halide, alkali metal, transition metal, mean radius = 1.38 A, vol/atom = 18.3 A^3.",
+    "av_generated_text": "Position: cell_length_a. Tetragonal crystal (P4mm), symmetry b equals a, gamma = 90 deg, very small lattice a = 3.19 A, halide, alkali metal, transition metal, mean radius = 1.43 A,"
+  },
+  {
+    "cid": "NOMAD_lF9MR-wwWp6BQaTqmSNRQayi6fx3",
+    "formula": "NaCu2Cl",
+    "position": "pos_cell_b",
+    "ground_truth_text": "Position: cell_length_b. Tetragonal crystal (P4mm), symmetry enforces b equals a (copy a), lattice a = 3.34 A, very small lattice b = 3.34 A, halide, alkali metal, transition metal.",
+    "av_generated_text": "Position: cell_length_b. Tetragonal crystal (P4mm), symmetry enforces b equals a (copy a), lattice a = 3.36 A, very small lattice b = 3.36 A, halide, alkali metal, transition metal"
+  },
+  {
+    "cid": "NOMAD_lF9MR-wwWp6BQaTqmSNRQayi6fx3",
+    "formula": "NaCu2Cl",
+    "position": "pos_beta",
+    "ground_truth_text": "Position: cell_angle_beta. Tetragonal crystal (P4mm), orthogonal angle beta = 90.0 deg, a = 3.34 A, b = 3.34 A, c = 6.55 A.",
+    "av_generated_text": "Position: cell_angle_beta. Tetragonal crystal (P4mm), orthogonal angle beta = 90.0 deg, a = 3.36 A, b = 3.36 A, c = 6.27 A."
+  },
+  {
+    "cid": "NOMAD_lF9MR-wwWp6BQaTqmSNRQayi6fx3",
+    "formula": "NaCu2Cl",
+    "position": "pos_gamma",
+    "ground_truth_text": "Position: cell_angle_gamma. Tetragonal crystal (P4mm), orthogonal angle gamma = 90.0 deg, a = 3.34 A, b = 3.34 A, c = 6.55 A, beta = 90.0 deg.",
+    "av_generated_text": "Position: cell_angle_gamma. Tetragonal crystal (P4mm), orthogonal angle gamma = 90.0 deg, a = 3.36 A, b = 3.36 A, c = 6.27 A, beta = 90.0 deg"
+  },
+  {
+    "cid": "NOMAD_uXKXWGfi7LGmZaOhlwoV6E3vsXms",
+    "formula": "LaReRh",
+    "position": "pos_sg",
+    "ground_truth_text": "Position: space_group. Orthorhombic crystal (Imm2), transition metal, lanthanide, very small cell a = 2.90 A, mean radius = 1.55 A, vol/atom = 20.6 A^3, Z = 2.",
+    "av_generated_text": "Position: space_group. Tetragonal crystal (I4mm), transition metal, lanthanide, very small cell a = 3.46 A, mean radius = 1.50 A, vol/atom = 20.0 A^3, Z = 2."
+  },
+  {
+    "cid": "NOMAD_uXKXWGfi7LGmZaOhlwoV6E3vsXms",
+    "formula": "LaReRh",
+    "position": "pos_cell_a",
+    "ground_truth_text": "Position: cell_length_a. Orthorhombic crystal (Imm2), symmetry b differs from a, gamma = 90 deg, very small lattice a = 2.90 A, transition metal, lanthanide, mean radius = 1.55 A, vol/atom = 20.6 A^3.",
+    "av_generated_text": "Position: cell_length_a. Orthorhombic crystal (Imm2), symmetry b differs from a, gamma = 90 deg, very small lattice a = 3.16 A, transition metal, lanthanide, mean radius = 1.57 A, vol"
+  },
+  {
+    "cid": "NOMAD_uXKXWGfi7LGmZaOhlwoV6E3vsXms",
+    "formula": "LaReRh",
+    "position": "pos_cell_b",
+    "ground_truth_text": "Position: cell_length_b. Orthorhombic crystal (Imm2), symmetry allows b different from a (no copy), lattice a = 2.90 A, small lattice b = 3.93 A, transition metal, lanthanide.",
+    "av_generated_text": "Position: cell_length_b. Orthorhombic crystal (Imm2), symmetry allows b different from a (no copy), lattice a = 2.96 A, small lattice b = 4.06 A, transition metal, lanthanide."
+  },
+  {
+    "cid": "NOMAD_uXKXWGfi7LGmZaOhlwoV6E3vsXms",
+    "formula": "LaReRh",
+    "position": "pos_beta",
+    "ground_truth_text": "Position: cell_angle_beta. Orthorhombic crystal (Imm2), orthogonal angle beta = 90.0 deg, a = 2.90 A, b = 3.93 A, c = 10.85 A.",
+    "av_generated_text": "Position: cell_angle_beta. Orthorhombic crystal (Imm2), orthogonal angle beta = 90.0 deg, a = 2.96 A, b = 3.06 A, c = 13.50 A."
+  },
+  {
+    "cid": "NOMAD_uXKXWGfi7LGmZaOhlwoV6E3vsXms",
+    "formula": "LaReRh",
+    "position": "pos_gamma",
+    "ground_truth_text": "Position: cell_angle_gamma. Orthorhombic crystal (Imm2), orthogonal angle gamma = 90.0 deg, a = 2.90 A, b = 3.93 A, c = 10.85 A, beta = 90.0 deg.",
+    "av_generated_text": "Position: cell_angle_gamma. Orthorhombic crystal (Imm2), orthogonal angle gamma = 90.0 deg, a = 2.96 A, b = 3.06 A, c = 13.50 A, beta = 90.0"
+  },
+  {
+    "cid": "OQMD_908437",
+    "formula": "LiFeB",
+    "position": "pos_sg",
+    "ground_truth_text": "Position: space_group. Cubic crystal (F-43m), alkali metal, transition metal, light nonmetal, medium cell a = 4.80 A, mean radius = 1.23 A, vol/atom = 9.2 A^3, Z = 4.",
+    "av_generated_text": "Position: space_group. Cubic crystal (F-43m), alkali metal, transition metal, light nonmetal, medium cell a = 5.63 A, mean radius = 1.25 A, vol/atom = 12.5 A^3, Z ="
+  },
+  {
+    "cid": "OQMD_908437",
+    "formula": "LiFeB",
+    "position": "pos_cell_a",
+    "ground_truth_text": "Position: cell_length_a. Cubic crystal (F-43m), symmetry b equals a, gamma = 90 deg, medium lattice a = 4.80 A, alkali metal, transition metal, light nonmetal, mean radius = 1.23 A, vol/atom = 9.2 A^3.",
+    "av_generated_text": "Position: cell_length_a. Cubic crystal (F-43m), symmetry b equals a, gamma = 90 deg, medium lattice a = 5.58 A, alkali metal, transition metal, light nonmetal, mean radius = 1.25 A,"
+  },
+  {
+    "cid": "OQMD_908437",
+    "formula": "LiFeB",
+    "position": "pos_cell_b",
+    "ground_truth_text": "Position: cell_length_b. Cubic crystal (F-43m), symmetry enforces b equals a (copy a), lattice a = 4.80 A, medium lattice b = 4.80 A, alkali metal, transition metal, light nonmetal.",
+    "av_generated_text": "Position: cell_length_b. Cubic crystal (F-43m), symmetry enforces b equals a (copy a), lattice a = 4.84 A, medium lattice b = 4.84 A, chalcogenide, transition metal."
+  },
+  {
+    "cid": "OQMD_908437",
+    "formula": "LiFeB",
+    "position": "pos_beta",
+    "ground_truth_text": "Position: cell_angle_beta. Cubic crystal (F-43m), orthogonal angle beta = 90.0 deg, a = 4.80 A, b = 4.80 A, c = 4.80 A.",
+    "av_generated_text": "Position: cell_angle_beta. Cubic crystal (F-43m), orthogonal angle beta = 90.0 deg, a = 5.71 A, b = 5.71 A, c = 5.71 A."
+  },
+  {
+    "cid": "OQMD_908437",
+    "formula": "LiFeB",
+    "position": "pos_gamma",
+    "ground_truth_text": "Position: cell_angle_gamma. Cubic crystal (F-43m), orthogonal angle gamma = 90.0 deg, a = 4.80 A, b = 4.80 A, c = 4.80 A, beta = 90.0 deg.",
+    "av_generated_text": "Position: cell_angle_gamma. Cubic crystal (F-43m), orthogonal angle gamma = 90.0 deg, a = 5.71 A, b = 5.71 A, c = 5.71 A, beta = 90.0 deg"
+  },
+  {
+    "cid": "OQMD_1007435",
+    "formula": "Sr2Pt2W3",
+    "position": "pos_sg",
+    "ground_truth_text": "Position: space_group. Trigonal crystal (R3m), alkaline earth, transition metal, small cell a = 4.41 A, mean radius = 1.57 A, vol/atom = 22.6 A^3, Z = 3.",
+    "av_generated_text": "Position: space_group. Trigonal crystal (R-3m), alkaline earth, transition metal, very small cell a = 3.00 A, mean radius = 1.55 A, vol/atom = 20.0 A^3, Z = 3."
+  },
+  {
+    "cid": "OQMD_1007435",
+    "formula": "Sr2Pt2W3",
+    "position": "pos_cell_a",
+    "ground_truth_text": "Position: cell_length_a. Trigonal crystal (R3m), symmetry b equals a, gamma = 120 deg, small lattice a = 4.41 A, alkaline earth, transition metal, mean radius = 1.57 A, vol/atom = 22.6 A^3.",
+    "av_generated_text": "Position: cell_length_a. Trigonal crystal (R3m), symmetry b equals a, gamma = 120 deg, very small lattice a = 2.96 A, alkaline earth, transition metal, mean radius = 1.58 A, vol/atom"
+  },
+  {
+    "cid": "OQMD_1007435",
+    "formula": "Sr2Pt2W3",
+    "position": "pos_cell_b",
+    "ground_truth_text": "Position: cell_length_b. Trigonal crystal (R3m), symmetry enforces b equals a (copy a), lattice a = 4.41 A, small lattice b = 4.41 A, alkaline earth, transition metal.",
+    "av_generated_text": "Position: cell_length_b. Trigonal crystal (R3m), symmetry enforces b equals a (copy a), lattice a = 4.42 A, very small lattice b = 4.42 A, alkaline earth, transition metal."
+  },
+  {
+    "cid": "OQMD_1007435",
+    "formula": "Sr2Pt2W3",
+    "position": "pos_beta",
+    "ground_truth_text": "Position: cell_angle_beta. Trigonal crystal (R3m), orthogonal angle beta = 90.0 deg, a = 4.41 A, b = 4.41 A, c = 28.13 A.",
+    "av_generated_text": "Position: cell_angle_beta. Trigonal crystal (R3m), orthogonal angle beta = 90.0 deg, a = 4.42 A, b = 4.42 A, c = 22.55 A."
+  },
+  {
+    "cid": "OQMD_1007435",
+    "formula": "Sr2Pt2W3",
+    "position": "pos_gamma",
+    "ground_truth_text": "Position: cell_angle_gamma. Trigonal crystal (R3m), non-orthogonal angle gamma = 120.0 deg, a = 4.41 A, b = 4.41 A, c = 28.13 A, beta = 90.0 deg.",
+    "av_generated_text": "Position: cell_angle_gamma. Trigonal crystal (R3m), non-orthogonal angle gamma = 120.0 deg, a = 4.42 A, b = 4.42 A, c = 28.33 A, beta = 90."
+  },
+  {
+    "cid": "NOMAD_Bn-IAi1SyKhB6UP8rVYOgGUArNri",
+    "formula": "TbZnIr2",
+    "position": "pos_sg",
+    "ground_truth_text": "Position: space_group. Cubic crystal (Fm-3m), transition metal, lanthanide, medium cell a = 6.50 A, mean radius = 1.48 A, vol/atom = 17.2 A^3, Z = 4.",
+    "av_generated_text": "Position: space_group. Cubic crystal (Fm-3m), transition metal, lanthanide, large cell a = 6.51 A, mean radius = 1.50 A, vol/atom = 17.4 A^3, Z = 4."
+  },
+  {
+    "cid": "NOMAD_Bn-IAi1SyKhB6UP8rVYOgGUArNri",
+    "formula": "TbZnIr2",
+    "position": "pos_cell_a",
+    "ground_truth_text": "Position: cell_length_a. Cubic crystal (Fm-3m), symmetry b equals a, gamma = 90 deg, medium lattice a = 6.50 A, transition metal, lanthanide, mean radius = 1.48 A, vol/atom = 17.2 A^3.",
+    "av_generated_text": "Position: cell_length_a. Cubic crystal (Fm-3m), symmetry b equals a, gamma = 90 deg, large lattice a = 6.49 A, transition metal, lanthanide, mean radius = 1.50 A, vol/atom"
+  },
+  {
+    "cid": "NOMAD_Bn-IAi1SyKhB6UP8rVYOgGUArNri",
+    "formula": "TbZnIr2",
+    "position": "pos_cell_b",
+    "ground_truth_text": "Position: cell_length_b. Cubic crystal (Fm-3m), symmetry enforces b equals a (copy a), lattice a = 6.50 A, medium lattice b = 6.50 A, transition metal, lanthanide.",
+    "av_generated_text": "Position: cell_length_b. Cubic crystal (Fm-3m), symmetry enforces b equals a (copy a), lattice a = 6.48 A, medium lattice b = 6.48 A, transition metal."
+  },
+  {
+    "cid": "NOMAD_Bn-IAi1SyKhB6UP8rVYOgGUArNri",
+    "formula": "TbZnIr2",
+    "position": "pos_beta",
+    "ground_truth_text": "Position: cell_angle_beta. Cubic crystal (Fm-3m), orthogonal angle beta = 90.0 deg, a = 6.50 A, b = 6.50 A, c = 6.50 A.",
+    "av_generated_text": "Position: cell_angle_beta. Cubic crystal (Fm-3m), orthogonal angle beta = 90.0 deg, a = 6.49 A, b = 6.49 A, c = 6.49 A."
+  },
+  {
+    "cid": "NOMAD_Bn-IAi1SyKhB6UP8rVYOgGUArNri",
+    "formula": "TbZnIr2",
+    "position": "pos_gamma",
+    "ground_truth_text": "Position: cell_angle_gamma. Cubic crystal (Fm-3m), orthogonal angle gamma = 90.0 deg, a = 6.50 A, b = 6.50 A, c = 6.50 A, beta = 90.0 deg.",
+    "av_generated_text": "Position: cell_angle_gamma. Cubic crystal (Fm-3m), orthogonal angle gamma = 90.0 deg, a = 6.49 A, b = 6.49 A, c = 6.49 A, beta = 90.0"
+  },
+  {
+    "cid": "NOMAD_IoBHN3WzBxpvk2pawpJt6x3C3FUg",
+    "formula": "Tl2CdP",
+    "position": "pos_sg",
+    "ground_truth_text": "Position: space_group. Tetragonal crystal (P4mm), pnictide, transition metal, very small cell a = 3.65 A, mean radius = 1.48 A, vol/atom = 26.7 A^3, Z = 1.",
+    "av_generated_text": "Position: space_group. Monoclinic crystal (Pm), pnictide, transition metal, very small cell a = 3.46 A, mean radius = 1.50 A, vol/atom = 29.7 A^3, Z = 1."
+  },
+  {
+    "cid": "NOMAD_IoBHN3WzBxpvk2pawpJt6x3C3FUg",
+    "formula": "Tl2CdP",
+    "position": "pos_cell_a",
+    "ground_truth_text": "Position: cell_length_a. Tetragonal crystal (P4mm), symmetry b equals a, gamma = 90 deg, very small lattice a = 3.65 A, pnictide, transition metal, mean radius = 1.48 A, vol/atom = 26.7 A^3.",
+    "av_generated_text": "Position: cell_length_a. Tetragonal crystal (P4mm), symmetry b equals a, gamma = 90 deg, very small lattice a = 3.38 A, pnictide, transition metal, mean radius = 1.50 A, vol/"
+  },
+  {
+    "cid": "NOMAD_IoBHN3WzBxpvk2pawpJt6x3C3FUg",
+    "formula": "Tl2CdP",
+    "position": "pos_cell_b",
+    "ground_truth_text": "Position: cell_length_b. Tetragonal crystal (P4mm), symmetry enforces b equals a (copy a), lattice a = 3.65 A, very small lattice b = 3.65 A, pnictide, transition metal.",
+    "av_generated_text": "Position: cell_length_b. Tetragonal crystal (P4mm), symmetry enforces b equals a (copy a), lattice a = 3.60 A, very small lattice b = 3.60 A, pnictide, transition metal."
+  },
+  {
+    "cid": "NOMAD_IoBHN3WzBxpvk2pawpJt6x3C3FUg",
+    "formula": "Tl2CdP",
+    "position": "pos_beta",
+    "ground_truth_text": "Position: cell_angle_beta. Tetragonal crystal (P4mm), orthogonal angle beta = 90.0 deg, a = 3.65 A, b = 3.65 A, c = 8.01 A.",
+    "av_generated_text": "Position: cell_angle_beta. Tetragonal crystal (P4mm), orthogonal angle beta = 90.0 deg, a = 3.60 A, b = 3.60 A, c = 7.48 A."
+  },
+  {
+    "cid": "NOMAD_IoBHN3WzBxpvk2pawpJt6x3C3FUg",
+    "formula": "Tl2CdP",
+    "position": "pos_gamma",
+    "ground_truth_text": "Position: cell_angle_gamma. Tetragonal crystal (P4mm), orthogonal angle gamma = 90.0 deg, a = 3.65 A, b = 3.65 A, c = 8.01 A, beta = 90.0 deg.",
+    "av_generated_text": "Position: cell_angle_gamma. Tetragonal crystal (P4mm), orthogonal angle gamma = 90.0 deg, a = 3.60 A, b = 3.60 A, c = 7.30 A, beta = 90.0 deg"
+  },
+  {
+    "cid": "NOMAD_BjtY32V0T-nNXgSNrOtKs41jeoJm",
+    "formula": "Li2PtCl",
+    "position": "pos_sg",
+    "ground_truth_text": "Position: space_group. Orthorhombic crystal (Cmmm), halide, alkali metal, transition metal, very small cell a = 3.42 A, mean radius = 1.27 A, vol/atom = 15.2 A^3, Z = 2.",
+    "av_generated_text": "Position: space_group. Orthorhombic crystal (Cmmm), halide, alkali metal, transition metal, small cell a = 4.30 A, mean radius = 1.25 A, vol/atom = 17.7 A^3, Z ="
+  },
+  {
+    "cid": "NOMAD_BjtY32V0T-nNXgSNrOtKs41jeoJm",
+    "formula": "Li2PtCl",
+    "position": "pos_cell_a",
+    "ground_truth_text": "Position: cell_length_a. Orthorhombic crystal (Cmmm), symmetry b differs from a, gamma = 90 deg, very small lattice a = 3.42 A, halide, alkali metal, transition metal, mean radius = 1.27 A, vol/atom = 15.2 A^3.",
+    "av_generated_text": "Position: cell_length_a. Orthorhombic crystal (Cmmm), symmetry b differs from a, gamma = 90 deg, medium lattice a = 5.30 A, halide, alkali metal, transition metal, mean radius = 1.25 A"
+  },
+  {
+    "cid": "NOMAD_BjtY32V0T-nNXgSNrOtKs41jeoJm",
+    "formula": "Li2PtCl",
+    "position": "pos_cell_b",
+    "ground_truth_text": "Position: cell_length_b. Orthorhombic crystal (Cmmm), symmetry allows b different from a (no copy), lattice a = 3.42 A, medium lattice b = 4.90 A, halide, alkali metal, transition metal.",
+    "av_generated_text": "Position: cell_length_b. Orthorhombic crystal (Cmmm), symmetry allows b different from a (no copy), lattice a = 3.41 A, medium lattice b = 4.31 A, halide, alkali metal, transition metal"
+  },
+  {
+    "cid": "NOMAD_BjtY32V0T-nNXgSNrOtKs41jeoJm",
+    "formula": "Li2PtCl",
+    "position": "pos_beta",
+    "ground_truth_text": "Position: cell_angle_beta. Orthorhombic crystal (Cmmm), orthogonal angle beta = 90.0 deg, a = 3.42 A, b = 4.90 A, c = 7.28 A.",
+    "av_generated_text": "Position: cell_angle_beta. Orthorhombic crystal (Cmmm), orthogonal angle beta = 90.0 deg, a = 3.36 A, b = 4.31 A, c = 7.30 A."
+  },
+  {
+    "cid": "NOMAD_BjtY32V0T-nNXgSNrOtKs41jeoJm",
+    "formula": "Li2PtCl",
+    "position": "pos_gamma",
+    "ground_truth_text": "Position: cell_angle_gamma. Orthorhombic crystal (Cmmm), orthogonal angle gamma = 90.0 deg, a = 3.42 A, b = 4.90 A, c = 7.28 A, beta = 90.0 deg.",
+    "av_generated_text": "Position: cell_angle_beta. Orthorhombic crystal (Cmmm), orthogonal angle beta = 90.0 deg, a = 3.60 A, b = 4.34 A, c = 7.30 A."
+  },
+  {
+    "cid": "NOMAD_q674L6IRxa0-SBU25PS9GADXj7dS",
+    "formula": "TaAlMo2",
+    "position": "pos_sg",
+    "ground_truth_text": "Position: space_group. Monoclinic crystal (C2/m), transition metal, medium cell a = 5.56 A, mean radius = 1.38 A, vol/atom = 16.2 A^3, Z = 2.",
+    "av_generated_text": "Position: space_group. Tetragonal crystal (I4/mmm), transition metal, very small cell a = 3.12 A, mean radius = 1.40 A, vol/atom = 15.4 A^3, Z = 2."
+  },
+  {
+    "cid": "NOMAD_q674L6IRxa0-SBU25PS9GADXj7dS",
+    "formula": "TaAlMo2",
+    "position": "pos_cell_a",
+    "ground_truth_text": "Position: cell_length_a. Monoclinic crystal (C2/m), symmetry b differs from a, gamma = 90 deg, medium lattice a = 5.56 A, transition metal, mean radius = 1.38 A, vol/atom = 16.2 A^3.",
+    "av_generated_text": "Position: cell_length_a. Monoclinic crystal (C2/m), symmetry b differs from a, gamma = 90 deg, medium lattice a = 5.44 A, transition metal, mean radius = 1.38 A, vol/atom = 16"
+  },
+  {
+    "cid": "NOMAD_q674L6IRxa0-SBU25PS9GADXj7dS",
+    "formula": "TaAlMo2",
+    "position": "pos_cell_b",
+    "ground_truth_text": "Position: cell_length_b. Monoclinic crystal (C2/m), symmetry allows b different from a (no copy), lattice a = 5.56 A, large lattice b = 8.96 A, transition metal.",
+    "av_generated_text": "Position: cell_length_b. Monoclinic crystal (C2/m), symmetry allows b different from a (no copy), lattice a = 5.57 A, large lattice b = 9.48 A, transition metal."
+  },
+  {
+    "cid": "NOMAD_q674L6IRxa0-SBU25PS9GADXj7dS",
+    "formula": "TaAlMo2",
+    "position": "pos_beta",
+    "ground_truth_text": "Position: cell_angle_beta. Monoclinic crystal (C2/m), oblique monoclinic angle beta = 109.6 deg, a = 5.56 A, b = 8.96 A, c = 2.76 A.",
+    "av_generated_text": "Position: cell_angle_beta. Monoclinic crystal (C2/m), oblique monoclinic angle beta = 109.6 deg, a = 5.92 A, b = 8.94 A, c = 2.92 A."
+  },
+  {
+    "cid": "NOMAD_q674L6IRxa0-SBU25PS9GADXj7dS",
+    "formula": "TaAlMo2",
+    "position": "pos_gamma",
+    "ground_truth_text": "Position: cell_angle_gamma. Monoclinic crystal (C2/m), orthogonal angle gamma = 90.0 deg, a = 5.56 A, b = 8.96 A, c = 2.76 A, beta = 109.6 deg.",
+    "av_generated_text": "Position: cell_angle_gamma. Monoclinic crystal (C2/m), orthogonal angle gamma = 90.0 deg, a = 5.92 A, b = 8.44 A, c = 2.92 A, beta = 108."
+  },
+  {
+    "cid": "NOMAD_CKE9ZeL6KHcsQKmp65svWQcWVAhQ",
+    "formula": "MgZrCoOs",
+    "position": "pos_sg",
+    "ground_truth_text": "Position: space_group. Cubic crystal (F-43m), alkaline earth, transition metal, medium cell a = 6.30 A, mean radius = 1.43 A, vol/atom = 15.7 A^3, Z = 4.",
+    "av_generated_text": "Position: space_group. Cubic crystal (F-43m), alkaline earth, transition metal, medium cell a = 6.46 A, mean radius = 1.42 A, vol/atom = 15.4 A^3, Z = 4."
+  },
+  {
+    "cid": "NOMAD_CKE9ZeL6KHcsQKmp65svWQcWVAhQ",
+    "formula": "MgZrCoOs",
+    "position": "pos_cell_a",
+    "ground_truth_text": "Position: cell_length_a. Cubic crystal (F-43m), symmetry b equals a, gamma = 90 deg, medium lattice a = 6.30 A, alkaline earth, transition metal, mean radius = 1.43 A, vol/atom = 15.7 A^3.",
+    "av_generated_text": "Position: cell_length_a. Cubic crystal (F-43m), symmetry b equals a, gamma = 90 deg, medium lattice a = 6.40 A, alkaline earth, transition metal, mean radius = 1.40 A, vol/atom ="
+  },
+  {
+    "cid": "NOMAD_CKE9ZeL6KHcsQKmp65svWQcWVAhQ",
+    "formula": "MgZrCoOs",
+    "position": "pos_cell_b",
+    "ground_truth_text": "Position: cell_length_b. Cubic crystal (F-43m), symmetry enforces b equals a (copy a), lattice a = 6.30 A, medium lattice b = 6.30 A, alkaline earth, transition metal.",
+    "av_generated_text": "Position: cell_length_b. Cubic crystal (F-43m), symmetry enforces b equals a (copy a), lattice a = 6.31 A, medium lattice b = 6.31 A, transition metal."
+  },
+  {
+    "cid": "NOMAD_CKE9ZeL6KHcsQKmp65svWQcWVAhQ",
+    "formula": "MgZrCoOs",
+    "position": "pos_beta",
+    "ground_truth_text": "Position: cell_angle_beta. Cubic crystal (F-43m), orthogonal angle beta = 90.0 deg, a = 6.30 A, b = 6.30 A, c = 6.30 A.",
+    "av_generated_text": "Position: cell_angle_beta. Cubic crystal (F-43m), orthogonal angle beta = 90.0 deg, a = 6.31 A, b = 6.31 A, c = 6.31 A."
+  },
+  {
+    "cid": "NOMAD_CKE9ZeL6KHcsQKmp65svWQcWVAhQ",
+    "formula": "MgZrCoOs",
+    "position": "pos_gamma",
+    "ground_truth_text": "Position: cell_angle_gamma. Cubic crystal (F-43m), orthogonal angle gamma = 90.0 deg, a = 6.30 A, b = 6.30 A, c = 6.30 A, beta = 90.0 deg.",
+    "av_generated_text": "Position: cell_angle_gamma. Cubic crystal (F-43m), orthogonal angle gamma = 90.0 deg, a = 6.31 A, b = 6.31 A, c = 6.31 A, beta = 90.0 deg"
+  },
+  {
+    "cid": "NOMAD_8EHfCviX6Mig4I9zsqGskf9daCXd",
+    "formula": "Sc2NbSn",
+    "position": "pos_sg",
+    "ground_truth_text": "Position: space_group. Tetragonal crystal (I4/mmm), transition metal, small cell a = 4.31 A, mean radius = 1.50 A, vol/atom = 21.1 A^3, Z = 2.",
+    "av_generated_text": "Position: space_group. Orthorhombic crystal (Cmmm), transition metal, small cell a = 4.43 A, mean radius = 1.50 A, vol/atom = 21.7 A^3, Z = 2."
+  },
+  {
+    "cid": "NOMAD_8EHfCviX6Mig4I9zsqGskf9daCXd",
+    "formula": "Sc2NbSn",
+    "position": "pos_cell_a",
+    "ground_truth_text": "Position: cell_length_a. Tetragonal crystal (I4/mmm), symmetry b equals a, gamma = 90 deg, small lattice a = 4.31 A, transition metal, mean radius = 1.50 A, vol/atom = 21.1 A^3.",
+    "av_generated_text": "Position: cell_length_a. Tetragonal crystal (I4/mmm), symmetry b equals a, gamma = 90 deg, small lattice a = 4.99 A, transition metal, mean radius = 1.50 A, vol/atom = 20.0"
+  },
+  {
+    "cid": "NOMAD_8EHfCviX6Mig4I9zsqGskf9daCXd",
+    "formula": "Sc2NbSn",
+    "position": "pos_cell_b",
+    "ground_truth_text": "Position: cell_length_b. Tetragonal crystal (I4/mmm), symmetry enforces b equals a (copy a), lattice a = 4.31 A, small lattice b = 4.31 A, transition metal.",
+    "av_generated_text": "Position: cell_length_b. Tetragonal crystal (I4/mmm), symmetry enforces b equals a (copy a), lattice a = 4.33 A, small lattice b = 4.33 A, transition metal."
+  },
+  {
+    "cid": "NOMAD_8EHfCviX6Mig4I9zsqGskf9daCXd",
+    "formula": "Sc2NbSn",
+    "position": "pos_beta",
+    "ground_truth_text": "Position: cell_angle_beta. Tetragonal crystal (I4/mmm), orthogonal angle beta = 90.0 deg, a = 4.31 A, b = 4.31 A, c = 9.09 A.",
+    "av_generated_text": "Position: cell_angle_beta. Tetragonal crystal (I4/mmm), orthogonal angle beta = 90.0 deg, a = 4.33 A, b = 4.33 A, c = 9.33 A."
+  },
+  {
+    "cid": "NOMAD_8EHfCviX6Mig4I9zsqGskf9daCXd",
+    "formula": "Sc2NbSn",
+    "position": "pos_gamma",
+    "ground_truth_text": "Position: cell_angle_gamma. Tetragonal crystal (I4/mmm), orthogonal angle gamma = 90.0 deg, a = 4.31 A, b = 4.31 A, c = 9.09 A, beta = 90.0 deg.",
+    "av_generated_text": "Position: cell_angle_gamma. Tetragonal crystal (I4/mmm), orthogonal angle gamma = 90.0 deg, a = 4.33 A, b = 4.33 A, c = 9.33 A, beta = 90.0"
+  },
+  {
+    "cid": "OQMD_1136001",
+    "formula": "Li2TcTe",
+    "position": "pos_sg",
+    "ground_truth_text": "Position: space_group. Cubic crystal (F-43m), chalcogenide, alkali metal, transition metal, medium cell a = 6.26 A, mean radius = 1.40 A, vol/atom = 15.4 A^3, Z = 4.",
+    "av_generated_text": "Position: space_group. Cubic crystal (Fm-3m), chalcogenide, alkali metal, transition metal, large cell a = 6.50 A, mean radius = 1.42 A, vol/atom = 19.4 A^3"
+  },
+  {
+    "cid": "OQMD_1136001",
+    "formula": "Li2TcTe",
+    "position": "pos_cell_a",
+    "ground_truth_text": "Position: cell_length_a. Cubic crystal (F-43m), symmetry b equals a, gamma = 90 deg, medium lattice a = 6.26 A, chalcogenide, alkali metal, transition metal, mean radius = 1.40 A, vol/atom = 15.4 A^3.",
+    "av_generated_text": "Position: cell_length_a. Cubic crystal (F-43m), symmetry b equals a, gamma = 90 deg, medium lattice a = 6.43 A, chalcogenide, alkali metal, transition metal, mean radius = 1.40"
+  },
+  {
+    "cid": "OQMD_1136001",
+    "formula": "Li2TcTe",
+    "position": "pos_cell_b",
+    "ground_truth_text": "Position: cell_length_b. Cubic crystal (F-43m), symmetry enforces b equals a (copy a), lattice a = 6.26 A, medium lattice b = 6.26 A, chalcogenide, alkali metal, transition metal.",
+    "av_generated_text": "Position: cell_length_b. Cubic crystal (F-43m), symmetry enforces b equals a (copy a), lattice a = 6.25 A, medium lattice b = 6.25 A, chalcogenide, transition metal."
+  },
+  {
+    "cid": "OQMD_1136001",
+    "formula": "Li2TcTe",
+    "position": "pos_beta",
+    "ground_truth_text": "Position: cell_angle_beta. Cubic crystal (F-43m), orthogonal angle beta = 90.0 deg, a = 6.26 A, b = 6.26 A, c = 6.26 A.",
+    "av_generated_text": "Position: cell_angle_beta. Cubic crystal (F-43m), orthogonal angle beta = 90.0 deg, a = 6.23 A, b = 6.23 A, c = 6.23 A."
+  },
+  {
+    "cid": "OQMD_1136001",
+    "formula": "Li2TcTe",
+    "position": "pos_gamma",
+    "ground_truth_text": "Position: cell_angle_gamma. Cubic crystal (F-43m), orthogonal angle gamma = 90.0 deg, a = 6.26 A, b = 6.26 A, c = 6.26 A, beta = 90.0 deg.",
+    "av_generated_text": "Position: cell_angle_gamma. Cubic crystal (F-43m), orthogonal angle gamma = 90.0 deg, a = 6.33 A, b = 6.33 A, c = 6.33 A, beta = 90.0 deg"
+  },
+  {
+    "cid": "OQMD_758905",
+    "formula": "ZnCr",
+    "position": "pos_sg",
+    "ground_truth_text": "Position: space_group. Orthorhombic crystal (Pnma), transition metal, small cell a = 4.54 A, mean radius = 1.38 A, vol/atom = 12.6 A^3, Z = 4.",
+    "av_generated_text": "Position: space_group. Cubic crystal (Fm-3m), transition metal, medium cell a = 5.49 A, mean radius = 1.40 A, vol/atom = 16.0 A^3, Z = 4."
+  },
+  {
+    "cid": "OQMD_758905",
+    "formula": "ZnCr",
+    "position": "pos_cell_a",
+    "ground_truth_text": "Position: cell_length_a. Orthorhombic crystal (Pnma), symmetry b differs from a, gamma = 90 deg, small lattice a = 4.54 A, transition metal, mean radius = 1.38 A, vol/atom = 12.6 A^3.",
+    "av_generated_text": "Position: cell_length_a. Orthorhombic crystal (Pnma), symmetry b differs from a, gamma = 90 deg, medium lattice a = 5.54 A, alkaline earth, transition metal, mean radius = 1.30 A, vol"
+  },
+  {
+    "cid": "OQMD_758905",
+    "formula": "ZnCr",
+    "position": "pos_cell_b",
+    "ground_truth_text": "Position: cell_length_b. Orthorhombic crystal (Pnma), symmetry allows b different from a (no copy), lattice a = 4.54 A, small lattice b = 4.25 A, transition metal.",
+    "av_generated_text": "Position: cell_length_b. Orthorhombic crystal (Pnma), symmetry allows b different from a (no copy), lattice a = 4.54 A, small lattice b = 4.74 A, alkaline earth, transition metal."
+  },
+  {
+    "cid": "OQMD_758905",
+    "formula": "ZnCr",
+    "position": "pos_beta",
+    "ground_truth_text": "Position: cell_angle_beta. Orthorhombic crystal (Pnma), orthogonal angle beta = 90.0 deg, a = 4.54 A, b = 4.25 A, c = 5.22 A.",
+    "av_generated_text": "Position: cell_angle_beta. Orthorhombic crystal (Pnma), orthogonal angle beta = 90.0 deg, a = 5.50 A, b = 4.50 A, c = 5.50 A."
+  },
+  {
+    "cid": "OQMD_758905",
+    "formula": "ZnCr",
+    "position": "pos_gamma",
+    "ground_truth_text": "Position: cell_angle_gamma. Orthorhombic crystal (Pnma), orthogonal angle gamma = 90.0 deg, a = 4.54 A, b = 4.25 A, c = 5.22 A, beta = 90.0 deg.",
+    "av_generated_text": "Position: cell_angle_gamma. Orthorhombic crystal (Pnma), orthogonal angle gamma = 90.0 deg, a = 5.50 A, b = 4.53 A, c = 4.54 A, beta = 90."
+  }
+]
