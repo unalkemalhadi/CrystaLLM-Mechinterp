@@ -6,8 +6,13 @@ Mechanistic interpretability experiments investigating how **CrystaLLM** (`cryst
 
 ## Presentation / Sunum
 
-- **View Slides in Browser (PDF):** [presentation/MYZ310E_CrystaLLM_MechInterp.pdf](presentation/MYZ310E_CrystaLLM_MechInterp.pdf)
-- **Download Editable Deck (PPTX):** [presentation/MYZ310E_CrystaLLM_MechInterp.pptx](presentation/MYZ310E_CrystaLLM_MechInterp.pptx)
+- **Sunum 1 (25M Model — Logit/Tuned Lens, Ablation, Activation Patching, 20 slayt):**
+  - View in Browser (PDF): [presentation/MYZ310E_CrystaLLM_MechInterp_Sunum1.pdf](presentation/MYZ310E_CrystaLLM_MechInterp_Sunum1.pdf)
+  - Download Editable Deck (PPTX): [presentation/MYZ310E_CrystaLLM_MechInterp_Sunum1.pptx](presentation/MYZ310E_CrystaLLM_MechInterp_Sunum1.pptx)
+- **Sunum 2 (200M Scaling, TopK SAE & Natural Language Autoencoders, 23 slayt):**
+  - View in Browser (PDF): [presentation/MYZ310E_CrystaLLM_MechInterp_Sunum2.pdf](presentation/MYZ310E_CrystaLLM_MechInterp_Sunum2.pdf)
+  - Download Editable Deck (PPTX): [presentation/MYZ310E_CrystaLLM_MechInterp_Sunum2.pptx](presentation/MYZ310E_CrystaLLM_MechInterp_Sunum2.pptx)
+- **İlk Yüklenen Sunum (Arşiv, 20 slayt):** [PDF](presentation/MYZ310E_CrystaLLM_MechInterp.pdf) · [PPTX](presentation/MYZ310E_CrystaLLM_MechInterp.pptx)
 
 ---
 
